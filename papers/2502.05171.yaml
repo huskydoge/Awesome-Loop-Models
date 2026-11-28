@@ -47,9 +47,9 @@ citation_sources:
   opencitations: 0
   openalex: 638
 citation_source_best: openalex
-github_stars: 1002
+github_stars: 1003
 star_sources:
-  github_api: 1002
+  github_api: 1003
 star_source_best: github_api
 metrics_updated: '2026-11-28'
 peer_reviewed: true
