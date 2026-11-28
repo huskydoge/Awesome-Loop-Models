@@ -41,16 +41,16 @@ links:
   comment:
   - label: Reza Bayat reading list (#9)
     url: https://x.com/reza_byt/status/2045168844658950392?s=20
-citations: 636
+citations: 638
 citation_sources:
   semantic_scholar: 613
   opencitations: 0
-  openalex: 636
+  openalex: 638
 citation_source_best: openalex
-github_stars: 1001
+github_stars: 1002
 star_sources:
-  github_api: 1001
+  github_api: 1002
 star_source_best: github_api
-metrics_updated: '2026-11-27'
+metrics_updated: '2026-11-28'
 peer_reviewed: true
 venue_source: https://proceedings.neurips.cc/paper_files/paper/2025/hash/3b01972cf31e6fa0fe29e4b8b5c2a0a1-Abstract-Conference.html

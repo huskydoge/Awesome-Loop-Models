@@ -25,12 +25,12 @@ links:
   alphaxiv: https://www.alphaxiv.org/abs/2402.04029
   github: https://github.com/mateuszgabor/pcdeq
 citation_source_best: openalex
-citations: 9
+citations: 10
 citation_sources:
   semantic_scholar: 7
-  openalex: 9
+  openalex: 10
   opencitations: 0
-metrics_updated: '2026-11-25'
+metrics_updated: '2026-11-28'
 star_source_best: github_api
 github_stars: 3
 star_sources:
