@@ -42,10 +42,10 @@ citation_sources:
   openalex: 114
   opencitations: 0
 citation_source_best: openalex
-metrics_updated: '2026-11-25'
+metrics_updated: '2026-11-29'
 star_source_best: github_api
-github_stars: 556
+github_stars: 557
 star_sources:
-  github_api: 556
+  github_api: 557
 peer_reviewed: true
 venue_source: https://proceedings.mlr.press/v198/ibarz22a.html
