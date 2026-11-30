@@ -1,0 +1,27 @@
+title: Attention Latent Feedback
+authors:
+- Xuyuan Xiong
+- Siyu Chen
+- Mengzhao Chen
+- Yue Su
+- Zhuoran Yang
+- Ping Luo
+- Xihui Liu
+year: 2026
+published_date: "2026-11-23"
+added_date: "2026-11-30"
+venue: arXiv
+survey_section:
+- open-problems/depth-into-time
+- architecture/state-memory
+loop_topology: shifted-parallel
+sharing: full
+depth_control: fixed
+claims:
+- data-efficiency
+- compute-efficiency
+comparison: []
+survey_core: false
+desc: Introduces Attention Latent Feedback, in which every sublayer attends over the previous token's outputs at its own and deeper layers while the final state is added to the next embedding; on MoE models up to 4.0B it lowers held-out loss from 1.8456 to 1.8238, ahead of the Full-bandwidth Transformer.
+links:
+  arxiv: https://arxiv.org/abs/2611.31154

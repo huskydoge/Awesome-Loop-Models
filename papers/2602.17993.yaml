@@ -1,0 +1,23 @@
+title: "Turbo Connection: Reasoning as Information Flow from Higher to Lower Layers"
+authors:
+- Mohan Tang
+- Sidi Lu
+year: 2026
+published_date: "2026-02-20"
+added_date: "2026-11-30"
+venue: arXiv
+survey_section:
+- open-problems/depth-into-time
+- capabilities/expressivity
+- training/retrofitting
+loop_topology: shifted-parallel
+sharing: full
+depth_control: fixed
+claims:
+- expressivity
+- length-generalization
+comparison: []
+survey_core: false
+desc: Introduces Turbo Connection, which routes learned low-rank residual links from higher-layer states of earlier tokens into lower layers of later tokens in pretrained LLMs fine-tuned with LoRA; it lifts Qwen3-1.7B parity accuracy from 53.78 to 100.0 and no-CoT GSM8K from 15.90 to 20.31.
+links:
+  arxiv: https://arxiv.org/abs/2602.17993

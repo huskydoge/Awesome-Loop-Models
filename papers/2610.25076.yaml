@@ -1,0 +1,30 @@
+title: "P2N: Reusing Deep Representations for Greater Effective Depth"
+authors:
+- Yiqin Hao
+- Boyi Zeng
+- Zitong Wang
+- He Li
+- Shixiang Song
+- Feichen Song
+- Yifan Liu
+- Ran Tao
+- Bryan Dai
+- Zhouhan Lin
+year: 2026
+published_date: "2026-10-18"
+added_date: "2026-11-30"
+venue: arXiv
+survey_section:
+- open-problems/depth-into-time
+- architecture/topology
+loop_topology: shifted-parallel
+sharing: full
+depth_control: fixed
+claims:
+- expressivity
+comparison: []
+survey_core: false
+desc: Introduces P2N, which adds the previous token's middle-core output to the current token's core input with no new parameters and trains it with Jacobi updates; at 1.5B it lifts zero-shot GSM8K from 20.9 to 31.8 while decoding only 1.003x slower per token.
+links:
+  arxiv: https://arxiv.org/abs/2610.25076
+  github: https://github.com/LUMIA-Group/P2N

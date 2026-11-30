@@ -12,8 +12,8 @@ List every section the entry belongs to; the first entry is its primary section.
 
 **§2 From Recurrent Computation to Iterative Depth**
 
-- `foundations/recurrence` — §2.1 Recurrent networks and weight sharing across computation (2 / 4)
-- `foundations/depth-sharing` — §2.2 Weight sharing across network depth (4 / 6)
+- `foundations/recurrence` — §2.1 Recurrent networks and weight sharing across computation (2 / 5)
+- `foundations/depth-sharing` — §2.2 Weight sharing across network depth (4 / 7)
 - `foundations/implicit` — §2.3 Deep equilibrium and implicit models (7 / 12)
 - `foundations/algorithmic` — §2.4 Iterative and algorithmic computation (4 / 8)
 
@@ -22,16 +22,16 @@ List every section the entry belongs to; the first entry is its primary section.
 **§3 Capabilities, Benefits and Trade-offs**
 
 - `capabilities/efficiency` — §3.1 Parameter, data, and compute efficiency (9 / 65)
-- `capabilities/expressivity` — §3.2 Expressivity and reasoning capacity (20 / 24)
+- `capabilities/expressivity` — §3.2 Expressivity and reasoning capacity (20 / 25)
 - `capabilities/generalization` — §3.3 Length, easy-to-hard, and compositional generalization (14 / 31)
 
 ### Part III. Building, Training and Deploying
 
 **§4 Architecture and Design**
 
-- `architecture/topology` — §4.1 Loop topology (15 / 38)
+- `architecture/topology` — §4.1 Loop topology (14 / 41)
 - `architecture/residual-init` — §4.2 Residual manipulation and initialization (14 / 49)
-- `architecture/state-memory` — §4.3 Recurrent state and loop-time memory (14 / 33)
+- `architecture/state-memory` — §4.3 Recurrent state and loop-time memory (14 / 37)
 - `architecture/sharing` — §4.4 Weight-sharing schemes and iteration-dependent computation (9 / 36)
 - `architecture/depth-control` — §4.5 Controlling recurrence depth (30 / 91)
 - `architecture/hybrid` — §4.6 Hybrid looped architectures (21 / 36)
@@ -39,19 +39,19 @@ List every section the entry belongs to; the first entry is its primary section.
 **§5 Learning Algorithms**
 
 - `training/supervision-optimization` — §5.1 Supervision, credit assignment, and loop-specific optimization (31 / 85)
-- `training/post-training` — §5.2 Post-training and reinforcement learning (12 / 24)
-- `training/retrofitting` — §5.3 Retrofitting pretrained models into looped models (22 / 40)
+- `training/post-training` — §5.2 Post-training and reinforcement learning (12 / 25)
+- `training/retrofitting` — §5.3 Retrofitting pretrained models into looped models (22 / 43)
 
 **§6 Scaling Laws**
 
-- `scaling/compute-optimal` — §6.1 Parameter, depth, and compute-optimal scaling (12 / 28)
+- `scaling/compute-optimal` — §6.1 Parameter, depth, and compute-optimal scaling (12 / 29)
 - `scaling/test-time` — §6.2 Test-time scaling (14 / 60)
 
 **§7 Systems and Infrastructure**
 
 - `systems/quantization-edge` — §7.1 Quantization and edge deployment (12 / 20)
 - `systems/kv-memory` — §7.2 KV cache and memory (18 / 36)
-- `systems/batching-parallel` — §7.3 Loop-level batching, scheduling, and parallel execution (17 / 23)
+- `systems/batching-parallel` — §7.3 Loop-level batching, scheduling, and parallel execution (17 / 24)
 
 ### Part IV. Understanding and Applications
 
@@ -74,7 +74,7 @@ List every section the entry belongs to; the first entry is its primary section.
 **§10 Open Problems**
 
 - `open-problems/diffusion` — §10.1 Unification with diffusion models (4 / 18)
-- `open-problems/depth-into-time` — §10.2 Folding depth into time (2 / 11)
+- `open-problems/depth-into-time` — §10.2 Folding depth into time (14 / 22)
 - `open-problems/monitorability-safety` — §10.3 Monitorability and safety (1 / 4)
 
 ## Loop topology (`loop_topology`)
@@ -85,7 +85,7 @@ Where the loop sits in the network (one value, papers only).
 - `prelude-core-coda` (88)
 - `partial` (49)
 - `hierarchical` (43)
-- `shifted-parallel` (15)
+- `shifted-parallel` (26)
 - `implicit-fixed-point` (40)
 - `unspecified` (49)
 
@@ -93,7 +93,7 @@ Where the loop sits in the network (one value, papers only).
 
 How parameters are shared across iterations (one value, papers only).
 
-- `full` (400)
+- `full` (411)
 - `partial-adapter` (38)
 - `expert-routed` (13)
 - `unspecified` (10)
@@ -102,7 +102,7 @@ How parameters are shared across iterations (one value, papers only).
 
 How the number of iterations is decided (one value, papers only).
 
-- `fixed` (230)
+- `fixed` (241)
 - `sampled-train` (43)
 - `adaptive-halting` (82)
 - `convergence` (51)
@@ -112,12 +112,12 @@ How the number of iterations is decided (one value, papers only).
 
 What the paper argues looping buys or costs (list, papers only).
 
-- `param-efficiency` (140)
-- `compute-efficiency` (158)
-- `memory-efficiency` (63)
-- `data-efficiency` (23)
-- `expressivity` (32)
-- `length-generalization` (40)
+- `param-efficiency` (143)
+- `compute-efficiency` (162)
+- `memory-efficiency` (64)
+- `data-efficiency` (24)
+- `expressivity` (37)
+- `length-generalization` (41)
 - `test-time-scaling` (87)
 - `stability` (53)
 - `failure-mode` (65)
@@ -126,7 +126,7 @@ What the paper argues looping buys or costs (list, papers only).
 
 Which quantity is held fixed when the paper compares looped and untied models (list; empty when there is no such comparison).
 
-- `iso-param` (77)
+- `iso-param` (79)
 - `iso-flop` (49)
 - `iso-depth` (46)
-- `unclear` (53)
+- `unclear` (54)
