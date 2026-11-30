@@ -24,13 +24,13 @@ desc: Analyzes stability and generalization in looped transformers through a fix
 links:
   arxiv: https://arxiv.org/abs/2604.15259
   github: https://github.com/ashlab11/generalization
-citations: 18
+citations: 19
 citation_sources:
   semantic_scholar: 17
-  openalex: 18
+  openalex: 19
   opencitations: 0
 citation_source_best: openalex
-metrics_updated: '2026-11-27'
+metrics_updated: '2026-11-30'
 github_stars: 2
 star_sources:
   github_api: 2

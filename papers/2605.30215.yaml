@@ -37,14 +37,14 @@ links:
   alphaxiv: https://www.alphaxiv.org/abs/2605.30215
   project: https://research.nvidia.com/labs/dvl/projects/dvlt/
   github: https://github.com/nv-tlabs/dvlt
-citations: 23
-metrics_updated: '2026-11-29'
+citations: 24
+metrics_updated: '2026-11-30'
 citation_sources:
   semantic_scholar: 20
-  openalex: 23
+  openalex: 24
   opencitations: 0
 citation_source_best: openalex
-github_stars: 581
+github_stars: 583
 star_sources:
-  github_api: 581
+  github_api: 583
 star_source_best: github_api

@@ -36,13 +36,13 @@ links:
   arxiv: https://arxiv.org/abs/2209.11142
   paper: https://proceedings.mlr.press/v198/ibarz22a.html
   github: https://github.com/google-deepmind/clrs
-citations: 114
+citations: 115
 citation_sources:
   semantic_scholar: 83
-  openalex: 114
+  openalex: 115
   opencitations: 0
 citation_source_best: openalex
-metrics_updated: '2026-11-29'
+metrics_updated: '2026-11-30'
 star_source_best: github_api
 github_stars: 557
 star_sources:
