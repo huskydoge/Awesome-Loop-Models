@@ -1,38 +1,51 @@
-title: "Looped Transformers: When Does Recurrence Pay Off?"
+title: 'Looped Transformers: When Does Recurrence Pay Off?'
 authors:
-  - "Minh Le"
-  - "Truong Giang Doan"
-  - "Bao-Ngoc Dao"
-  - "Minh Chu Xuan"
-  - "Binh Anh Nguyen"
-  - "Pham Chau Long"
-  - "Huy Huu Nguyen"
-  - "Quyen Tran"
-  - "Quan Dao"
-  - "Yong Liu"
-  - "Dimitris N. Metaxas"
-  - "Jieyang Chen"
-  - "Yingyan Celine Lin"
-  - "Linh Ngo Van"
+- Minh Le
+- Truong Giang Doan
+- Bao-Ngoc Dao
+- Minh Chu Xuan
+- Binh Anh Nguyen
+- Pham Chau Long
+- Huy Huu Nguyen
+- Quyen Tran
+- Quan Dao
+- Yong Liu
+- Dimitris N. Metaxas
+- Jieyang Chen
+- Yingyan Celine Lin
+- Linh Ngo Van
 year: 2026
-published_date: "2026-11-26"
-added_date: "2026-11-30"
-venue: "arXiv"
+published_date: '2026-11-26'
+added_date: '2026-11-30'
+venue: arXiv
 survey_section:
-  - "understanding/why"
-  - "capabilities/efficiency"
-loop_topology: "unspecified"
-sharing: "unspecified"
-depth_control: "unspecified"
+- understanding/why
+- capabilities/efficiency
+loop_topology: unspecified
+sharing: unspecified
+depth_control: unspecified
 claims:
-  - "param-efficiency"
-  - "compute-efficiency"
+- param-efficiency
+- compute-efficiency
 comparison:
-  - "iso-param"
-  - "iso-depth"
-  - "iso-flop"
+- iso-param
+- iso-depth
+- iso-flop
 survey_core: false
-desc: "Reviews looped Transformers for language modeling along architecture, training and inference axes, separating iso-parameter, iso-depth and iso-FLOP evidence to argue that sharing pays off only under specific resource constraints and that fewer loops do not automatically mean real speedups."
+desc: Reviews looped Transformers for language modeling along architecture, training
+  and inference axes, separating iso-parameter, iso-depth and iso-FLOP evidence to
+  argue that sharing pays off only under specific resource constraints and that fewer
+  loops do not automatically mean real speedups.
 links:
-  arxiv: "https://arxiv.org/abs/2611.35712"
-  github: "https://github.com/ngocdaobao/A-Literature-Review-of-Looped-Transformers"
+  arxiv: https://arxiv.org/abs/2611.35712
+  github: https://github.com/ngocdaobao/A-Literature-Review-of-Looped-Transformers
+citation_source_best: semantic_scholar
+citations: 0
+citation_sources:
+  semantic_scholar: 0
+  opencitations: 0
+star_source_best: github_api
+github_stars: 121
+star_sources:
+  github_api: 121
+metrics_updated: '2026-12-01'

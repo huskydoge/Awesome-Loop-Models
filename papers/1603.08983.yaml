@@ -22,8 +22,8 @@ links:
   arxiv: https://arxiv.org/abs/1603.08983
 citations: 1099
 citation_sources:
-  semantic_scholar: 1002
+  semantic_scholar: 1009
   openalex: 1099
   opencitations: 1
 citation_source_best: openalex
-metrics_updated: '2026-11-30'
+metrics_updated: '2026-12-01'

@@ -28,13 +28,13 @@ links:
   comment:
   - label: Benhao's announcement thread
     url: https://x.com/huskydogewoof/status/2057641657580064941?s=20
-citations: 36
+citations: 37
 citation_sources:
-  semantic_scholar: 36
+  semantic_scholar: 37
   openalex: 32
   opencitations: 0
 citation_source_best: semantic_scholar
-metrics_updated: '2026-11-30'
+metrics_updated: '2026-12-01'
 github_stars: 62
 star_sources:
   github_api: 62

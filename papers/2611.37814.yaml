@@ -1,26 +1,35 @@
-title: "Rectifying Latent Dynamics inside Looped Transformers"
+title: Rectifying Latent Dynamics inside Looped Transformers
 authors:
-  - "Jizhihui Liu"
-  - "Mingyue Guo"
-  - "Jinpeng Wang"
-  - "Lu Wang"
-  - "Yaowei Wang"
+- Jizhihui Liu
+- Mingyue Guo
+- Jinpeng Wang
+- Lu Wang
+- Yaowei Wang
 year: 2026
-published_date: "2026-11-27"
-added_date: "2026-11-30"
-venue: "arXiv"
+published_date: '2026-11-27'
+added_date: '2026-11-30'
+venue: arXiv
 survey_section:
-  - "scaling/test-time"
-  - "architecture/residual-init"
-  - "understanding/failure-modes"
-loop_topology: "whole-stack"
-sharing: "partial-adapter"
-depth_control: "sampled-train"
+- scaling/test-time
+- architecture/residual-init
+- understanding/failure-modes
+loop_topology: whole-stack
+sharing: partial-adapter
+depth_control: sampled-train
 claims:
-  - "test-time-scaling"
-  - "stability"
+- test-time-scaling
+- stability
 comparison: []
 survey_core: false
-desc: "Attributes overthinking in looped Transformers to an oversized first update and late drift, and adds a depth modulator, residual rectifier and update clipping (under 5M trainable parameters) to frozen Ouro and LoopVL; at 2x depth LoopVL keeps 72.6 on ChartQA vs 14.7 unmodified."
+desc: Attributes overthinking in looped Transformers to an oversized first update
+  and late drift, and adds a depth modulator, residual rectifier and update clipping
+  (under 5M trainable parameters) to frozen Ouro and LoopVL; at 2x depth LoopVL keeps
+  72.6 on ChartQA vs 14.7 unmodified.
 links:
-  arxiv: "https://arxiv.org/abs/2611.37814"
+  arxiv: https://arxiv.org/abs/2611.37814
+citation_source_best: semantic_scholar
+citations: 0
+citation_sources:
+  semantic_scholar: 0
+  opencitations: 0
+metrics_updated: '2026-12-01'

@@ -26,15 +26,15 @@ links:
   github: https://github.com/machelreid/subformer
   paper: https://aclanthology.org/2021.findings-emnlp.344/
 citation_source_best: semantic_scholar
-citations: 71
+citations: 72
 citation_sources:
-  semantic_scholar: 71
+  semantic_scholar: 72
   openalex: 69
   opencitations: 0
 star_source_best: github_api
 github_stars: 16
 star_sources:
   github_api: 16
-metrics_updated: '2026-11-30'
+metrics_updated: '2026-12-01'
 peer_reviewed: true
 venue_source: https://aclanthology.org/2021.findings-emnlp.344/
