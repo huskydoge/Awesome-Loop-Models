@@ -1,0 +1,21 @@
+title: "NibbleFlow: Sign-Exponent-Mantissa Refinement for 4-Bit Optical Flow"
+authors:
+  - "Xiao'ao Song"
+  - "Chahat Deep Singh"
+year: 2026
+published_date: "2026-11-26"
+added_date: "2026-11-30"
+venue: "arXiv"
+survey_section:
+  - "applications/flow-3d"
+  - "systems/quantization-edge"
+loop_topology: "partial"
+sharing: "partial-adapter"
+depth_control: "fixed"
+claims: []
+comparison: []
+survey_core: false
+desc: "Replaces the linear output of the iteratively reused optical-flow update block with a sign-exponent-mantissa head so 4-bit rounding error scales with step size, removing up to 86% of the 4-bit error in RAFT-small and RAPIDFlow; the 0.51M-parameter NibbleFlow runs on a Hailo-8."
+links:
+  arxiv: "https://arxiv.org/abs/2611.35978"
+  project: "https://www.praisecu.com/research/NibbleFlow"

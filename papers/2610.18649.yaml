@@ -25,6 +25,7 @@ desc: Applies tiny-recursive-model training (deep supervision, truncated recursi
   to larger N-Queens and SAT instances.
 links:
   arxiv: https://arxiv.org/abs/2610.18649
+  github: https://github.com/rel-int/TRMP
 citations: 2
 citation_source_best: semantic_scholar
 citation_sources:
