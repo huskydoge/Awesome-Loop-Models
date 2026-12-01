@@ -1,0 +1,21 @@
+title: "Towards One-Loop Inference for Looped Language Models"
+authors:
+  - "Yifei Zhao"
+  - "Ying Tang"
+year: 2026
+published_date: "2026-11-27"
+added_date: "2026-11-30"
+venue: "arXiv"
+survey_section:
+  - "architecture/depth-control"
+  - "capabilities/efficiency"
+loop_topology: "whole-stack"
+sharing: "full"
+depth_control: "fixed"
+claims:
+  - "compute-efficiency"
+comparison: []
+survey_core: false
+desc: "Trains a lightweight predictor that maps the first native loop's state to the final or penultimate state of a frozen looped model, so one or two loops replace many; on Looped GPT-BERT this gives about 5x faster forwards than 12 loops with lower WikiText-2 loss."
+links:
+  arxiv: "https://arxiv.org/abs/2611.37142"

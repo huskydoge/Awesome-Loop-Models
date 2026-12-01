@@ -20,6 +20,7 @@ desc: Reuses one decoder layer and shared LoRA parameters for recurrent visual r
   the only image-conditioned path to prediction.
 links:
   arxiv: https://arxiv.org/abs/2609.06746
+  github: https://github.com/dmis-lab/CVRR
 citation_source_best: openalex
 citations: 6
 citation_sources:

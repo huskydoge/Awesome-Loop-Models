@@ -1,0 +1,25 @@
+title: "Parallel-Parallel Speculative Decoding"
+authors:
+  - "Michael Hersche"
+  - "Ilias Mc Auliffe"
+  - "Nicolas Menet"
+  - "Abbas Rahimi"
+year: 2026
+published_date: "2026-11-27"
+added_date: "2026-11-30"
+venue: "arXiv"
+survey_section:
+  - "systems/batching-parallel"
+  - "capabilities/efficiency"
+loop_topology: "prelude-core-coda"
+sharing: "full"
+depth_control: "sampled-train"
+claims:
+  - "compute-efficiency"
+  - "param-efficiency"
+comparison:
+  - "iso-depth"
+survey_core: false
+desc: "Introduces PaPaSpec, which runs a prefix- and depth-causal parallel drafter concurrently with verification and spends the hidden drafting time looping its shared middle layers, reaching 3.44-5.98x speedups; a 5-layer drafter with 3 loops edges out an untied 11-layer drafter."
+links:
+  arxiv: "https://arxiv.org/abs/2611.37439"

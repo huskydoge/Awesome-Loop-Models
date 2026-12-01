@@ -45,6 +45,7 @@ desc: Presents Nanbeige4.2-3B, a compact agentic model pretrained from scratch o
   benchmarks.
 links:
   arxiv: https://arxiv.org/abs/2607.22083
+  hf: https://huggingface.co/Nanbeige/Nanbeige4.2-3B
   alphaxiv: https://www.alphaxiv.org/abs/2607.22083
 citation_source_best: openalex
 citations: 21
