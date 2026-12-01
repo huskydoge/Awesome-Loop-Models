@@ -466,7 +466,6 @@
     "papers/2611.34821.yaml",
     "papers/2611.34923.yaml",
     "papers/2611.35712.yaml",
-    "papers/2611.35881.yaml",
     "papers/2611.35978.yaml",
     "papers/2611.36219.yaml",
     "papers/2611.36567.yaml",
@@ -810,7 +809,7 @@
       },
       {
         "label": "training/supervision-optimization",
-        "count": 86
+        "count": 85
       },
       {
         "label": "capabilities/efficiency",
@@ -940,7 +939,7 @@
       },
       {
         "label": "prelude-core-coda",
-        "count": 92
+        "count": 91
       },
       {
         "label": "partial",
@@ -966,7 +965,7 @@
     "sharing": [
       {
         "label": "full",
-        "count": 405
+        "count": 404
       },
       {
         "label": "partial-adapter",
@@ -984,7 +983,7 @@
     "depth_control": [
       {
         "label": "fixed",
-        "count": 234
+        "count": 233
       },
       {
         "label": "adaptive-halting",
