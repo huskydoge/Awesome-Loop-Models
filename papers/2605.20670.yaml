@@ -29,9 +29,9 @@ desc: Introduces LT2, a looped-transformer family that replaces quadratic attent
 links:
   arxiv: https://arxiv.org/abs/2605.20670
   github: https://github.com/chili-lab/LT2
-citations: 16
+citations: 17
 citation_sources:
-  semantic_scholar: 16
+  semantic_scholar: 17
   openalex: 16
   opencitations: 0
 citation_source_best: semantic_scholar

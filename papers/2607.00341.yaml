@@ -31,9 +31,9 @@ desc: Introduces DiscoLoop, a looping architecture for multi-hop reasoning that 
 links:
   arxiv: https://arxiv.org/abs/2607.00341
   alphaxiv: https://www.alphaxiv.org/abs/2607.00341
-citations: 13
+citations: 14
 citation_sources:
-  semantic_scholar: 13
+  semantic_scholar: 14
   openalex: 11
   opencitations: 0
 citation_source_best: semantic_scholar

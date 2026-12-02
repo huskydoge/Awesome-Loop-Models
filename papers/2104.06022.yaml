@@ -25,9 +25,9 @@ links:
   paper: https://aclanthology.org/2023.sustainlp-1.5/
   github: https://github.com/takase/share_layer_params
 citation_source_best: semantic_scholar
-citations: 145
+citations: 146
 citation_sources:
-  semantic_scholar: 145
+  semantic_scholar: 146
   openalex: 139
   opencitations: 1
 star_source_best: github_api

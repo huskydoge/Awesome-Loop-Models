@@ -5,8 +5,8 @@ authors:
 - Sainbayar Sukhbaatar
 - Jason Weston
 year: 2021
-published_date: "2021-06-08"
-added_date: "2026-11-30"
+published_date: '2021-06-08'
+added_date: '2026-11-30'
 venue: arXiv
 survey_section:
 - open-problems/depth-into-time
@@ -21,6 +21,16 @@ claims:
 comparison:
 - iso-param
 survey_core: false
-desc: Introduces Staircase attention, which runs one shared Transformer core over each new chunk plus the outputs of earlier chunks so states are processed further as time advances, and Ladder, which repeats the core in depth; at 117M parameters both reach about 22.5 Reddit perplexity versus 26.2 for Transformer-XL.
+desc: Introduces Staircase attention, which runs one shared Transformer core over
+  each new chunk plus the outputs of earlier chunks so states are processed further
+  as time advances, and Ladder, which repeats the core in depth; at 117M parameters
+  both reach about 22.5 Reddit perplexity versus 26.2 for Transformer-XL.
 links:
   arxiv: https://arxiv.org/abs/2106.04279
+citation_source_best: semantic_scholar
+citations: 23
+citation_sources:
+  semantic_scholar: 23
+  openalex: 21
+  opencitations: 0
+metrics_updated: '2026-12-02'

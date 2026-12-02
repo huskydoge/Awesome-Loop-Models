@@ -23,9 +23,9 @@ desc: Analyzes recurrent-depth transformers through a two-scale latent-dynamics 
   early-exit criterion that improves latency-quality trade-offs.
 links:
   arxiv: https://arxiv.org/abs/2509.23314
-citations: 19
+citations: 20
 citation_sources:
-  semantic_scholar: 19
+  semantic_scholar: 20
   openalex: 17
   opencitations: 0
 citation_source_best: semantic_scholar

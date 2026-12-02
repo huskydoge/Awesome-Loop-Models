@@ -1,11 +1,12 @@
-title: "The Temporal Residual: Fast and Effective Retrofitting of Latent Feedback into Pretrained Language Models"
+title: 'The Temporal Residual: Fast and Effective Retrofitting of Latent Feedback
+  into Pretrained Language Models'
 authors:
 - Ziyang Cai
 - Xingyu Zhu
 - Sanjeev Arora
 year: 2026
-published_date: "2026-11-23"
-added_date: "2026-11-30"
+published_date: '2026-11-23'
+added_date: '2026-11-30'
 venue: arXiv
 survey_section:
 - open-problems/depth-into-time
@@ -17,6 +18,15 @@ claims:
 - compute-efficiency
 comparison: []
 survey_core: false
-desc: Adds a second residual stream that every sublayer writes and whose end-of-stack value for one token seeds the next token's pass through the same stack, adding 2,752 parameters; retrofitted into Qwen3.5-4B-Base it raises pooled AIME and AMC accuracy from 67.9 to 75.8.
+desc: Adds a second residual stream that every sublayer writes and whose end-of-stack
+  value for one token seeds the next token's pass through the same stack, adding 2,752
+  parameters; retrofitted into Qwen3.5-4B-Base it raises pooled AIME and AMC accuracy
+  from 67.9 to 75.8.
 links:
   arxiv: https://arxiv.org/abs/2611.29843
+citation_source_best: semantic_scholar
+citations: 0
+citation_sources:
+  semantic_scholar: 0
+  openalex: 0
+metrics_updated: '2026-12-02'

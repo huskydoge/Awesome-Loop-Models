@@ -1,11 +1,11 @@
-title: "Feedback Shortcut: Speculative Decoding for Latent Feedback Transformers"
+title: 'Feedback Shortcut: Speculative Decoding for Latent Feedback Transformers'
 authors:
 - Benhao Huang
 - Xuezhe Ma
 - Hector Liu
 year: 2026
-published_date: "2026-11-20"
-added_date: "2026-11-30"
+published_date: '2026-11-20'
+added_date: '2026-11-30'
 venue: arXiv
 survey_section:
 - open-problems/depth-into-time
@@ -17,7 +17,21 @@ claims:
 - compute-efficiency
 comparison: []
 survey_core: false
-desc: Introduces Feedback Shortcut, which lets drafted tokens of a latent feedback Transformer read a learned stand-in for the not-yet-computed top-layer feedback state and corrects them in the next verification call; it keeps feedback's quality gain (0.8287 vs 0.8379 BPB at 780M) with a 2.75x decoding speedup.
+desc: Introduces Feedback Shortcut, which lets drafted tokens of a latent feedback
+  Transformer read a learned stand-in for the not-yet-computed top-layer feedback
+  state and corrects them in the next verification call; it keeps feedback's quality
+  gain (0.8287 vs 0.8379 BPB at 780M) with a 2.75x decoding speedup.
 links:
   arxiv: https://arxiv.org/abs/2611.28227
   github: https://github.com/ifm-ai/LoRM
+citation_source_best: semantic_scholar
+citations: 1
+citation_sources:
+  semantic_scholar: 1
+  openalex: 1
+  opencitations: 0
+star_source_best: github_api
+github_stars: 29
+star_sources:
+  github_api: 29
+metrics_updated: '2026-12-02'

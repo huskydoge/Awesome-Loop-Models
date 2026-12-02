@@ -30,10 +30,10 @@ desc: Introduces RecursiveVLM, a recursive multimodal transformer with a recursi
   varying compute budgets.
 links:
   arxiv: https://arxiv.org/abs/2602.09080
-citations: 12
+citations: 14
 citation_sources:
   semantic_scholar: 9
-  openalex: 12
+  openalex: 14
   opencitations: 0
 citation_source_best: openalex
 metrics_updated: '2026-12-02'

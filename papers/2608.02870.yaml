@@ -1,10 +1,10 @@
-title: "Maglev: Sliding Recurrent Memory"
+title: 'Maglev: Sliding Recurrent Memory'
 authors:
 - Bo Liu
 - Qiang Liu
 year: 2026
-published_date: "2026-08-03"
-added_date: "2026-11-30"
+published_date: '2026-08-03'
+added_date: '2026-11-30'
 venue: arXiv
 survey_section:
 - open-problems/depth-into-time
@@ -16,6 +16,16 @@ claims:
 - memory-efficiency
 comparison: []
 survey_core: false
-desc: Introduces Maglev, a sliding-window decoder that feeds its final normalized state for the previous token into every layer's keys and values at the next token, trained in parallel against a prefiller's targets; at 435M parameters it improves FineWeb-Edu BPB from 0.7413 to 0.7251 over sliding-window attention.
+desc: Introduces Maglev, a sliding-window decoder that feeds its final normalized
+  state for the previous token into every layer's keys and values at the next token,
+  trained in parallel against a prefiller's targets; at 435M parameters it improves
+  FineWeb-Edu BPB from 0.7413 to 0.7251 over sliding-window attention.
 links:
   arxiv: https://arxiv.org/abs/2608.02870
+citation_source_best: semantic_scholar
+citations: 3
+citation_sources:
+  semantic_scholar: 3
+  openalex: 3
+  opencitations: 0
+metrics_updated: '2026-12-02'
