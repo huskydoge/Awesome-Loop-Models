@@ -21,7 +21,7 @@ List every section the entry belongs to; the first entry is its primary section.
 
 **§3 Capabilities, Benefits and Trade-offs**
 
-- `capabilities/efficiency` — §3.1 Parameter, data, and compute efficiency (9 / 69)
+- `capabilities/efficiency` — §3.1 Parameter, data, and compute efficiency (9 / 70)
 - `capabilities/expressivity` — §3.2 Expressivity and reasoning capacity (20 / 24)
 - `capabilities/generalization` — §3.3 Length, easy-to-hard, and compositional generalization (14 / 31)
 
@@ -31,27 +31,27 @@ List every section the entry belongs to; the first entry is its primary section.
 
 - `architecture/topology` — §4.1 Loop topology (15 / 38)
 - `architecture/residual-init` — §4.2 Residual manipulation and initialization (15 / 51)
-- `architecture/state-memory` — §4.3 Recurrent state and loop-time memory (14 / 33)
-- `architecture/sharing` — §4.4 Weight-sharing schemes and iteration-dependent computation (9 / 36)
-- `architecture/depth-control` — §4.5 Controlling recurrence depth (31 / 93)
+- `architecture/state-memory` — §4.3 Recurrent state and loop-time memory (15 / 34)
+- `architecture/sharing` — §4.4 Weight-sharing schemes and iteration-dependent computation (9 / 37)
+- `architecture/depth-control` — §4.5 Controlling recurrence depth (32 / 96)
 - `architecture/hybrid` — §4.6 Hybrid looped architectures (21 / 36)
 
 **§5 Learning Algorithms**
 
 - `training/supervision-optimization` — §5.1 Supervision, credit assignment, and loop-specific optimization (32 / 86)
-- `training/post-training` — §5.2 Post-training and reinforcement learning (12 / 24)
-- `training/retrofitting` — §5.3 Retrofitting pretrained models into looped models (22 / 40)
+- `training/post-training` — §5.2 Post-training and reinforcement learning (12 / 25)
+- `training/retrofitting` — §5.3 Retrofitting pretrained models into looped models (22 / 42)
 
 **§6 Scaling Laws**
 
-- `scaling/compute-optimal` — §6.1 Parameter, depth, and compute-optimal scaling (12 / 29)
-- `scaling/test-time` — §6.2 Test-time scaling (15 / 61)
+- `scaling/compute-optimal` — §6.1 Parameter, depth, and compute-optimal scaling (12 / 30)
+- `scaling/test-time` — §6.2 Test-time scaling (15 / 63)
 
 **§7 Systems and Infrastructure**
 
-- `systems/quantization-edge` — §7.1 Quantization and edge deployment (12 / 21)
-- `systems/kv-memory` — §7.2 KV cache and memory (18 / 36)
-- `systems/batching-parallel` — §7.3 Loop-level batching, scheduling, and parallel execution (18 / 24)
+- `systems/quantization-edge` — §7.1 Quantization and edge deployment (13 / 22)
+- `systems/kv-memory` — §7.2 KV cache and memory (19 / 37)
+- `systems/batching-parallel` — §7.3 Loop-level batching, scheduling, and parallel execution (19 / 25)
 
 ### Part IV. Understanding and Applications
 
@@ -59,13 +59,13 @@ List every section the entry belongs to; the first entry is its primary section.
 
 - `understanding/why` — §8.1 Why looped models work (6 / 21)
 - `understanding/interpretability` — §8.2 Mechanistic interpretability (25 / 39)
-- `understanding/failure-modes` — §8.3 When looping does not help: limits and failure modes (15 / 48)
+- `understanding/failure-modes` — §8.3 When looping does not help: limits and failure modes (16 / 49)
 
 **§9 Applications**
 
-- `applications/language-speech-multimodal` — §9.1 Language, code, speech, and multimodal tasks (31 / 41)
-- `applications/vision` — §9.2 Visual recognition, restoration, and generation (27 / 41)
-- `applications/flow-3d` — §9.3 Flow, stereo, and 3D geometry (11 / 13)
+- `applications/language-speech-multimodal` — §9.1 Language, code, speech, and multimodal tasks (32 / 42)
+- `applications/vision` — §9.2 Visual recognition, restoration, and generation (27 / 42)
+- `applications/flow-3d` — §9.3 Flow, stereo, and 3D geometry (12 / 14)
 - `applications/graphs-science` — §9.4 Graphs, structured data, and scientific modeling (22 / 32)
 - `applications/embodied-other` — §9.5 Embodied AI and other domains (30 / 35)
 
@@ -73,7 +73,7 @@ List every section the entry belongs to; the first entry is its primary section.
 
 **§10 Open Problems**
 
-- `open-problems/diffusion` — §10.1 Unification with diffusion models (4 / 18)
+- `open-problems/diffusion` — §10.1 Unification with diffusion models (4 / 19)
 - `open-problems/depth-into-time` — §10.2 Folding depth into time (2 / 11)
 - `open-problems/monitorability-safety` — §10.3 Monitorability and safety (1 / 4)
 
@@ -81,19 +81,19 @@ List every section the entry belongs to; the first entry is its primary section.
 
 Where the loop sits in the network (one value, papers only).
 
-- `whole-stack` (179)
-- `prelude-core-coda` (92)
-- `partial` (50)
+- `whole-stack` (181)
+- `prelude-core-coda` (95)
+- `partial` (51)
 - `hierarchical` (43)
 - `shifted-parallel` (15)
 - `implicit-fixed-point` (40)
-- `unspecified` (50)
+- `unspecified` (52)
 
 ## Sharing (`sharing`)
 
 How parameters are shared across iterations (one value, papers only).
 
-- `full` (405)
+- `full` (413)
 - `partial-adapter` (40)
 - `expert-routed` (13)
 - `unspecified` (11)
@@ -102,25 +102,25 @@ How parameters are shared across iterations (one value, papers only).
 
 How the number of iterations is decided (one value, papers only).
 
-- `fixed` (234)
-- `sampled-train` (45)
-- `adaptive-halting` (83)
+- `fixed` (238)
+- `sampled-train` (47)
+- `adaptive-halting` (84)
 - `convergence` (51)
-- `unspecified` (56)
+- `unspecified` (57)
 
 ## Claims (`claims`)
 
 What the paper argues looping buys or costs (list, papers only).
 
 - `param-efficiency` (144)
-- `compute-efficiency` (161)
-- `memory-efficiency` (64)
+- `compute-efficiency` (166)
+- `memory-efficiency` (65)
 - `data-efficiency` (23)
 - `expressivity` (32)
 - `length-generalization` (40)
-- `test-time-scaling` (89)
+- `test-time-scaling` (92)
 - `stability` (54)
-- `failure-mode` (65)
+- `failure-mode` (66)
 
 ## Looped-vs-untied comparison (`comparison`)
 
@@ -129,4 +129,4 @@ Which quantity is held fixed when the paper compares looped and untied models (l
 - `iso-param` (79)
 - `iso-flop` (51)
 - `iso-depth` (49)
-- `unclear` (54)
+- `unclear` (55)
