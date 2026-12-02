@@ -1,0 +1,36 @@
+title: Mixture of Looped Modalities
+authors:
+- Pedro M. P. Curvo
+- Mohammad Mahdi Derakhshani
+- Gertjan J. Burghouts
+- Jan-Willem van de Meent
+- Cees G. M. Snoek
+year: 2026
+published_date: '2026-11-30'
+added_date: '2026-12-01'
+venue: arXiv
+survey_section:
+- architecture/depth-control
+- architecture/sharing
+- open-problems/diffusion
+- applications/vision
+loop_topology: prelude-core-coda
+sharing: full
+depth_control: sampled-train
+claims:
+- compute-efficiency
+- test-time-scaling
+comparison: []
+survey_core: false
+desc: Introduces MoLo, a text-image flow generator whose looped Mixture-of-Transformers
+  core lets each modality take its own number of loops; image FID falls from 31.55
+  at one loop to 13.56 at eight, and captioning needs no image loops, cutting cost
+  from 151 to 52 TFLOPs.
+links:
+  arxiv: https://arxiv.org/abs/2611.41582
+citation_source_best: semantic_scholar
+citations: 0
+citation_sources:
+  semantic_scholar: 0
+  opencitations: 0
+metrics_updated: '2026-12-02'

@@ -27,13 +27,13 @@ links:
   arxiv: https://arxiv.org/abs/2611.33896
   github: https://github.com/MisakiTaro0414/floodgates
 citation_source_best: semantic_scholar
-citations: 0
+citations: 1
 citation_sources:
-  semantic_scholar: 0
-  openalex: 0
+  semantic_scholar: 1
+  openalex: 1
   opencitations: 0
 star_source_best: github_api
-github_stars: 34
+github_stars: 40
 star_sources:
-  github_api: 34
-metrics_updated: '2026-11-30'
+  github_api: 40
+metrics_updated: '2026-12-02'

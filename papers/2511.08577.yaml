@@ -29,14 +29,14 @@ links:
   arxiv: https://arxiv.org/abs/2511.08577
   openreview: https://openreview.net/forum?id=eQaJSRZiGn
   github: https://github.com/thu-nics/TaH
-citations: 38
+citations: 39
 citation_sources:
   semantic_scholar: 30
-  openalex: 38
+  openalex: 39
   opencitations: 0
 citation_source_best: openalex
-github_stars: 120
+github_stars: 121
 star_sources:
-  github_api: 120
+  github_api: 121
 star_source_best: github_api
-metrics_updated: '2026-11-30'
+metrics_updated: '2026-12-02'

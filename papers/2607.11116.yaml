@@ -23,14 +23,14 @@ links:
   arxiv: https://arxiv.org/abs/2607.11116
   alphaxiv: https://www.alphaxiv.org/abs/2607.11116
   github: https://github.com/joyjeet-singh/lazy-identity-deq
-citations: 0
+citations: 1
 citation_sources:
   semantic_scholar: 0
-  openalex: 0
+  openalex: 1
   opencitations: 0
-citation_source_best: semantic_scholar
+citation_source_best: openalex
 github_stars: 0
 star_sources:
   github_api: 0
 star_source_best: github_api
-metrics_updated: '2026-07-20'
+metrics_updated: '2026-12-02'
