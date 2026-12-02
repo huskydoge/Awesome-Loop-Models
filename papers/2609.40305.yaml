@@ -38,10 +38,10 @@ links:
   arxiv: https://arxiv.org/abs/2609.40305
   alphaxiv: https://www.alphaxiv.org/abs/2609.40305
   github: https://github.com/OpenSenseNova/Looped-DiT
-citation_source_best: openalex
+citation_source_best: semantic_scholar
 citations: 13
 citation_sources:
-  semantic_scholar: 12
+  semantic_scholar: 13
   openalex: 13
   opencitations: 0
 star_source_best: github_api

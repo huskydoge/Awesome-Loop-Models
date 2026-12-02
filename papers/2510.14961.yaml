@@ -26,9 +26,9 @@ links:
   github: https://github.com/seal-rg/recurrent-pretraining
   openreview: https://openreview.net/forum?id=h7WBYYJF1Q
 citation_source_best: semantic_scholar
-citations: 14
+citations: 15
 citation_sources:
-  semantic_scholar: 14
+  semantic_scholar: 15
   opencitations: 0
 star_source_best: github_api
 github_stars: 1007
