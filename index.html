@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Awesome Loop Models</title>
   <link rel="icon" type="image/png" href="assets/favicon.png" />
-  <script src="assets/reading-desk.js?v=6"></script>
+  <script src="assets/reading-desk.js?v=7"></script>
   <style>
     /* ── Light theme (default) ── */
     :root {
@@ -4175,6 +4175,7 @@
     }
   </style>
   <link rel="stylesheet" href="assets/reading-desk.css?v=11" />
+  <link rel="stylesheet" href="assets/paper-graph.css?v=1" />
 </head>
 <body class="reading-desk">
 
@@ -4193,6 +4194,7 @@
         <button type="button" class="top-level-tab active" id="papers-tab" role="tab" aria-controls="papers-panel" aria-selected="true" tabindex="0">Papers</button>
         <button type="button" class="top-level-tab" id="briefing-tab" role="tab" aria-controls="briefing-panel" aria-selected="false" tabindex="-1"><span class="briefing-tab-label">Briefing</span><span class="briefing-tab-badge" id="briefing-tab-badge" hidden><span class="briefing-tab-separator" aria-hidden="true">·</span><span class="briefing-tab-count" id="briefing-tab-count"></span><span class="sr-only"> papers added today</span></span></button>
         <button type="button" class="top-level-tab" id="stats-tab" role="tab" aria-controls="stats-panel" aria-selected="false" tabindex="-1">Stats</button>
+        <button type="button" class="top-level-tab" id="graph-tab" role="tab" aria-controls="graph-panel" aria-selected="false" tabindex="-1">Graph</button>
         <button type="button" class="top-level-tab" id="blogs-tab" role="tab" aria-controls="papers-panel" aria-selected="false" tabindex="-1">Blogs</button>
         <a class="top-level-tab top-level-link" id="atlas-link" href="https://huskydoge.github.io/looped-model-atlas/">Atlas<span class="top-level-link-arrow" aria-hidden="true">↗</span></a>
       </div>
@@ -4379,6 +4381,8 @@
       </div>
     </div>
 
+    <section class="top-level-panel graph-panel" id="graph-panel" role="tabpanel" aria-labelledby="graph-tab" tabindex="0" hidden></section>
+
     <section class="top-level-panel stats-panel" id="stats-panel" role="tabpanel" aria-labelledby="stats-tab" tabindex="0" hidden>
       <header class="stats-dashboard-header stats-landscape-header">
         <div>
@@ -4552,6 +4556,7 @@
 
 <script src="assets/repo-meta.js?v=2"></script>
 <script src="assets/daily-watch-countdown.js"></script>
+<script src="assets/paper-graph.js?v=1"></script>
 <script>
 // ── App ────────────────────────────────────────────────────────────────────────────
 
@@ -6413,17 +6418,18 @@ function initResearchPrompt() {
  * @returns {'papers'|'briefing'|'stats'|'blogs'} A supported tab identifier.
  */
 function normalizeTopLevelTab(tab) {
-  return tab === 'briefing' || tab === 'stats' || tab === 'blogs' ? tab : 'papers';
+  return tab === 'briefing' || tab === 'stats' || tab === 'graph' || tab === 'blogs' ? tab : 'papers';
 }
 
 /**
  * Maps the current URL fragment to a top-level tab without consuming topic-map anchors.
  * @param {string} hash URL fragment, including the leading hash marker.
- * @returns {'papers'|'briefing'|'stats'|'blogs'} The tab represented by the fragment.
+ * @returns {'papers'|'briefing'|'stats'|'graph'|'blogs'} The tab represented by the fragment.
  */
 function getTopLevelTabFromHash(hash) {
   if (hash === '#blogs' || hash === '#section-blogs') return 'blogs';
   if (hash === '#briefing') return 'briefing';
+  if (hash === '#graph') return 'graph';
   return hash === '#stats' ? 'stats' : 'papers';
 }
 
@@ -6581,14 +6587,18 @@ function applyTopLevelTab() {
   const isStats = ACTIVE_TOP_LEVEL_TAB === 'stats';
   const isBlogs = ACTIVE_TOP_LEVEL_TAB === 'blogs';
   const isBriefing = ACTIVE_TOP_LEVEL_TAB === 'briefing';
+  const isGraph = ACTIVE_TOP_LEVEL_TAB === 'graph';
   const papersPanel = document.getElementById('papers-panel');
   const statsPanel = document.getElementById('stats-panel');
   const briefingPanel = document.getElementById('briefing-panel');
+  const graphPanel = document.getElementById('graph-panel');
 
-  document.body.classList.toggle('stats-mode', isStats);
+  // The Graph tab reuses the full-width Stats layout (no catalog toolbar or detail column).
+  document.body.classList.toggle('stats-mode', isStats || isGraph);
+  document.body.classList.toggle('graph-mode', isGraph);
   document.body.classList.toggle('blogs-mode', isBlogs);
   document.body.classList.toggle('briefing-mode', isBriefing);
-  ['papers', 'briefing', 'stats', 'blogs'].forEach(function(name) {
+  ['papers', 'briefing', 'stats', 'graph', 'blogs'].forEach(function(name) {
     const tab = document.getElementById(name + '-tab');
     if (!tab) return;
     const selected = ACTIVE_TOP_LEVEL_TAB === name;
@@ -6598,11 +6608,12 @@ function applyTopLevelTab() {
   });
   // Papers and Blogs share the catalog renderer, but never its resource scope.
   if (papersPanel) {
-    papersPanel.hidden = isStats || isBriefing;
+    papersPanel.hidden = isStats || isBriefing || isGraph;
     papersPanel.setAttribute('aria-labelledby', isBlogs ? 'blogs-tab' : 'papers-tab');
   }
   if (statsPanel) statsPanel.hidden = !isStats;
   if (briefingPanel) briefingPanel.hidden = !isBriefing;
+  if (graphPanel) graphPanel.hidden = !isGraph;
   if (CATALOG_DATA_READY) renderSectionFilter();
   const heading = document.getElementById('catalog-heading');
   if (heading) heading.textContent = isBlogs ? 'Blogs' : 'Papers';
@@ -6630,6 +6641,7 @@ function setTopLevelTab(tab, options) {
     renderStatsPanel();
   }
   if (ACTIVE_TOP_LEVEL_TAB === 'briefing') loadBriefingPage();
+  if (ACTIVE_TOP_LEVEL_TAB === 'graph' && typeof window.showPaperGraph === 'function') window.showPaperGraph();
 
   if (settings.updateHash !== false) {
     const nextHash = '#' + ACTIVE_TOP_LEVEL_TAB;
@@ -6637,7 +6649,7 @@ function setTopLevelTab(tab, options) {
       window.location.hash = nextHash;
     }
   }
-  if (CATALOG_DATA_READY && previousTab !== ACTIVE_TOP_LEVEL_TAB && ACTIVE_TOP_LEVEL_TAB !== 'stats' && ACTIVE_TOP_LEVEL_TAB !== 'briefing') {
+  if (CATALOG_DATA_READY && previousTab !== ACTIVE_TOP_LEVEL_TAB && ACTIVE_TOP_LEVEL_TAB !== 'stats' && ACTIVE_TOP_LEVEL_TAB !== 'briefing' && ACTIVE_TOP_LEVEL_TAB !== 'graph') {
     doSearch(document.getElementById('search').value || '');
   }
 }
