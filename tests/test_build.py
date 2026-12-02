@@ -1820,7 +1820,7 @@ setTimeout(function() {
         tabs_start = html.index('<div class="top-level-tabs" role="tablist"')
         tabs = html[tabs_start:html.index("</div>\n", tabs_start)]
         tab_ids = re.findall(r'id="(\w+)-tab" role="tab"', tabs)
-        self.assertEqual(tab_ids, ["papers", "briefing", "stats", "blogs"])
+        self.assertEqual(tab_ids, ["papers", "briefing", "stats", "graph", "blogs"])
         # The Atlas entry is a plain link out of the site, not a tab with a panel.
         self.assertIn(
             '<a class="top-level-tab top-level-link" id="atlas-link" '
@@ -2023,6 +2023,49 @@ process.stdout.write(JSON.stringify({
         self.assertNotIn("Domains", header_snippet)
         self.assertNotIn("Added", header_snippet)
 
+    def test_graph_tab_shell_and_assets_exist(self):
+        """The Graph tab has its own panel, script and stylesheet."""
+        html = INDEX_HTML_PATH.read_text(encoding="utf-8")
+        for snippet in (
+            '<button type="button" class="top-level-tab" id="graph-tab" role="tab" aria-controls="graph-panel" aria-selected="false" tabindex="-1">Graph</button>',
+            '<section class="top-level-panel graph-panel" id="graph-panel" role="tabpanel" aria-labelledby="graph-tab" tabindex="0" hidden></section>',
+            '<script src="assets/paper-graph.js?v=1"></script>',
+            '<link rel="stylesheet" href="assets/paper-graph.css?v=1" />',
+            "if (hash === '#graph') return 'graph';",
+        ):
+            self.assertIn(snippet, html)
+        self.assertTrue((REPO_ROOT / "assets" / "paper-graph.js").exists())
+        self.assertTrue((REPO_ROOT / "assets" / "paper-graph.css").exists())
+
+    def test_paper_graph_links_similar_papers(self):
+        """Similarity puts a paper's topical neighbour ahead of an unrelated paper, and the layout is finite."""
+        source = (REPO_ROOT / "assets" / "paper-graph.js").read_text(encoding="utf-8")
+        papers = [
+            {"id": "a", "title": "Adaptive halting for looped transformers", "desc": "Learns when a looped transformer halts its recurrent depth.",
+             "authors_list": ["Ada One"], "survey_section": ["architecture/depth-control"], "loop_topology": "whole-stack",
+             "sharing": "full", "depth_control": "adaptive-halting", "claims": ["compute-efficiency"], "published_date": "2025-01-01", "citations": 10},
+            {"id": "b", "title": "Halting policies for looped transformers", "desc": "Compares halting rules for recurrent depth in looped transformers.",
+             "authors_list": ["Bo Two"], "survey_section": ["architecture/depth-control"], "loop_topology": "whole-stack",
+             "sharing": "full", "depth_control": "adaptive-halting", "claims": ["compute-efficiency"], "published_date": "2026-01-01", "citations": 2},
+            {"id": "c", "title": "Optical flow on edge hardware", "desc": "Quantizes an optical flow update block for robots.",
+             "authors_list": ["Cy Three"], "survey_section": ["applications/flow-3d"], "loop_topology": "partial",
+             "sharing": "full", "depth_control": "fixed", "claims": [], "published_date": "2024-01-01", "citations": 0},
+            {"id": "d", "title": "Looped transformers and recurrent depth scaling", "desc": "Scales recurrent depth in looped transformers.",
+             "authors_list": ["Ada One"], "survey_section": ["scaling/test-time"], "loop_topology": "whole-stack",
+             "sharing": "full", "depth_control": "sampled-train", "claims": ["test-time-scaling"], "published_date": "2026-02-01", "citations": 5},
+        ]
+        script = (
+            "const window = {}; const document = { addEventListener: function() {} };\n"
+            + source
+            + "\nconst graph = window.PaperGraphInternals.buildGraph(" + json.dumps(papers) + ", 'a', 3);"
+            + "\nconsole.log(JSON.stringify({order: graph.nodes.map(n => n.id), finite: graph.nodes.every(n => Number.isFinite(n.x) && Number.isFinite(n.y)), edges: graph.edges.length}));"
+        )
+        result = json.loads(subprocess.check_output(["node", "-e", script], text=True))
+        self.assertEqual(result["order"][0], "a")
+        self.assertLess(result["order"].index("b"), result["order"].index("c"))
+        self.assertTrue(result["finite"])
+        self.assertGreater(result["edges"], 0)
+
     def test_top_level_papers_stats_and_blogs_tab_shell_exists(self):
         """All three navigation choices expose their tab and panel relationships."""
         html = INDEX_HTML_PATH.read_text(encoding="utf-8")
@@ -2108,9 +2151,11 @@ process.stdout.write(JSON.stringify({
         apply_start = html.index("function applyTopLevelTab() {")
         apply_end = html.index("function setTopLevelTab(tab, options) {", apply_start)
         apply_helper = html[apply_start:apply_end]
-        self.assertIn("document.body.classList.toggle('stats-mode', isStats);", apply_helper)
+        # Graph shares the full-width Stats layout, so it also sets stats-mode.
+        self.assertIn("document.body.classList.toggle('stats-mode', isStats || isGraph);", apply_helper)
+        self.assertIn("document.body.classList.toggle('graph-mode', isGraph);", apply_helper)
         self.assertIn("document.body.classList.toggle('briefing-mode', isBriefing);", apply_helper)
-        self.assertIn("papersPanel.hidden = isStats || isBriefing;", apply_helper)
+        self.assertIn("papersPanel.hidden = isStats || isBriefing || isGraph;", apply_helper)
         self.assertIn("if (briefingPanel) briefingPanel.hidden = !isBriefing;", apply_helper)
         self.assertNotIn("daily-briefing-notice", sidebar)
         self.assertIn("syncReadingDeskPanel();", apply_helper)

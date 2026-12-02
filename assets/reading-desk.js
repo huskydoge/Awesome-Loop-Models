@@ -100,6 +100,7 @@ function renderReadingDeskDetail(paper) {
     + renderSurveyCoreBadgeHtml(paper) + renderCatalogFitBadgeHtml(paper) + '</div>'
     + '<div class="desk-primary-actions">'
     + (primaryUrl ? '<a class="desk-open-paper" href="' + escapeHtml(primaryUrl) + '" target="_blank" rel="noopener">Open ' + (paper.entry_type === 'blog' ? 'blog' : 'paper') + ' ↗</a>' : '')
+    + (paper.entry_type === 'blog' ? '' : '<button type="button" class="desk-graph-link" data-graph-paper="' + escapeHtml(paper.id) + '">Similar papers graph</button>')
     + '</div></header>'
     + '<div class="desk-detail-body" tabindex="0" role="region" aria-label="Resource details">'
     + '<section class="desk-detail-section"><h3>Summary</h3><p>' + escapeHtml(paper.desc || 'No summary is available yet. Follow the source for the full text.') + '</p>' + renderCatalogFitNoteHtml(paper) + '</section>'
