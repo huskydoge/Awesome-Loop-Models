@@ -38,7 +38,7 @@ List every section the entry belongs to; the first entry is its primary section.
 
 **§5 Learning Algorithms**
 
-- `training/supervision-optimization` — §5.1 Supervision, credit assignment, and loop-specific optimization (32 / 86)
+- `training/supervision-optimization` — §5.1 Supervision, credit assignment, and loop-specific optimization (31 / 85)
 - `training/post-training` — §5.2 Post-training and reinforcement learning (12 / 25)
 - `training/retrofitting` — §5.3 Retrofitting pretrained models into looped models (22 / 42)
 
@@ -82,7 +82,7 @@ List every section the entry belongs to; the first entry is its primary section.
 Where the loop sits in the network (one value, papers only).
 
 - `whole-stack` (181)
-- `prelude-core-coda` (95)
+- `prelude-core-coda` (94)
 - `partial` (51)
 - `hierarchical` (43)
 - `shifted-parallel` (15)
@@ -93,7 +93,7 @@ Where the loop sits in the network (one value, papers only).
 
 How parameters are shared across iterations (one value, papers only).
 
-- `full` (413)
+- `full` (412)
 - `partial-adapter` (40)
 - `expert-routed` (13)
 - `unspecified` (11)
@@ -102,7 +102,7 @@ How parameters are shared across iterations (one value, papers only).
 
 How the number of iterations is decided (one value, papers only).
 
-- `fixed` (238)
+- `fixed` (237)
 - `sampled-train` (47)
 - `adaptive-halting` (84)
 - `convergence` (51)
