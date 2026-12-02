@@ -1821,6 +1821,12 @@ setTimeout(function() {
         tabs = html[tabs_start:html.index("</div>\n", tabs_start)]
         tab_ids = re.findall(r'id="(\w+)-tab" role="tab"', tabs)
         self.assertEqual(tab_ids, ["papers", "briefing", "stats", "blogs"])
+        # The Atlas entry is a plain link out of the site, not a tab with a panel.
+        self.assertIn(
+            '<a class="top-level-tab top-level-link" id="atlas-link" '
+            'href="https://huskydoge.github.io/looped-model-atlas/">Atlas',
+            tabs,
+        )
         self.assertIn(
             '<button type="button" class="top-level-tab" id="briefing-tab" role="tab" aria-controls="briefing-panel" '
             'aria-selected="false" tabindex="-1"><span class="briefing-tab-label">Briefing</span>',

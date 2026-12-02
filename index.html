@@ -570,6 +570,19 @@
       outline-offset: 2px;
     }
 
+    a.top-level-tab.top-level-link {
+      display: inline-block;
+      text-align: center;
+      text-decoration: none;
+    }
+
+    .top-level-link-arrow {
+      margin-left: 0.3em;
+      font-size: 0.85em;
+      line-height: 1;
+      opacity: 0.7;
+    }
+
     .top-level-panel {
       min-width: 0;
     }
@@ -4161,7 +4174,7 @@
       }
     }
   </style>
-  <link rel="stylesheet" href="assets/reading-desk.css?v=10" />
+  <link rel="stylesheet" href="assets/reading-desk.css?v=11" />
 </head>
 <body class="reading-desk">
 
@@ -4181,6 +4194,7 @@
         <button type="button" class="top-level-tab" id="briefing-tab" role="tab" aria-controls="briefing-panel" aria-selected="false" tabindex="-1"><span class="briefing-tab-label">Briefing</span><span class="briefing-tab-badge" id="briefing-tab-badge" hidden><span class="briefing-tab-separator" aria-hidden="true">·</span><span class="briefing-tab-count" id="briefing-tab-count"></span><span class="sr-only"> papers added today</span></span></button>
         <button type="button" class="top-level-tab" id="stats-tab" role="tab" aria-controls="stats-panel" aria-selected="false" tabindex="-1">Stats</button>
         <button type="button" class="top-level-tab" id="blogs-tab" role="tab" aria-controls="papers-panel" aria-selected="false" tabindex="-1">Blogs</button>
+        <a class="top-level-tab top-level-link" id="atlas-link" href="https://huskydoge.github.io/looped-model-atlas/">Atlas<span class="top-level-link-arrow" aria-hidden="true">↗</span></a>
       </div>
 
 
