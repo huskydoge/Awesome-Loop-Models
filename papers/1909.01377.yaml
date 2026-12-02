@@ -30,12 +30,12 @@ links:
 citations: 1130
 citation_sources:
   semantic_scholar: 1130
-  openalex: 396
+  openalex: 397
   opencitations: 0
 citation_source_best: semantic_scholar
-github_stars: 815
+github_stars: 814
 star_sources:
-  github_api: 815
+  github_api: 814
 star_source_best: github_api
 metrics_updated: '2026-12-02'
 peer_reviewed: true

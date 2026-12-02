@@ -25,10 +25,10 @@ links:
   openreview: https://openreview.net/forum?id=H4BuhRezCV
   paper: https://proceedings.mlr.press/v267/xu25x.html
   github: https://github.com/kevin671/tmlt
-citations: 48
+citations: 49
 citation_sources:
-  semantic_scholar: 48
-  openalex: 42
+  semantic_scholar: 49
+  openalex: 44
   opencitations: 0
 citation_source_best: semantic_scholar
 metrics_updated: '2026-12-02'

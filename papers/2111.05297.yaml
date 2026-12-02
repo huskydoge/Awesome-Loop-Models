@@ -28,7 +28,7 @@ links:
 citation_source_best: openalex
 citations: 49
 citation_sources:
-  semantic_scholar: 46
+  semantic_scholar: 47
   openalex: 49
   opencitations: 0
 star_source_best: github_api

@@ -1,4 +1,4 @@
-title: "T^2MLR: Transformer with Temporal Middle-Layer Recurrence"
+title: 'T^2MLR: Transformer with Temporal Middle-Layer Recurrence'
 authors:
 - Ziyang Cai
 - Xingyu Zhu
@@ -6,8 +6,8 @@ authors:
 - Yinghui He
 - Sanjeev Arora
 year: 2026
-published_date: "2026-07-16"
-added_date: "2026-11-30"
+published_date: '2026-07-16'
+added_date: '2026-11-30'
 venue: arXiv
 survey_section:
 - open-problems/depth-into-time
@@ -21,7 +21,21 @@ claims:
 comparison:
 - iso-param
 survey_core: false
-desc: Introduces T2MLR, which caches a middle-layer state of the previous token and fuses it through a gate before an earlier layer of the current token, trained in parallel with Jacobi iterations; it beats parameter-matched baselines at 135M and lifts a retrofitted 1.7B model from 35.78 to 39.88 on GSM8K.
+desc: Introduces T2MLR, which caches a middle-layer state of the previous token and
+  fuses it through a gate before an earlier layer of the current token, trained in
+  parallel with Jacobi iterations; it beats parameter-matched baselines at 135M and
+  lifts a retrofitted 1.7B model from 35.78 to 39.88 on GSM8K.
 links:
   arxiv: https://arxiv.org/abs/2607.15178
   github: https://github.com/princeton-pli/T2MLR
+citation_source_best: semantic_scholar
+citations: 22
+citation_sources:
+  semantic_scholar: 22
+  openalex: 20
+  opencitations: 0
+star_source_best: github_api
+github_stars: 13
+star_sources:
+  github_api: 13
+metrics_updated: '2026-12-02'

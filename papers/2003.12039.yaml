@@ -23,10 +23,10 @@ links:
   github: https://github.com/princeton-vl/RAFT
   paper: https://www.ecva.net/papers/eccv_2020/papers_ECCV/html/3526_ECCV_2020_paper.php
 citation_source_best: openalex
-citations: 5045
+citations: 5082
 citation_sources:
-  semantic_scholar: 4637
-  openalex: 5045
+  semantic_scholar: 4638
+  openalex: 5082
   opencitations: 8
 star_source_best: github_api
 github_stars: 4130

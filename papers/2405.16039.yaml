@@ -29,10 +29,10 @@ links:
   arxiv: https://arxiv.org/abs/2405.16039
   paper: https://proceedings.neurips.cc/paper_files/paper/2024/hash/321387ba926b8e58d3591c0aeb52ffc2-Abstract-Conference.html
   github: https://github.com/robertcsordas/moeut
-citations: 92
+citations: 93
 citation_sources:
-  semantic_scholar: 87
-  openalex: 92
+  semantic_scholar: 88
+  openalex: 93
   opencitations: 0
 citation_source_best: openalex
 metrics_updated: '2026-12-02'

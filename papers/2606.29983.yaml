@@ -30,8 +30,8 @@ links:
   alphaxiv: https://www.alphaxiv.org/abs/2606.29983
 citations: 10
 citation_sources:
-  semantic_scholar: 9
+  semantic_scholar: 10
   openalex: 10
   opencitations: 0
-citation_source_best: openalex
+citation_source_best: semantic_scholar
 metrics_updated: '2026-12-02'

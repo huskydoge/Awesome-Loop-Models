@@ -26,9 +26,9 @@ links:
   github: https://github.com/machelreid/subformer
   paper: https://aclanthology.org/2021.findings-emnlp.344/
 citation_source_best: semantic_scholar
-citations: 72
+citations: 73
 citation_sources:
-  semantic_scholar: 72
+  semantic_scholar: 73
   openalex: 70
   opencitations: 0
 star_source_best: github_api

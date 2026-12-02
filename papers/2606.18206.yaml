@@ -33,10 +33,10 @@ links:
   alphaxiv: https://www.alphaxiv.org/abs/2606.18206
   github: https://github.com/nilskiKonjIzDunava/fprm
   hf: https://huggingface.co/fixed-point-reasoners/fprm
-citations: 50
+citations: 51
 citation_sources:
-  semantic_scholar: 50
-  openalex: 49
+  semantic_scholar: 51
+  openalex: 50
   opencitations: 0
 citation_source_best: semantic_scholar
 github_stars: 37
