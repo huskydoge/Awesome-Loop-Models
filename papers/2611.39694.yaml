@@ -1,0 +1,34 @@
+title: "Breaking the KV Cache Bottleneck in Looped Transformers with Shared Token Latents"
+authors:
+  - "Dehong Zheng"
+  - "Tong Zhu"
+  - "Yunkai Chai"
+  - "Xiaoyang Chen"
+  - "Zefeng He"
+  - "Zhe Xu"
+  - "Xuyang Hu"
+  - "Xinyu Zhang"
+  - "Zongliang Wu"
+  - "Zhongzhi Zhang"
+  - "Yafu Li"
+  - "Yu Cheng"
+year: 2026
+published_date: "2026-11-29"
+added_date: "2026-12-01"
+venue: "arXiv"
+survey_section:
+  - "systems/kv-memory"
+  - "capabilities/efficiency"
+  - "scaling/compute-optimal"
+loop_topology: "whole-stack"
+sharing: "full"
+depth_control: "fixed"
+claims:
+  - "memory-efficiency"
+  - "compute-efficiency"
+comparison: []
+survey_core: false
+desc: "Introduces TALA, which builds keys and values from one token latent shared across all layers and recursions plus a compact per-stage latent; at about 450M parameters it compresses the KV cache about 12x against a vanilla looped Transformer with 28.4% fewer training FLOPs and lower validation loss."
+links:
+  arxiv: "https://arxiv.org/abs/2611.39694"
+  github: "https://github.com/ddshif/TALA"

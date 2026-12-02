@@ -1,0 +1,27 @@
+title: "LoopVGGT: Training-Free Looped Vision Geometry Transformers"
+authors:
+  - "Yifei Liu"
+  - "Jiahui Sun"
+  - "Huaxi Huang"
+  - "Hongjie Zhang"
+  - "Xiao Sun"
+  - "Zhihang Zhong"
+year: 2026
+published_date: "2026-11-27"
+added_date: "2026-12-01"
+venue: "arXiv"
+survey_section:
+  - "applications/flow-3d"
+  - "training/retrofitting"
+  - "scaling/test-time"
+loop_topology: "partial"
+sharing: "full"
+depth_control: "fixed"
+claims:
+  - "test-time-scaling"
+comparison: []
+survey_core: false
+desc: "Replays a contiguous window of frozen blocks with damped updates inside five pretrained 3D geometry models, without training; one fixed setting per model raises VGGT's HiRoom reconstruction F1 from 53.79 to 60.43, while gains on Pi3, DA3 and VGGT-Omega stay small."
+links:
+  arxiv: "https://arxiv.org/abs/2611.38227"
+  github: "https://github.com/Visionary-Laboratory/LoopVGGT"
