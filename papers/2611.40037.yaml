@@ -1,24 +1,38 @@
-title: "Meet the Future Halfway: Foresight-Guided Speculative Decoding for Looped Transformers"
+title: 'Meet the Future Halfway: Foresight-Guided Speculative Decoding for Looped
+  Transformers'
 authors:
-  - "Ziyang Ma"
-  - "Zihong Zhang"
-  - "Tinghao Dong"
-  - "Zuchao Li"
-  - "Lefei Zhang"
+- Ziyang Ma
+- Zihong Zhang
+- Tinghao Dong
+- Zuchao Li
+- Lefei Zhang
 year: 2026
-published_date: "2026-11-29"
-added_date: "2026-12-01"
-venue: "arXiv"
+published_date: '2026-11-29'
+added_date: '2026-12-01'
+venue: arXiv
 survey_section:
-  - "systems/batching-parallel"
-loop_topology: "unspecified"
-sharing: "full"
-depth_control: "fixed"
+- systems/batching-parallel
+loop_topology: unspecified
+sharing: full
+depth_control: fixed
 claims:
-  - "compute-efficiency"
+- compute-efficiency
 comparison: []
 survey_core: false
-desc: "Introduces LoopAhead, a training-free decoder for looped Transformers that drafts from early-loop logits and n-gram history, verifies shallowly, and advances accepted tokens together through the remaining loops in a wavefront pipeline, reaching 3.75-7.97x mean speedups over SGLang autoregressive decoding."
+desc: Introduces LoopAhead, a training-free decoder for looped Transformers that drafts
+  from early-loop logits and n-gram history, verifies shallowly, and advances accepted
+  tokens together through the remaining loops in a wavefront pipeline, reaching 3.75-7.97x
+  mean speedups over SGLang autoregressive decoding.
 links:
-  arxiv: "https://arxiv.org/abs/2611.40037"
-  github: "https://github.com/whucs21Mzy/loopahead"
+  arxiv: https://arxiv.org/abs/2611.40037
+  github: https://github.com/whucs21Mzy/loopahead
+citation_source_best: semantic_scholar
+citations: 0
+citation_sources:
+  semantic_scholar: 0
+  opencitations: 0
+star_source_best: github_api
+github_stars: 1
+star_sources:
+  github_api: 1
+metrics_updated: '2026-12-02'

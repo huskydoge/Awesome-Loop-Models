@@ -1,25 +1,34 @@
-title: "MoTA: Moment-Tilted Attention for Looped Transformers"
+title: 'MoTA: Moment-Tilted Attention for Looped Transformers'
 authors:
-  - "Long Qian"
-  - "Bingke Zhu"
-  - "Yu Li"
-  - "Xiaomian Kang"
-  - "Jiajun Zhang"
-  - "Yingying Chen"
-  - "Jinqiao Wang"
+- Long Qian
+- Bingke Zhu
+- Yu Li
+- Xiaomian Kang
+- Jiajun Zhang
+- Yingying Chen
+- Jinqiao Wang
 year: 2026
-published_date: "2026-11-29"
-added_date: "2026-12-01"
-venue: "arXiv"
+published_date: '2026-11-29'
+added_date: '2026-12-01'
+venue: arXiv
 survey_section:
-  - "architecture/state-memory"
-loop_topology: "prelude-core-coda"
-sharing: "full"
-depth_control: "sampled-train"
+- architecture/state-memory
+loop_topology: prelude-core-coda
+sharing: full
+depth_control: sampled-train
 claims: []
 comparison:
-  - "unclear"
+- unclear
 survey_core: false
-desc: "Introduces MoTA, an attention layer that emits a target with its output and, on the next visit to the same shared layer, tilts attention toward that target by moment matching; on Parcae looped models from 140M to 1.3B it raises CORE at every scale, by 3.56 points at 1.3B."
+desc: Introduces MoTA, an attention layer that emits a target with its output and,
+  on the next visit to the same shared layer, tilts attention toward that target by
+  moment matching; on Parcae looped models from 140M to 1.3B it raises CORE at every
+  scale, by 3.56 points at 1.3B.
 links:
-  arxiv: "https://arxiv.org/abs/2611.39477"
+  arxiv: https://arxiv.org/abs/2611.39477
+citation_source_best: semantic_scholar
+citations: 0
+citation_sources:
+  semantic_scholar: 0
+  opencitations: 0
+metrics_updated: '2026-12-02'

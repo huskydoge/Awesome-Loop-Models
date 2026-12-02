@@ -1,27 +1,40 @@
-title: "LoopVGGT: Training-Free Looped Vision Geometry Transformers"
+title: 'LoopVGGT: Training-Free Looped Vision Geometry Transformers'
 authors:
-  - "Yifei Liu"
-  - "Jiahui Sun"
-  - "Huaxi Huang"
-  - "Hongjie Zhang"
-  - "Xiao Sun"
-  - "Zhihang Zhong"
+- Yifei Liu
+- Jiahui Sun
+- Huaxi Huang
+- Hongjie Zhang
+- Xiao Sun
+- Zhihang Zhong
 year: 2026
-published_date: "2026-11-27"
-added_date: "2026-12-01"
-venue: "arXiv"
+published_date: '2026-11-27'
+added_date: '2026-12-01'
+venue: arXiv
 survey_section:
-  - "applications/flow-3d"
-  - "training/retrofitting"
-  - "scaling/test-time"
-loop_topology: "partial"
-sharing: "full"
-depth_control: "fixed"
+- applications/flow-3d
+- training/retrofitting
+- scaling/test-time
+loop_topology: partial
+sharing: full
+depth_control: fixed
 claims:
-  - "test-time-scaling"
+- test-time-scaling
 comparison: []
 survey_core: false
-desc: "Replays a contiguous window of frozen blocks with damped updates inside five pretrained 3D geometry models, without training; one fixed setting per model raises VGGT's HiRoom reconstruction F1 from 53.79 to 60.43, while gains on Pi3, DA3 and VGGT-Omega stay small."
+desc: Replays a contiguous window of frozen blocks with damped updates inside five
+  pretrained 3D geometry models, without training; one fixed setting per model raises
+  VGGT's HiRoom reconstruction F1 from 53.79 to 60.43, while gains on Pi3, DA3 and
+  VGGT-Omega stay small.
 links:
-  arxiv: "https://arxiv.org/abs/2611.38227"
-  github: "https://github.com/Visionary-Laboratory/LoopVGGT"
+  arxiv: https://arxiv.org/abs/2611.38227
+  github: https://github.com/Visionary-Laboratory/LoopVGGT
+citation_source_best: semantic_scholar
+citations: 0
+citation_sources:
+  semantic_scholar: 0
+  opencitations: 0
+star_source_best: github_api
+github_stars: 10
+star_sources:
+  github_api: 10
+metrics_updated: '2026-12-02'

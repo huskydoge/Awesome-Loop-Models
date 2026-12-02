@@ -22,10 +22,10 @@ desc: Studies weight-tied dynamics for set-valued solution maps, proving that re
   and exhibits an accuracy-diversity tradeoff.
 links:
   arxiv: https://arxiv.org/abs/2605.07277
-citations: 1
+citations: 2
 citation_sources:
   semantic_scholar: 0
-  openalex: 1
+  openalex: 2
   opencitations: 0
 citation_source_best: openalex
-metrics_updated: '2026-11-08'
+metrics_updated: '2026-12-02'

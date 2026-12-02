@@ -1,23 +1,32 @@
-title: "Intelligence per Iteration: Auditing the Cost of Looped Models on Edge Devices"
+title: 'Intelligence per Iteration: Auditing the Cost of Looped Models on Edge Devices'
 authors:
-  - "Steven Kolawole"
-  - "Pearse Jim"
-  - "Opegbemi M. Busoye"
-  - "Virginia Smith"
+- Steven Kolawole
+- Pearse Jim
+- Opegbemi M. Busoye
+- Virginia Smith
 year: 2026
-published_date: "2026-11-29"
-added_date: "2026-12-01"
-venue: "arXiv"
+published_date: '2026-11-29'
+added_date: '2026-12-01'
+venue: arXiv
 survey_section:
-  - "systems/quantization-edge"
-  - "architecture/depth-control"
-loop_topology: "unspecified"
-sharing: "full"
-depth_control: "unspecified"
+- systems/quantization-edge
+- architecture/depth-control
+loop_topology: unspecified
+sharing: full
+depth_control: unspecified
 claims:
-  - "compute-efficiency"
+- compute-efficiency
 comparison: []
 survey_core: false
-desc: "Audits seven looped models across 47 edge devices and 280 builds, showing that one iteration's energy predicts run cost within 8% median error, that 94 builds silently compute wrong answers, and that a hidden-state check after two iterations catches every held-out broken build without labels."
+desc: Audits seven looped models across 47 edge devices and 280 builds, showing that
+  one iteration's energy predicts run cost within 8% median error, that 94 builds
+  silently compute wrong answers, and that a hidden-state check after two iterations
+  catches every held-out broken build without labels.
 links:
-  arxiv: "https://arxiv.org/abs/2611.39471"
+  arxiv: https://arxiv.org/abs/2611.39471
+citation_source_best: semantic_scholar
+citations: 0
+citation_sources:
+  semantic_scholar: 0
+  opencitations: 0
+metrics_updated: '2026-12-02'

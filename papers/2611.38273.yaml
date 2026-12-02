@@ -1,38 +1,47 @@
-title: "Language Models Can Manufacture and Scale Looped Transformers via Weight Rewriting"
+title: Language Models Can Manufacture and Scale Looped Transformers via Weight Rewriting
 authors:
-  - "Jiajun Fan"
-  - "Ziwen Wang"
-  - "Neil He"
-  - "Changyi Yang"
-  - "Qinglong Zheng"
-  - "Andy Mao"
-  - "Xi Zhu"
-  - "Zetian Li"
-  - "Tong Wei"
-  - "Xianrui Zhong"
-  - "Xizheng Yu"
-  - "Kaiqu Liang"
-  - "Ruihan Guo"
-  - "Chaoran Cheng"
-  - "Yanchuan Tang"
-  - "Zhenyu Zhang"
-  - "Xu Huang"
-  - "Ge Liu"
+- Jiajun Fan
+- Ziwen Wang
+- Neil He
+- Changyi Yang
+- Qinglong Zheng
+- Andy Mao
+- Xi Zhu
+- Zetian Li
+- Tong Wei
+- Xianrui Zhong
+- Xizheng Yu
+- Kaiqu Liang
+- Ruihan Guo
+- Chaoran Cheng
+- Yanchuan Tang
+- Zhenyu Zhang
+- Xu Huang
+- Ge Liu
 year: 2026
-published_date: "2026-11-27"
-added_date: "2026-12-01"
-venue: "arXiv"
+published_date: '2026-11-27'
+added_date: '2026-12-01'
+venue: arXiv
 survey_section:
-  - "understanding/failure-modes"
-  - "scaling/test-time"
-loop_topology: "whole-stack"
-sharing: "full"
-depth_control: "fixed"
+- understanding/failure-modes
+- scaling/test-time
+loop_topology: whole-stack
+sharing: full
+depth_control: fixed
 claims:
-  - "test-time-scaling"
-  - "failure-mode"
+- test-time-scaling
+- failure-mode
 comparison: []
 survey_core: false
-desc: "Has an LLM agent diagnose and edit the frozen weights of Ouro-1.4B, finding that extra loops cause hesitation until the token limit; scaling every MLP output gain by 1.1 and damping five hesitation tokens raises mean GSM8K/MATH-500 accuracy at every loop count from 3 to 16, reaching 57.5 vs 48.5 at 8 loops."
+desc: Has an LLM agent diagnose and edit the frozen weights of Ouro-1.4B, finding
+  that extra loops cause hesitation until the token limit; scaling every MLP output
+  gain by 1.1 and damping five hesitation tokens raises mean GSM8K/MATH-500 accuracy
+  at every loop count from 3 to 16, reaching 57.5 vs 48.5 at 8 loops.
 links:
-  arxiv: "https://arxiv.org/abs/2611.38273"
+  arxiv: https://arxiv.org/abs/2611.38273
+citation_source_best: semantic_scholar
+citations: 0
+citation_sources:
+  semantic_scholar: 0
+  opencitations: 0
+metrics_updated: '2026-12-02'

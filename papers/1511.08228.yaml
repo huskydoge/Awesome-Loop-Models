@@ -23,13 +23,13 @@ links:
   arxiv: https://arxiv.org/abs/1511.08228
   github: https://github.com/openai/neural-gpu
   paper: https://research.google/pubs/neural-gpus-learn-algorithms/
-citations: 418
+citations: 419
 citation_sources:
   semantic_scholar: 415
-  openalex: 418
+  openalex: 419
   opencitations: 1
 citation_source_best: openalex
-metrics_updated: '2026-11-30'
+metrics_updated: '2026-12-02'
 star_source_best: github_api
 github_stars: 144
 star_sources:

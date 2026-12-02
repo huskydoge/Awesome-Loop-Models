@@ -24,13 +24,13 @@ links:
   arxiv: https://arxiv.org/abs/2608.09444
   alphaxiv: https://www.alphaxiv.org/abs/2608.09444
   github: https://github.com/kschwethelm/continuous-depth-batching
-citations: 20
+citations: 21
 citation_sources:
-  semantic_scholar: 20
-  openalex: 15
+  semantic_scholar: 21
+  openalex: 16
   opencitations: 0
 citation_source_best: semantic_scholar
-metrics_updated: '2026-12-01'
+metrics_updated: '2026-12-02'
 star_source_best: github_api
 github_stars: 8
 star_sources:
