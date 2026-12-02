@@ -1,0 +1,20 @@
+title: "Recycler: Cost-Free Latent Reasoning via Hidden State Recycling"
+authors:
+- ByteDance Seed
+year: 2026
+published_date: "2026-10-25"
+added_date: "2026-11-30"
+venue: ByteDance Seed
+survey_section:
+- open-problems/depth-into-time
+- training/post-training
+loop_topology: shifted-parallel
+sharing: full
+depth_control: fixed
+claims:
+- param-efficiency
+comparison: []
+survey_core: false
+desc: Introduces Recycler, which feeds the previous token's hidden state through a lightweight adapter into the next step alongside the token embedding, across pretraining, continued pretraining, SFT and RL; it reports gains strongest in reasoning and mathematics, outperforming models with 2-3x more parameters.
+links:
+  paper: https://seed.bytedance.com/en/public_papers/recycler-cost-free-latent-reasoning-via-hidden-state-recycling
