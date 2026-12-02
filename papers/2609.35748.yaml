@@ -34,13 +34,13 @@ links:
   alphaxiv: https://www.alphaxiv.org/abs/2609.35748
   github: https://github.com/thu-nics/TaH
 citation_source_best: semantic_scholar
-citations: 7
+citations: 8
 citation_sources:
-  semantic_scholar: 7
+  semantic_scholar: 8
   opencitations: 0
   openalex: 5
 star_source_best: github_api
-github_stars: 120
+github_stars: 121
 star_sources:
-  github_api: 120
-metrics_updated: '2026-11-30'
+  github_api: 121
+metrics_updated: '2026-12-02'

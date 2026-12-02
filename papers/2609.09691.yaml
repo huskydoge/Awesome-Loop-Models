@@ -30,15 +30,15 @@ links:
   github: https://github.com/Survivor613/BabyLM-2026
   hf: https://huggingface.co/Survivor613/BabyLM2026-Strict-Small-looped_GPT-BERT
 citation_source_best: openalex
-citations: 1
+citations: 2
 citation_sources:
-  semantic_scholar: 0
+  semantic_scholar: 1
   opencitations: 0
-  openalex: 1
+  openalex: 2
 star_source_best: github_api
 github_stars: 2
 star_sources:
   github_api: 2
-metrics_updated: '2026-11-17'
+metrics_updated: '2026-12-02'
 peer_reviewed: true
 venue_source: https://aclanthology.org/2026.babylm-main.70/

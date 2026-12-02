@@ -22,10 +22,15 @@ desc: Compares recurrent-depth Transformer memory designs on cellular automata a
 links:
   arxiv: https://arxiv.org/abs/2609.19521
   alphaxiv: https://www.alphaxiv.org/abs/2609.19521
+  github: https://github.com/arskvnc22/lstm-ut
 citation_source_best: semantic_scholar
 citations: 0
 citation_sources:
   semantic_scholar: 0
   openalex: 0
   opencitations: 0
-metrics_updated: '2026-09-21'
+metrics_updated: '2026-12-02'
+star_source_best: github_api
+github_stars: 0
+star_sources:
+  github_api: 0

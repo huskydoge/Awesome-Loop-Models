@@ -1,29 +1,39 @@
-title: "Loo-P beyond Language: Scaling Looped Transformers with Structured Residuals"
+title: 'Loo-P beyond Language: Scaling Looped Transformers with Structured Residuals'
 authors:
-  - "Yiran Xu"
-  - "Yawen Luo"
-  - "Hanwen Jiang"
-  - "Chongjian Ge"
-  - "Zefan Cai"
+- Yiran Xu
+- Yawen Luo
+- Hanwen Jiang
+- Chongjian Ge
+- Zefan Cai
 year: 2026
-published_date: "2026-11-26"
-added_date: "2026-11-30"
-venue: "arXiv"
+published_date: '2026-11-26'
+added_date: '2026-11-30'
+venue: arXiv
 survey_section:
-  - "architecture/residual-init"
-  - "scaling/compute-optimal"
-  - "applications/vision"
-  - "applications/flow-3d"
-loop_topology: "prelude-core-coda"
-sharing: "full"
-depth_control: "fixed"
+- architecture/residual-init
+- scaling/compute-optimal
+- applications/vision
+- applications/flow-3d
+loop_topology: prelude-core-coda
+sharing: full
+depth_control: fixed
 claims:
-  - "param-efficiency"
+- param-efficiency
 comparison:
-  - "iso-flop"
-  - "iso-param"
-  - "iso-depth"
+- iso-flop
+- iso-param
+- iso-depth
 survey_core: false
-desc: "Introduces Loo-P, fixed module-wise and visit-wise residual coefficients with recurrence-aware hyperparameter transfer for prelude-core-coda looped Transformers, finding sharing pays off more in vision (34.6% fewer parameters in 3D reconstruction at matched compute) than in language pretraining."
+desc: Introduces Loo-P, fixed module-wise and visit-wise residual coefficients with
+  recurrence-aware hyperparameter transfer for prelude-core-coda looped Transformers,
+  finding sharing pays off more in vision (34.6% fewer parameters in 3D reconstruction
+  at matched compute) than in language pretraining.
 links:
-  arxiv: "https://arxiv.org/abs/2611.36567"
+  arxiv: https://arxiv.org/abs/2611.36567
+citation_source_best: semantic_scholar
+citations: 0
+citation_sources:
+  semantic_scholar: 0
+  opencitations: 0
+  openalex: 0
+metrics_updated: '2026-12-02'
