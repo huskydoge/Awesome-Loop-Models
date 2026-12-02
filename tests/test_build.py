@@ -3948,12 +3948,12 @@ process.stdout.write(JSON.stringify({{
 
 
 class CanonicalPaperMetadataTests(unittest.TestCase):
-    def test_full_bandwidth_transformer_is_retained_as_adjacent_work(self):
+    def test_full_bandwidth_transformer_is_strict_depth_into_time(self):
         paper_path = REPO_ROOT / "papers" / "2608.08888.yaml"
         data = yaml.safe_load(paper_path.read_text(encoding="utf-8")) or {}
 
-        self.assertEqual(data.get("catalog_fit"), "adjacent")
-        self.assertEqual(data.get("survey_section", [])[0], "architecture/topology")
+        self.assertNotIn("catalog_fit", data)
+        self.assertEqual(data.get("survey_section", [])[0], "open-problems/depth-into-time")
         self.assertEqual(data.get("loop_topology"), "shifted-parallel")
 
     def test_paper_2602_10520_is_placed_in_post_training(self):

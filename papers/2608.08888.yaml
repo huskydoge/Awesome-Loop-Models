@@ -12,11 +12,10 @@ year: 2026
 published_date: '2026-08-09'
 added_date: '2026-08-11'
 venue: arXiv
-catalog_fit: adjacent
 survey_section:
+- open-problems/depth-into-time
 - architecture/topology
 - training/supervision-optimization
-- open-problems/depth-into-time
 loop_topology: shifted-parallel
 sharing: full
 depth_control: fixed

@@ -1,0 +1,26 @@
+title: Addressing Some Limitations of Transformers with Feedback Memory
+authors:
+- Angela Fan
+- Thibaut Lavril
+- Edouard Grave
+- Armand Joulin
+- Sainbayar Sukhbaatar
+year: 2020
+published_date: "2020-02-21"
+added_date: "2026-11-30"
+venue: arXiv
+survey_section:
+- open-problems/depth-into-time
+- architecture/state-memory
+- foundations/recurrence
+loop_topology: shifted-parallel
+sharing: full
+depth_control: fixed
+claims:
+- expressivity
+- param-efficiency
+comparison: []
+survey_core: false
+desc: Introduces the Feedback Transformer, which merges every layer's state at each step into one memory that all layers attend to at later steps, so top-layer states feed back into the bottom of the same stack; it solves state-tracking tasks Transformers fail and reaches 18.3 WikiText-103 perplexity with 126M parameters.
+links:
+  arxiv: https://arxiv.org/abs/2002.09402

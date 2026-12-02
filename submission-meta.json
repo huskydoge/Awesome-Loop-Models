@@ -22,6 +22,7 @@
     "papers/1909.01377.yaml",
     "papers/1909.11942.yaml",
     "papers/1910.10593.yaml",
+    "papers/2002.09402.yaml",
     "papers/2003.12039.yaml",
     "papers/2006.08591.yaml",
     "papers/2006.08656.yaml",
@@ -30,6 +31,7 @@
     "papers/2101.00234.yaml",
     "papers/2103.12803.yaml",
     "papers/2104.06022.yaml",
+    "papers/2106.04279.yaml",
     "papers/2106.04537.yaml",
     "papers/2106.14342.yaml",
     "papers/2107.05407.yaml",
@@ -84,6 +86,7 @@
     "papers/2602.10520.yaml",
     "papers/2602.11451.yaml",
     "papers/2602.11698.yaml",
+    "papers/2602.17993.yaml",
     "papers/2603.01914.yaml",
     "papers/2603.02193.yaml",
     "papers/2603.04971.yaml",
@@ -135,6 +138,7 @@
     "papers/2605.23872.yaml",
     "papers/2605.26106.yaml",
     "papers/2605.26733.yaml",
+    "papers/2605.26797.yaml",
     "papers/2605.28919.yaml",
     "papers/2605.30215.yaml",
     "papers/2605.30757.yaml",
@@ -171,6 +175,7 @@
     "papers/2607.11116.yaml",
     "papers/2607.12945.yaml",
     "papers/2607.13491.yaml",
+    "papers/2607.15178.yaml",
     "papers/2607.15456.yaml",
     "papers/2607.16051.yaml",
     "papers/2607.16237.yaml",
@@ -181,6 +186,7 @@
     "papers/2607.27656.yaml",
     "papers/2607.28751.yaml",
     "papers/2607.28989.yaml",
+    "papers/2608.02870.yaml",
     "papers/2608.03263.yaml",
     "papers/2608.03624.yaml",
     "papers/2608.04879.yaml",
@@ -345,6 +351,7 @@
     "papers/2610.24135.yaml",
     "papers/2610.24998.yaml",
     "papers/2610.25004.yaml",
+    "papers/2610.25076.yaml",
     "papers/2610.25646.yaml",
     "papers/2610.25998.yaml",
     "papers/2610.26030.yaml",
@@ -435,6 +442,7 @@
     "papers/2611.27610.yaml",
     "papers/2611.27823.yaml",
     "papers/2611.27962.yaml",
+    "papers/2611.28227.yaml",
     "papers/2611.28575.yaml",
     "papers/2611.28603.yaml",
     "papers/2611.28774.yaml",
@@ -444,10 +452,12 @@
     "papers/2611.29180.yaml",
     "papers/2611.29462.yaml",
     "papers/2611.29704.yaml",
+    "papers/2611.29843.yaml",
     "papers/2611.30205.yaml",
     "papers/2611.30581.yaml",
     "papers/2611.30844.yaml",
     "papers/2611.31094.yaml",
+    "papers/2611.31154.yaml",
     "papers/2611.31481.yaml",
     "papers/2611.31513.yaml",
     "papers/2611.31939.yaml",
@@ -485,6 +495,7 @@
     "papers/openreview-chaingpt.yaml",
     "papers/openreview-modr.yaml",
     "papers/polymorphic-universal-transformer.yaml",
+    "papers/recycler-hidden-state-recycling.yaml",
     "papers/towards-looped-models-done-right-part-ii.yaml",
     "papers/universal-speech-transformer.yaml"
   ],
@@ -836,6 +847,10 @@
         "count": 49
       },
       {
+        "label": "training/retrofitting",
+        "count": 45
+      },
+      {
         "label": "applications/language-speech-multimodal",
         "count": 42
       },
@@ -844,15 +859,15 @@
         "count": 42
       },
       {
-        "label": "training/retrofitting",
-        "count": 42
+        "label": "architecture/topology",
+        "count": 41
       },
       {
         "label": "understanding/interpretability",
         "count": 39
       },
       {
-        "label": "architecture/topology",
+        "label": "architecture/state-memory",
         "count": 38
       },
       {
@@ -872,10 +887,6 @@
         "count": 35
       },
       {
-        "label": "architecture/state-memory",
-        "count": 34
-      },
-      {
         "label": "applications/graphs-science",
         "count": 32
       },
@@ -885,19 +896,23 @@
       },
       {
         "label": "scaling/compute-optimal",
-        "count": 30
+        "count": 31
       },
       {
         "label": "systems/batching-parallel",
-        "count": 25
+        "count": 26
       },
       {
         "label": "training/post-training",
-        "count": 25
+        "count": 26
       },
       {
         "label": "capabilities/expressivity",
-        "count": 24
+        "count": 25
+      },
+      {
+        "label": "open-problems/depth-into-time",
+        "count": 22
       },
       {
         "label": "systems/quantization-edge",
@@ -920,20 +935,16 @@
         "count": 12
       },
       {
-        "label": "open-problems/depth-into-time",
-        "count": 11
-      },
-      {
         "label": "foundations/algorithmic",
         "count": 8
       },
       {
         "label": "foundations/depth-sharing",
-        "count": 6
+        "count": 7
       },
       {
         "label": "foundations/recurrence",
-        "count": 4
+        "count": 5
       },
       {
         "label": "open-problems/monitorability-safety",
@@ -967,13 +978,13 @@
       },
       {
         "label": "shifted-parallel",
-        "count": 15
+        "count": 26
       }
     ],
     "sharing": [
       {
         "label": "full",
-        "count": 412
+        "count": 423
       },
       {
         "label": "partial-adapter",
@@ -991,7 +1002,7 @@
     "depth_control": [
       {
         "label": "fixed",
-        "count": 237
+        "count": 248
       },
       {
         "label": "adaptive-halting",
@@ -1013,11 +1024,11 @@
     "claims": [
       {
         "label": "compute-efficiency",
-        "count": 166
+        "count": 170
       },
       {
         "label": "param-efficiency",
-        "count": 144
+        "count": 147
       },
       {
         "label": "test-time-scaling",
@@ -1029,7 +1040,7 @@
       },
       {
         "label": "memory-efficiency",
-        "count": 65
+        "count": 66
       },
       {
         "label": "stability",
@@ -1037,25 +1048,25 @@
       },
       {
         "label": "length-generalization",
-        "count": 40
+        "count": 41
       },
       {
         "label": "expressivity",
-        "count": 32
+        "count": 37
       },
       {
         "label": "data-efficiency",
-        "count": 23
+        "count": 24
       }
     ],
     "comparison": [
       {
         "label": "iso-param",
-        "count": 79
+        "count": 81
       },
       {
         "label": "unclear",
-        "count": 55
+        "count": 56
       },
       {
         "label": "iso-flop",

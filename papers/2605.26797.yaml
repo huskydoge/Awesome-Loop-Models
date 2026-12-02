@@ -1,0 +1,33 @@
+title: "Latent Recurrent Transformer: Architecture Exploration, Training Strategies, and Scaling Behavior"
+authors:
+- Zeyi Huang
+- Xuehai He
+- LiLiang Ren
+- Yiping Wang
+- Baolin Peng
+- Hao Cheng
+- Shuohang Wang
+- Pengcheng He
+- Jianfeng Gao
+- Yong Jae Lee
+- Yelong Shen
+year: 2026
+published_date: "2026-05-26"
+added_date: "2026-11-30"
+venue: arXiv
+survey_section:
+- open-problems/depth-into-time
+- architecture/state-memory
+- scaling/compute-optimal
+loop_topology: shifted-parallel
+sharing: full
+depth_control: fixed
+claims:
+- compute-efficiency
+comparison:
+- unclear
+survey_core: false
+desc: Introduces LRT, which feeds a high-level source-layer state of the previous token into the next token's layers through recurrent key-value and residual paths and trains it with interleaved parallel passes; a 20-layer model reaches 0.749 BPB in one forward per token, matching a 3x looped baseline.
+links:
+  arxiv: https://arxiv.org/abs/2605.26797
+  github: https://github.com/OoDBag/Latent_recurrent_transformer
