@@ -1,11 +1,12 @@
-title: 'Let the Loop Decide: Training-Free Loop-Guided Caching for Looped Diffusion Transformers'
+title: 'Let the Loop Decide: Training-Free Loop-Guided Caching for Looped Diffusion
+  Transformers'
 authors:
 - Shangye Song
 - Yun Sing Koh
 - Xinyu Zhang
 year: 2026
-published_date: "2026-12-01"
-added_date: "2026-12-02"
+published_date: '2026-12-01'
+added_date: '2026-12-02'
 venue: arXiv
 survey_section:
 - open-problems/diffusion
@@ -17,7 +18,16 @@ claims:
 - compute-efficiency
 comparison: []
 survey_core: false
-desc: Introduces LoopCache, a training-free cache for looped diffusion Transformers that ends each image's warm-up once the shared blocks' total update settles and then reuses drift-corrected velocities, speeding Looped-DiT B/16 up 3.52x while keeping 99.4% of its benchmark score.
+desc: Introduces LoopCache, a training-free cache for looped diffusion Transformers
+  that ends each image's warm-up once the shared blocks' total update settles and
+  then reuses drift-corrected velocities, speeding Looped-DiT B/16 up 3.52x while
+  keeping 99.4% of its benchmark score.
 links:
   arxiv: https://arxiv.org/abs/2612.02451
   project: https://wrecklong.github.io/LoopCache/
+citation_source_best: semantic_scholar
+citations: 0
+citation_sources:
+  semantic_scholar: 0
+  opencitations: 0
+metrics_updated: '2026-12-03'

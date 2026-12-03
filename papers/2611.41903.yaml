@@ -1,4 +1,5 @@
-title: 'LoopCA: Joint Embodied 4D World Modeling with Looped Computation and Aligned Camera-Action Control'
+title: 'LoopCA: Joint Embodied 4D World Modeling with Looped Computation and Aligned
+  Camera-Action Control'
 authors:
 - Shu Han
 - Bohan Li
@@ -10,8 +11,8 @@ authors:
 - Hao Zhao
 - Xiaopeng Li
 year: 2026
-published_date: "2026-11-30"
-added_date: "2026-12-02"
+published_date: '2026-11-30'
+added_date: '2026-12-02'
 venue: arXiv
 survey_section:
 - applications/embodied-other
@@ -26,6 +27,16 @@ claims:
 comparison:
 - iso-flop
 survey_core: false
-desc: Introduces LoopCA, a dual-stream video diffusion Transformer for robot 4D world modeling that repeats a 5-block shared core four times with per-loop conditioning and multi-exit supervision, matching a same-FLOP untied baseline at 27.91 dB PSNR with 35.7% fewer parameters.
+desc: Introduces LoopCA, a dual-stream video diffusion Transformer for robot 4D world
+  modeling that repeats a 5-block shared core four times with per-loop conditioning
+  and multi-exit supervision, matching a same-FLOP untied baseline at 27.91 dB PSNR
+  with 35.7% fewer parameters.
 links:
   arxiv: https://arxiv.org/abs/2611.41903
+citation_source_best: semantic_scholar
+citations: 0
+citation_sources:
+  semantic_scholar: 0
+  openalex: 0
+  opencitations: 0
+metrics_updated: '2026-12-03'

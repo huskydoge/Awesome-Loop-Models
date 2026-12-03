@@ -7,8 +7,8 @@ authors:
 - Zheng Liu
 - Tao Ma
 year: 2026
-published_date: "2026-12-01"
-added_date: "2026-12-02"
+published_date: '2026-12-01'
+added_date: '2026-12-02'
 venue: arXiv
 survey_section:
 - systems/batching-parallel
@@ -19,6 +19,15 @@ claims:
 - compute-efficiency
 comparison: []
 survey_core: false
-desc: Analyzes native self-speculation for looped language models, drafting with fewer shared-block iterations and verifying at full depth, and reports mean vLLM speedups of 1.85x on Huginn, 1.93x on Parcae and 1.83x on Ouro, though a trained EAGLE-1 drafter is faster on Huginn.
+desc: Analyzes native self-speculation for looped language models, drafting with fewer
+  shared-block iterations and verifying at full depth, and reports mean vLLM speedups
+  of 1.85x on Huginn, 1.93x on Parcae and 1.83x on Ouro, though a trained EAGLE-1
+  drafter is faster on Huginn.
 links:
   arxiv: https://arxiv.org/abs/2612.00989
+citation_source_best: semantic_scholar
+citations: 0
+citation_sources:
+  semantic_scholar: 0
+  opencitations: 0
+metrics_updated: '2026-12-03'

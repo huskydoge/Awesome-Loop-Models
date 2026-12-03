@@ -1,4 +1,5 @@
-title: 'IGGLoop: Instance-Grounded Gaussian Looped Transformer for Feed-Forward 4D Driving Scene Reconstruction'
+title: 'IGGLoop: Instance-Grounded Gaussian Looped Transformer for Feed-Forward 4D
+  Driving Scene Reconstruction'
 authors:
 - Guanfeng Tang
 - Renkai Luo
@@ -6,8 +7,8 @@ authors:
 - Siming Li
 - Hao Zhao
 year: 2026
-published_date: "2026-11-30"
-added_date: "2026-12-02"
+published_date: '2026-11-30'
+added_date: '2026-12-02'
 venue: arXiv
 survey_section:
 - applications/flow-3d
@@ -19,6 +20,16 @@ claims:
 - compute-efficiency
 comparison: []
 survey_core: false
-desc: Introduces IGGLoop, which adds instance, Gaussian and motion queries to a frozen shared-weight looped Transformer that refines multi-frame geometry 16 times for feed-forward 4D driving reconstruction, reaching 27.94 dB PSNR on Waymo with 6.4% of DGGT's parameters and 3.45x faster inference.
+desc: Introduces IGGLoop, which adds instance, Gaussian and motion queries to a frozen
+  shared-weight looped Transformer that refines multi-frame geometry 16 times for
+  feed-forward 4D driving reconstruction, reaching 27.94 dB PSNR on Waymo with 6.4%
+  of DGGT's parameters and 3.45x faster inference.
 links:
   arxiv: https://arxiv.org/abs/2611.41178
+citation_source_best: semantic_scholar
+citations: 0
+citation_sources:
+  semantic_scholar: 0
+  openalex: 0
+  opencitations: 0
+metrics_updated: '2026-12-03'
