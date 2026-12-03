@@ -28,9 +28,9 @@ desc: Introduces the Feedback Transformer, which merges every layer's state at e
 links:
   arxiv: https://arxiv.org/abs/2002.09402
 citation_source_best: openalex
-citations: 125
+citations: 127
 citation_sources:
   semantic_scholar: 10
-  openalex: 125
+  openalex: 127
   opencitations: 1
-metrics_updated: '2026-12-02'
+metrics_updated: '2026-12-03'

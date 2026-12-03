@@ -37,10 +37,10 @@ links:
     url: https://x.com/che_shr_cat/status/2050923533199376595?s=20
   - label: Grigory Sapunov's reading notes
     url: https://arxiviq.substack.com/p/elt-elastic-looped-transformers-for
-citations: 25
+citations: 28
 citation_sources:
-  semantic_scholar: 24
-  openalex: 25
+  semantic_scholar: 25
+  openalex: 28
   opencitations: 0
 citation_source_best: openalex
-metrics_updated: '2026-12-02'
+metrics_updated: '2026-12-03'

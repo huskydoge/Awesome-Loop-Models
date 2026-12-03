@@ -21,10 +21,10 @@ desc: Analyzes recurrent graph neural networks that repeatedly apply message pas
   output-converging, and halting RGNN variants.
 links:
   arxiv: https://arxiv.org/abs/2604.25551
-citations: 1
-metrics_updated: '2026-11-08'
+citations: 2
+metrics_updated: '2026-12-03'
 citation_sources:
   semantic_scholar: 0
-  openalex: 1
+  openalex: 2
   opencitations: 0
 citation_source_best: openalex
