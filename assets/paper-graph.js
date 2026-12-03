@@ -28,6 +28,9 @@
   var originId = '';
   var graphSize = 30;
   var selectedId = '';
+  var pinnedId = '';          // Node whose neighbourhood stays highlighted after a click.
+  var comboResults = [];      // Current origin-search suggestions.
+  var comboActive = -1;       // Index of the keyboard-highlighted suggestion.
   var built = false;
   var current = null;         // { nodes, edges, byId }
 
@@ -60,6 +63,10 @@
     var date = String(paper.published_date || '');
     var year = parseInt(date.slice(0, 4), 10);
     return Number.isFinite(year) ? year : (parseInt(paper.year, 10) || 0);
+  }
+
+  function citationLabel(count) {
+    return count.toLocaleString('en-US') + (count === 1 ? ' citation' : ' citations');
   }
 
   function citationCount(paper) {
@@ -352,16 +359,20 @@
       + '  <div>'
       + '    <div class="stats-eyebrow">Connected papers</div>'
       + '    <h2>Similar-papers graph</h2>'
-      + '    <p class="graph-scope">Pick a paper to see the catalog papers most similar to it. Similarity comes from the papers\' summaries, topic-map sections, loop design and shared authors, not from citation links.</p>'
+      + '    <p class="graph-scope">Pick a paper to see the catalog papers most similar to it. Similarity comes from the papers\' summaries, topic-map sections, loop design and shared authors, not from citation links. Click a paper to keep its neighbours highlighted; click empty space to clear.</p>'
       + '  </div>'
       + '  <div class="graph-controls">'
-      + '    <label class="graph-control graph-origin-control"><span>Origin paper</span>'
-      + '      <input id="graph-origin-input" type="search" list="graph-origin-options" autocomplete="off" placeholder="Search a title…" aria-describedby="graph-origin-hint"></label>'
-      + '    <datalist id="graph-origin-options"></datalist>'
+      + '    <div class="graph-control graph-origin-control">'
+      + '      <label for="graph-origin-input">Origin paper</label>'
+      + '      <div class="graph-combobox">'
+      + '        <svg class="graph-combobox-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>'
+      + '        <input id="graph-origin-input" type="text" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="graph-origin-listbox" autocomplete="off" spellcheck="false" placeholder="Search by title or author…">'
+      + '        <ul class="graph-combobox-list" id="graph-origin-listbox" role="listbox" aria-label="Matching papers" hidden></ul>'
+      + '      </div>'
+      + '    </div>'
       + '    <label class="graph-control"><span>Papers</span><select id="graph-size-select">'
       + GRAPH_SIZES.map(function(size) { return '<option value="' + size + '">' + size + '</option>'; }).join('')
       + '    </select></label>'
-      + '    <p class="graph-hint" id="graph-origin-hint">Choose a title from the suggestions.</p>'
       + '  </div>'
       + '</header>'
       + '<div class="graph-body">'
@@ -382,11 +393,7 @@
       + '  </aside>'
       + '</div>';
 
-    var input = document.getElementById('graph-origin-input');
-    input.addEventListener('change', function() { pickOriginFromInput(input.value); });
-    input.addEventListener('keydown', function(event) {
-      if (event.key === 'Enter') pickOriginFromInput(input.value);
-    });
+    initCombobox();
     var sizeSelect = document.getElementById('graph-size-select');
     sizeSelect.value = String(graphSize);
     sizeSelect.addEventListener('change', function() {
@@ -400,30 +407,170 @@
         return;
       }
       var pick = event.target.closest('[data-graph-select]');
-      if (pick) selectNode(pick.getAttribute('data-graph-select'), true);
+      if (pick) {
+        pinNode(pick.getAttribute('data-graph-select'));
+        return;
+      }
+    });
+    // A click on empty canvas space releases the pinned neighbourhood.
+    document.getElementById('graph-svg').addEventListener('click', function(event) {
+      if (!event.target.closest('.graph-node')) clearPin();
     });
   }
 
-  function fillOriginOptions() {
-    var list = document.getElementById('graph-origin-options');
-    if (!list) return;
-    list.innerHTML = index.entries.map(function(entry) {
-      return '<option value="' + esc(entry.paper.title) + '"></option>';
-    }).join('');
+  /* ── Origin search: a styled combobox instead of the browser's native datalist ── */
+
+  var COMBO_LIMIT = 40;
+
+  /** Rank catalog papers for a query: title prefix, then title phrase, then all words in title or authors. */
+  function searchPapers(query) {
+    var text = String(query || '').trim().toLowerCase();
+    if (!index) return [];
+    if (!text) {
+      return index.entries.slice().sort(function(a, b) { return citationCount(b.paper) - citationCount(a.paper); })
+        .slice(0, 8).map(function(entry) { return entry.paper; });
+    }
+    var words = text.split(/\s+/).filter(Boolean);
+    var scored = [];
+    index.entries.forEach(function(entry) {
+      var title = String(entry.paper.title || '').toLowerCase();
+      var haystack = title + ' ' + paperAuthors(entry.paper).join(' ').toLowerCase();
+      if (!words.every(function(word) { return haystack.indexOf(word) !== -1; })) return;
+      var rank = title.indexOf(text) === 0 ? 0 : title.indexOf(text) !== -1 ? 1 : words.every(function(word) { return title.indexOf(word) !== -1; }) ? 2 : 3;
+      scored.push({ paper: entry.paper, rank: rank });
+    });
+    scored.sort(function(a, b) { return a.rank - b.rank || citationCount(b.paper) - citationCount(a.paper); });
+    return scored.slice(0, COMBO_LIMIT).map(function(item) { return item.paper; });
   }
 
-  function pickOriginFromInput(value) {
-    var wanted = String(value || '').trim().toLowerCase();
-    if (!wanted) return;
-    var match = index.entries.find(function(entry) { return String(entry.paper.title).toLowerCase() === wanted; })
-      || index.entries.find(function(entry) { return String(entry.paper.title).toLowerCase().indexOf(wanted) !== -1; });
-    var hint = document.getElementById('graph-origin-hint');
-    if (!match) {
-      if (hint) hint.textContent = 'No catalog paper matches that title.';
-      return;
+  /** Escape a title and wrap each query word in <mark>. */
+  function markMatches(title, query) {
+    var words = String(query || '').trim().toLowerCase().split(/\s+/).filter(Boolean);
+    var safe = String(title || '');
+    if (!words.length) return esc(safe);
+    var lower = safe.toLowerCase();
+    var marks = new Array(safe.length).fill(false);
+    words.forEach(function(word) {
+      var at = lower.indexOf(word);
+      while (at !== -1) {
+        for (var k = at; k < at + word.length; k += 1) marks[k] = true;
+        at = lower.indexOf(word, at + word.length);
+      }
+    });
+    var out = '';
+    var open = false;
+    for (var i = 0; i < safe.length; i += 1) {
+      if (marks[i] && !open) { out += '<mark>'; open = true; }
+      if (!marks[i] && open) { out += '</mark>'; open = false; }
+      out += esc(safe[i]);
     }
-    if (hint) hint.textContent = 'Choose a title from the suggestions.';
-    setOrigin(match.paper.id);
+    return out + (open ? '</mark>' : '');
+  }
+
+  function comboElements() {
+    return { input: document.getElementById('graph-origin-input'), list: document.getElementById('graph-origin-listbox') };
+  }
+
+  function openCombo(query) {
+    var el = comboElements();
+    if (!el.input || !el.list || !index) return;
+    comboResults = searchPapers(query);
+    comboActive = comboResults.length ? 0 : -1;
+    var heading = String(query || '').trim() ? '' : '<li class="graph-combobox-heading" role="presentation">Most cited</li>';
+    el.list.innerHTML = comboResults.length
+      ? heading + comboResults.map(function(paper, i) {
+        var meta = [shortLabel(paper), paper.citations ? citationLabel(Number(paper.citations)) : ''].filter(Boolean).join(' · ');
+        return '<li class="graph-combobox-option' + (paper.id === originId ? ' is-current' : '') + '" role="option" id="graph-origin-option-' + i
+          + '" data-index="' + i + '" aria-selected="' + (i === comboActive) + '">'
+          + '<span class="graph-combobox-title">' + markMatches(paper.title, query) + '</span>'
+          + '<span class="graph-combobox-meta">' + esc(meta) + (paper.id === originId ? ' · current origin' : '') + '</span></li>';
+      }).join('')
+      : '<li class="graph-combobox-empty" role="presentation">No catalog paper matches “' + esc(String(query).trim()) + '”.</li>';
+    el.list.hidden = false;
+    el.input.setAttribute('aria-expanded', 'true');
+    syncComboActive();
+  }
+
+  function closeCombo(restoreTitle) {
+    var el = comboElements();
+    if (!el.list) return;
+    el.list.hidden = true;
+    el.input.setAttribute('aria-expanded', 'false');
+    el.input.removeAttribute('aria-activedescendant');
+    comboActive = -1;
+    if (restoreTitle && index && index.byId.has(originId)) el.input.value = index.byId.get(originId).paper.title;
+  }
+
+  function syncComboActive() {
+    var el = comboElements();
+    var options = el.list.querySelectorAll('.graph-combobox-option');
+    options.forEach(function(option, i) {
+      var on = i === comboActive;
+      option.setAttribute('aria-selected', String(on));
+      option.classList.toggle('is-active', on);
+      if (on) {
+        el.input.setAttribute('aria-activedescendant', option.id);
+        var top = option.offsetTop;
+        var bottom = top + option.offsetHeight;
+        if (top < el.list.scrollTop) el.list.scrollTop = top;
+        else if (bottom > el.list.scrollTop + el.list.clientHeight) el.list.scrollTop = bottom - el.list.clientHeight;
+      }
+    });
+    if (comboActive < 0) el.input.removeAttribute('aria-activedescendant');
+  }
+
+  function chooseComboResult(i) {
+    var paper = comboResults[i];
+    if (!paper) return;
+    var el = comboElements();
+    el.input.value = paper.title;
+    closeCombo(false);
+    el.input.blur();
+    setOrigin(paper.id);
+  }
+
+  function initCombobox() {
+    var el = comboElements();
+    el.input.addEventListener('focus', function() {
+      el.input.select();
+      openCombo('');
+    });
+    el.input.addEventListener('input', function() { openCombo(el.input.value); });
+    el.input.addEventListener('keydown', function(event) {
+      var open = !el.list.hidden;
+      if (event.key === 'ArrowDown' || event.key === 'ArrowUp') {
+        event.preventDefault();
+        if (!open) { openCombo(el.input.value); return; }
+        if (!comboResults.length) return;
+        var step = event.key === 'ArrowDown' ? 1 : -1;
+        comboActive = (comboActive + step + comboResults.length) % comboResults.length;
+        syncComboActive();
+      } else if (event.key === 'Enter') {
+        event.preventDefault();
+        if (open && comboActive >= 0) chooseComboResult(comboActive);
+      } else if (event.key === 'Escape') {
+        if (open) {
+          event.preventDefault();
+          closeCombo(true);
+        }
+      }
+    });
+    el.input.addEventListener('blur', function() { closeCombo(true); });
+    // mousedown (not click) so the choice lands before the input's blur closes the list.
+    el.list.addEventListener('mousedown', function(event) {
+      var option = event.target.closest('.graph-combobox-option');
+      event.preventDefault();
+      if (option) chooseComboResult(parseInt(option.getAttribute('data-index'), 10));
+    });
+    el.list.addEventListener('mousemove', function(event) {
+      var option = event.target.closest('.graph-combobox-option');
+      if (!option) return;
+      var i = parseInt(option.getAttribute('data-index'), 10);
+      if (i !== comboActive) {
+        comboActive = i;
+        syncComboActive();
+      }
+    });
   }
 
   function defaultOriginId() {
@@ -437,6 +584,7 @@
     if (!index || !index.byId.has(id)) return;
     originId = id;
     selectedId = id;
+    pinnedId = '';
     render();
   }
 
@@ -448,7 +596,9 @@
     if (input && document.activeElement !== input) input.value = origin.paper.title;
     drawGraph();
     drawList();
-    selectNode(selectedId && current.byId.has(selectedId) ? selectedId : originId, false);
+    if (pinnedId && !current.byId.has(pinnedId)) pinnedId = '';
+    showDetails(selectedId && current.byId.has(selectedId) ? selectedId : originId);
+    restoreHighlight();
   }
 
   function drawGraph() {
@@ -492,15 +642,17 @@
       }
       group.addEventListener('mouseenter', function(event) { highlight(node.id, true); showTooltip(node, event); });
       group.addEventListener('mousemove', function(event) { showTooltip(node, event); });
-      group.addEventListener('mouseleave', function() { highlight(selectedId); hideTooltip(); });
+      group.addEventListener('mouseleave', function() { restoreHighlight(); hideTooltip(); });
       group.addEventListener('focus', function() { highlight(node.id, true); });
-      group.addEventListener('blur', function() { highlight(selectedId); });
-      group.addEventListener('click', function() { selectNode(node.id, false); });
+      group.addEventListener('blur', function() { restoreHighlight(); });
+      group.addEventListener('click', function() { pinNode(node.id); });
       group.addEventListener('dblclick', function() { setOrigin(node.id); });
       group.addEventListener('keydown', function(event) {
         if (event.key === 'Enter' || event.key === ' ') {
           event.preventDefault();
-          selectNode(node.id, false);
+          pinNode(node.id);
+        } else if (event.key === 'Escape') {
+          clearPin();
         }
       });
       nodeLayer.appendChild(group);
@@ -514,12 +666,15 @@
       return '<li><button type="button" class="graph-list-item" data-graph-select="' + esc(node.id) + '">'
         + '<span class="graph-list-name">' + esc(node.paper.title) + '</span>'
         + '<span class="graph-list-meta">' + esc(shortLabel(node.paper))
-        + (node.citations ? ' · ' + node.citations.toLocaleString('en-US') + ' citations' : '')
+        + (node.citations ? ' · ' + citationLabel(node.citations) : '')
         + ' · ' + Math.round(node.score * 100) + '% similar</span></button></li>';
     }).join('');
   }
 
-  /** Mark a node's links; dimming the rest is reserved for hover and keyboard focus. */
+  /**
+   * Highlight one node and its direct neighbours. With dim set, everything else fades;
+   * hover and keyboard focus use this, and so does a pinned (clicked) node.
+   */
   function highlight(id, dim) {
     var svg = document.getElementById('graph-svg');
     if (!svg) return;
@@ -536,15 +691,36 @@
     svg.querySelectorAll('.graph-node').forEach(function(group) {
       var nodeId = group.getAttribute('data-id');
       group.classList.toggle('is-linked', linked.has(nodeId));
-      group.classList.toggle('is-selected', nodeId === selectedId);
+      group.classList.toggle('is-selected', nodeId === pinnedId);
     });
   }
 
-  function selectNode(id, scrollGraph) {
+  /** Return to the resting state: the pinned neighbourhood if any, otherwise no highlight. */
+  function restoreHighlight() {
+    highlight(pinnedId, Boolean(pinnedId));
+  }
+
+  /** Click on a node (or its list row): keep only it and its neighbours highlighted until cleared. */
+  function pinNode(id) {
+    if (!current || !current.byId.has(id)) return;
+    pinnedId = id;
+    selectedId = id;
+    showDetails(id);
+    restoreHighlight();
+  }
+
+  /** Click on empty canvas space: release the pin and show the origin again. */
+  function clearPin() {
+    if (!pinnedId) return;
+    pinnedId = '';
+    selectedId = originId;
+    showDetails(originId);
+    restoreHighlight();
+  }
+
+  function showDetails(id) {
     var node = current && current.byId.get(id);
     if (!node) return;
-    selectedId = id;
-    highlight(id);
     var paper = node.paper;
     var url = primaryUrl(paper);
     var authors = paperAuthors(paper);
@@ -553,21 +729,17 @@
       + '<h3>' + esc(paper.title) + '</h3>'
       + '<p class="graph-selected-meta">' + esc(authors.slice(0, 4).join(', ') + (authors.length > 4 ? ', et al.' : ''))
       + '<br>' + esc([venueLabel(paper), paperYear(paper) || ''].filter(Boolean).join(' · '))
-      + (node.citations ? ' · ' + node.citations.toLocaleString('en-US') + ' citations' : '') + '</p>'
+      + (node.citations ? ' · ' + citationLabel(node.citations) : '') + '</p>'
       + (paper.desc ? '<p class="graph-selected-desc">' + esc(paper.desc) + '</p>' : '')
       + '<div class="graph-selected-actions">'
       + (url ? '<a class="graph-action graph-action-primary" href="' + esc(url) + '" target="_blank" rel="noopener">Open paper ↗</a>' : '')
       + (node.origin ? '' : '<button type="button" class="graph-action" data-graph-origin="' + esc(paper.id) + '">Build graph from this paper</button>')
       + '</div>';
     document.querySelectorAll('.graph-list-item').forEach(function(button) {
-      var on = button.getAttribute('data-graph-select') === id;
+      var on = button.getAttribute('data-graph-select') === pinnedId;
       button.classList.toggle('is-selected', on);
       button.setAttribute('aria-pressed', String(on));
     });
-    if (scrollGraph) {
-      var group = document.querySelector('.graph-node[data-id="' + (window.CSS && CSS.escape ? CSS.escape(id) : id) + '"]');
-      if (group && group.scrollIntoView) group.scrollIntoView({ block: 'nearest', inline: 'nearest' });
-    }
   }
 
   function showTooltip(node, event) {
@@ -575,7 +747,7 @@
     var wrap = tip && tip.parentElement;
     if (!tip || !wrap) return;
     tip.innerHTML = '<strong>' + esc(node.paper.title) + '</strong><span>' + esc(shortLabel(node.paper))
-      + (node.citations ? ' · ' + node.citations.toLocaleString('en-US') + ' citations' : '') + '</span>';
+      + (node.citations ? ' · ' + citationLabel(node.citations) : '') + '</span>';
     tip.hidden = false;
     var box = wrap.getBoundingClientRect();
     var x = event.clientX - box.left + 14;
@@ -594,7 +766,6 @@
     if (!papers.length) return false;
     if (!index || index.entries.length !== papers.length) {
       index = buildIndex(papers);
-      fillOriginOptions();
     }
     return true;
   }
@@ -618,6 +789,7 @@
   function openPaperGraph(id) {
     originId = id;
     selectedId = id;
+    pinnedId = '';
     current = null;
     /* global setTopLevelTab */
     if (typeof setTopLevelTab === 'function') setTopLevelTab('graph', { userInitiated: true });
