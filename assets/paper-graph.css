@@ -59,15 +59,112 @@
   font-weight: 400;
 }
 
-.graph-origin-control input {
-  width: min(420px, 78vw);
+.graph-origin-control { flex: 1 1 420px; }
+
+/* Origin search combobox */
+.graph-combobox {
+  position: relative;
+  width: min(460px, 100%);
 }
 
-.graph-hint {
-  flex-basis: 100%;
+.graph-combobox-icon {
+  position: absolute;
+  top: 50%;
+  left: 11px;
+  width: 16px;
+  height: 16px;
+  transform: translateY(-50%);
+  fill: none;
+  stroke: var(--text-muted);
+  stroke-width: 2;
+  stroke-linecap: round;
+  pointer-events: none;
+}
+
+.graph-control .graph-combobox input {
+  width: 100%;
+  padding-left: 34px;
+  border-radius: 10px;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.graph-control .graph-combobox input:focus {
+  outline: none;
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 18%, transparent);
+}
+
+.graph-combobox input[aria-expanded="true"] {
+  border-bottom-left-radius: 4px;
+  border-bottom-right-radius: 4px;
+}
+
+.graph-combobox-list {
+  position: absolute;
+  z-index: 20;
+  top: calc(100% + 6px);
+  left: 0;
+  right: 0;
+  max-height: min(360px, 60vh);
   margin: 0;
+  padding: 6px;
+  overflow-y: auto;
+  list-style: none;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: var(--bg);
+  box-shadow: 0 14px 34px rgba(15, 23, 42, 0.16), 0 2px 6px rgba(15, 23, 42, 0.06);
+  overscroll-behavior: contain;
+}
+
+.graph-combobox-list[hidden] { display: none; }
+
+.graph-combobox-heading {
+  padding: 6px 10px 4px;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+}
+
+.graph-combobox-option {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 8px 10px;
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+.graph-combobox-option.is-active { background: color-mix(in srgb, var(--accent) 12%, transparent); }
+.graph-combobox-option.is-current .graph-combobox-title { color: var(--accent); }
+
+.graph-combobox-title {
+  font-size: 13.5px;
+  font-weight: 600;
+  line-height: 1.35;
+  color: var(--text);
+}
+
+.graph-combobox-title mark {
+  padding: 0 1px;
+  border-radius: 3px;
+  background: color-mix(in srgb, var(--accent) 22%, transparent);
+  color: inherit;
+}
+
+.graph-combobox-meta {
   font-size: 12px;
-  color: var(--text-dim, var(--text-muted));
+  font-weight: 400;
+  color: var(--text-muted);
+}
+
+.graph-combobox-empty {
+  padding: 12px 10px;
+  font-size: 13px;
+  font-weight: 400;
+  color: var(--text-muted);
 }
 
 .graph-body {
@@ -117,7 +214,12 @@
   stroke-width: 3;
 }
 
-.graph-svg.has-focus .graph-node:not(.is-linked) { opacity: 0.35; }
+/* Faded nodes stay opaque so the dimmed edges behind them do not show through. */
+.graph-svg.has-focus .graph-node:not(.is-linked) circle {
+  fill: color-mix(in srgb, var(--accent) 10%, var(--bg));
+  stroke: color-mix(in srgb, var(--text) 16%, var(--bg));
+}
+.graph-svg.has-focus .graph-node:not(.is-linked) .graph-label { opacity: 0.4; }
 .graph-node.is-selected circle,
 .graph-node:focus-visible circle { stroke: var(--text); stroke-width: 3; }
 

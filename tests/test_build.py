@@ -2029,13 +2029,22 @@ process.stdout.write(JSON.stringify({
         for snippet in (
             '<button type="button" class="top-level-tab" id="graph-tab" role="tab" aria-controls="graph-panel" aria-selected="false" tabindex="-1">Graph</button>',
             '<section class="top-level-panel graph-panel" id="graph-panel" role="tabpanel" aria-labelledby="graph-tab" tabindex="0" hidden></section>',
-            '<script src="assets/paper-graph.js?v=1"></script>',
-            '<link rel="stylesheet" href="assets/paper-graph.css?v=1" />',
+            '<script src="assets/paper-graph.js?v=2"></script>',
+            '<link rel="stylesheet" href="assets/paper-graph.css?v=2" />',
             "if (hash === '#graph') return 'graph';",
         ):
             self.assertIn(snippet, html)
         self.assertTrue((REPO_ROOT / "assets" / "paper-graph.js").exists())
         self.assertTrue((REPO_ROOT / "assets" / "paper-graph.css").exists())
+        source = (REPO_ROOT / "assets" / "paper-graph.js").read_text(encoding="utf-8")
+        # Origin search is a styled combobox, not the browser's native datalist.
+        self.assertIn('role="combobox"', source)
+        self.assertIn('role="listbox"', source)
+        self.assertNotIn("<datalist", source)
+        # Clicking a node pins its neighbourhood; clicking empty canvas clears it.
+        self.assertIn("function pinNode(id)", source)
+        self.assertIn("function clearPin()", source)
+        self.assertIn("if (!event.target.closest('.graph-node')) clearPin();", source)
 
     def test_paper_graph_links_similar_papers(self):
         """Similarity puts a paper's topical neighbour ahead of an unrelated paper, and the layout is finite."""
