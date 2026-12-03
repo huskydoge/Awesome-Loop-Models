@@ -1,0 +1,22 @@
+title: 'Recurrence Strikes Back: Efficient Neural Decoding Beyond Transformers'
+authors:
+- Rostislav Gusev
+- Dmitry Artemasov
+year: 2026
+published_date: "2026-11-30"
+added_date: "2026-12-02"
+venue: arXiv
+survey_section:
+- applications/graphs-science
+loop_topology: whole-stack
+sharing: full
+depth_control: convergence
+claims:
+- compute-efficiency
+- memory-efficiency
+- param-efficiency
+comparison: []
+survey_core: false
+desc: Introduces Neural Syndrome Flow, an LDPC decoder that applies one shared learned message-passing transition for up to 12 Tanner-graph iterations and stops once the syndrome is satisfied, cutting BER about 2.7x against EfficientMPT on long codes with 2.20-2.98x fewer FLOPs.
+links:
+  arxiv: https://arxiv.org/abs/2612.00301
