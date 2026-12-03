@@ -50,7 +50,7 @@ List every section the entry belongs to; the first entry is its primary section.
 **§7 Systems and Infrastructure**
 
 - `systems/quantization-edge` — §7.1 Quantization and edge deployment (13 / 22)
-- `systems/kv-memory` — §7.2 KV cache and memory (19 / 37)
+- `systems/kv-memory` — §7.2 KV cache and memory (19 / 39)
 - `systems/batching-parallel` — §7.3 Loop-level batching, scheduling, and parallel execution (20 / 27)
 
 ### Part IV. Understanding and Applications
@@ -114,7 +114,7 @@ What the paper argues looping buys or costs (list, papers only).
 
 - `param-efficiency` (150)
 - `compute-efficiency` (175)
-- `memory-efficiency` (67)
+- `memory-efficiency` (69)
 - `data-efficiency` (24)
 - `expressivity` (37)
 - `length-generalization` (41)

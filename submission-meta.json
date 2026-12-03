@@ -868,6 +868,10 @@
         "count": 41
       },
       {
+        "label": "systems/kv-memory",
+        "count": 39
+      },
+      {
         "label": "understanding/interpretability",
         "count": 39
       },
@@ -881,10 +885,6 @@
       },
       {
         "label": "architecture/sharing",
-        "count": 37
-      },
-      {
-        "label": "systems/kv-memory",
         "count": 37
       },
       {
@@ -1041,7 +1041,7 @@
       },
       {
         "label": "memory-efficiency",
-        "count": 67
+        "count": 69
       },
       {
         "label": "failure-mode",
