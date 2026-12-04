@@ -41,9 +41,9 @@ citation_sources:
   semantic_scholar: 6
   opencitations: 0
 star_source_best: github_api
-github_stars: 68
+github_stars: 67
 star_sources:
-  github_api: 68
-metrics_updated: '2026-11-26'
+  github_api: 67
+metrics_updated: '2026-12-04'
 peer_reviewed: true
 venue_source: https://aclanthology.org/2026.findings-acl.2103/

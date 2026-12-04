@@ -20,9 +20,9 @@ claims:
 - memory-efficiency
 comparison: []
 survey_core: false
-desc: Introduces a diffusion-forcing sampler that refines recurrent-depth latents of
-  new tokens in parallel, speeding up 3.5B looped LMs up to 5x without retraining, and
-  shows Huginn-0125 can cache only each token's latest-recurrence KV at full-cache
+desc: Introduces a diffusion-forcing sampler that refines recurrent-depth latents
+  of new tokens in parallel, speeding up 3.5B looped LMs up to 5x without retraining,
+  and shows Huginn-0125 can cache only each token's latest-recurrence KV at full-cache
   GSM8K accuracy with r times less KV memory.
 links:
   arxiv: https://arxiv.org/abs/2510.14961
@@ -34,7 +34,7 @@ citation_sources:
   semantic_scholar: 16
   opencitations: 0
 star_source_best: github_api
-github_stars: 1007
+github_stars: 1008
 star_sources:
-  github_api: 1007
-metrics_updated: '2026-12-03'
+  github_api: 1008
+metrics_updated: '2026-12-04'

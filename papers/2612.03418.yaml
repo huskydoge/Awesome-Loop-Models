@@ -4,7 +4,7 @@ authors:
 - Shiwei Liu
 year: 2026
 published_date: '2026-12-02'
-added_date: "2026-12-03"
+added_date: '2026-12-03'
 venue: arXiv
 survey_section:
 - systems/batching-parallel
@@ -17,7 +17,13 @@ comparison: []
 survey_core: false
 desc: Introduces LoopD, which LoRA-adapts one shallow loop of a looped language model
   into a diffusion drafter that proposes token blocks inside the cross-depth pipeline,
-  reaching up to 5.76x lossless decoding speedup on Ouro-1.4B and beating LoopSpec and
-  LoopAhead on all five benchmarks.
+  reaching up to 5.76x lossless decoding speedup on Ouro-1.4B and beating LoopSpec
+  and LoopAhead on all five benchmarks.
 links:
   arxiv: https://arxiv.org/abs/2612.03418
+citation_source_best: semantic_scholar
+citations: 0
+citation_sources:
+  semantic_scholar: 0
+  opencitations: 0
+metrics_updated: '2026-12-04'

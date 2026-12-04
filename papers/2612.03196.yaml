@@ -1,5 +1,5 @@
-title: 'LoopT^3: Looped Test-Time Training as a Neural Optimizer for Feed-forward 3DGS
-  Reconstruction'
+title: 'LoopT^3: Looped Test-Time Training as a Neural Optimizer for Feed-forward
+  3DGS Reconstruction'
 authors:
 - Xujie Song
 - Haowei Sun
@@ -9,7 +9,7 @@ authors:
 - Henry X. Liu
 year: 2026
 published_date: '2026-12-02'
-added_date: "2026-12-03"
+added_date: '2026-12-03'
 venue: arXiv
 survey_section:
 - applications/flow-3d
@@ -26,3 +26,9 @@ desc: Introduces LoopT^3, which re-runs one weight-shared 24-layer test-time-tra
 links:
   arxiv: https://arxiv.org/abs/2612.03196
   project: https://michigan-traffic-lab.github.io/LoopT3
+citation_source_best: semantic_scholar
+citations: 0
+citation_sources:
+  semantic_scholar: 0
+  opencitations: 0
+metrics_updated: '2026-12-04'

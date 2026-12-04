@@ -31,13 +31,13 @@ links:
 citation_source_best: openalex
 citations: 56
 citation_sources:
-  semantic_scholar: 42
+  semantic_scholar: 43
   openalex: 56
   opencitations: 0
 star_source_best: github_api
 github_stars: 20
 star_sources:
   github_api: 20
-metrics_updated: '2026-12-02'
+metrics_updated: '2026-12-04'
 peer_reviewed: true
 venue_source: https://aclanthology.org/2023.emnlp-main.12/

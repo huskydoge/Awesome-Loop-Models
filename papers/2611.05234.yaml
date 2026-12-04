@@ -27,13 +27,13 @@ links:
   arxiv: https://arxiv.org/abs/2611.05234
   github: https://github.com/OSU-NLP-Group/ARLoop
 citation_source_best: semantic_scholar
-citations: 2
+citations: 3
 citation_sources:
-  semantic_scholar: 2
+  semantic_scholar: 3
   opencitations: 0
   openalex: 2
 star_source_best: github_api
 github_stars: 49
 star_sources:
   github_api: 49
-metrics_updated: '2026-12-03'
+metrics_updated: '2026-12-04'
