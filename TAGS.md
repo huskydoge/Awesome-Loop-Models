@@ -21,7 +21,7 @@ List every section the entry belongs to; the first entry is its primary section.
 
 **§3 Capabilities, Benefits and Trade-offs**
 
-- `capabilities/efficiency` — §3.1 Parameter, data, and compute efficiency (9 / 71)
+- `capabilities/efficiency` — §3.1 Parameter, data, and compute efficiency (9 / 72)
 - `capabilities/expressivity` — §3.2 Expressivity and reasoning capacity (20 / 25)
 - `capabilities/generalization` — §3.3 Length, easy-to-hard, and compositional generalization (14 / 31)
 
@@ -39,19 +39,19 @@ List every section the entry belongs to; the first entry is its primary section.
 **§5 Learning Algorithms**
 
 - `training/supervision-optimization` — §5.1 Supervision, credit assignment, and loop-specific optimization (31 / 85)
-- `training/post-training` — §5.2 Post-training and reinforcement learning (12 / 26)
+- `training/post-training` — §5.2 Post-training and reinforcement learning (13 / 27)
 - `training/retrofitting` — §5.3 Retrofitting pretrained models into looped models (22 / 45)
 
 **§6 Scaling Laws**
 
-- `scaling/compute-optimal` — §6.1 Parameter, depth, and compute-optimal scaling (12 / 31)
+- `scaling/compute-optimal` — §6.1 Parameter, depth, and compute-optimal scaling (12 / 32)
 - `scaling/test-time` — §6.2 Test-time scaling (15 / 63)
 
 **§7 Systems and Infrastructure**
 
 - `systems/quantization-edge` — §7.1 Quantization and edge deployment (13 / 22)
-- `systems/kv-memory` — §7.2 KV cache and memory (19 / 39)
-- `systems/batching-parallel` — §7.3 Loop-level batching, scheduling, and parallel execution (20 / 27)
+- `systems/kv-memory` — §7.2 KV cache and memory (20 / 40)
+- `systems/batching-parallel` — §7.3 Loop-level batching, scheduling, and parallel execution (21 / 28)
 
 ### Part IV. Understanding and Applications
 
@@ -65,7 +65,7 @@ List every section the entry belongs to; the first entry is its primary section.
 
 - `applications/language-speech-multimodal` — §9.1 Language, code, speech, and multimodal tasks (32 / 42)
 - `applications/vision` — §9.2 Visual recognition, restoration, and generation (27 / 43)
-- `applications/flow-3d` — §9.3 Flow, stereo, and 3D geometry (13 / 15)
+- `applications/flow-3d` — §9.3 Flow, stereo, and 3D geometry (14 / 16)
 - `applications/graphs-science` — §9.4 Graphs, structured data, and scientific modeling (23 / 33)
 - `applications/embodied-other` — §9.5 Embodied AI and other domains (31 / 36)
 
@@ -74,27 +74,27 @@ List every section the entry belongs to; the first entry is its primary section.
 **§10 Open Problems**
 
 - `open-problems/diffusion` — §10.1 Unification with diffusion models (5 / 20)
-- `open-problems/depth-into-time` — §10.2 Folding depth into time (14 / 22)
+- `open-problems/depth-into-time` — §10.2 Folding depth into time (15 / 23)
 - `open-problems/monitorability-safety` — §10.3 Monitorability and safety (1 / 4)
 
 ## Loop topology (`loop_topology`)
 
 Where the loop sits in the network (one value, papers only).
 
-- `whole-stack` (182)
-- `prelude-core-coda` (97)
+- `whole-stack` (184)
+- `prelude-core-coda` (98)
 - `partial` (51)
 - `hierarchical` (43)
 - `shifted-parallel` (26)
 - `implicit-fixed-point` (40)
-- `unspecified` (53)
+- `unspecified` (55)
 
 ## Sharing (`sharing`)
 
 How parameters are shared across iterations (one value, papers only).
 
-- `full` (426)
-- `partial-adapter` (42)
+- `full` (430)
+- `partial-adapter` (43)
 - `expert-routed` (13)
 - `unspecified` (11)
 
@@ -102,19 +102,19 @@ How parameters are shared across iterations (one value, papers only).
 
 How the number of iterations is decided (one value, papers only).
 
-- `fixed` (252)
-- `sampled-train` (47)
+- `fixed` (255)
+- `sampled-train` (48)
 - `adaptive-halting` (84)
 - `convergence` (52)
-- `unspecified` (57)
+- `unspecified` (58)
 
 ## Claims (`claims`)
 
 What the paper argues looping buys or costs (list, papers only).
 
-- `param-efficiency` (150)
-- `compute-efficiency` (175)
-- `memory-efficiency` (69)
+- `param-efficiency` (151)
+- `compute-efficiency` (178)
+- `memory-efficiency` (70)
 - `data-efficiency` (24)
 - `expressivity` (37)
 - `length-generalization` (41)
@@ -126,7 +126,7 @@ What the paper argues looping buys or costs (list, papers only).
 
 Which quantity is held fixed when the paper compares looped and untied models (list; empty when there is no such comparison).
 
-- `iso-param` (81)
-- `iso-flop` (52)
+- `iso-param` (82)
+- `iso-flop` (53)
 - `iso-depth` (49)
 - `unclear` (56)
