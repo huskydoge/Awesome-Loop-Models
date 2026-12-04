@@ -497,7 +497,6 @@
     "papers/2612.02451.yaml",
     "papers/2612.02990.yaml",
     "papers/2612.03067.yaml",
-    "papers/2612.03102.yaml",
     "papers/2612.03196.yaml",
     "papers/2612.03418.yaml",
     "papers/2612.03907.yaml",
@@ -843,7 +842,7 @@
       },
       {
         "label": "capabilities/efficiency",
-        "count": 73
+        "count": 72
       },
       {
         "label": "scaling/test-time",
@@ -863,7 +862,7 @@
       },
       {
         "label": "applications/vision",
-        "count": 44
+        "count": 43
       },
       {
         "label": "applications/language-speech-multimodal",
@@ -871,7 +870,7 @@
       },
       {
         "label": "architecture/topology",
-        "count": 42
+        "count": 41
       },
       {
         "label": "systems/kv-memory",
@@ -965,7 +964,7 @@
     "loop_topology": [
       {
         "label": "whole-stack",
-        "count": 185
+        "count": 184
       },
       {
         "label": "prelude-core-coda",
@@ -999,7 +998,7 @@
       },
       {
         "label": "partial-adapter",
-        "count": 44
+        "count": 43
       },
       {
         "label": "expert-routed",
@@ -1013,7 +1012,7 @@
     "depth_control": [
       {
         "label": "fixed",
-        "count": 256
+        "count": 255
       },
       {
         "label": "adaptive-halting",
@@ -1039,7 +1038,7 @@
       },
       {
         "label": "param-efficiency",
-        "count": 152
+        "count": 151
       },
       {
         "label": "test-time-scaling",
@@ -1081,11 +1080,11 @@
       },
       {
         "label": "iso-flop",
-        "count": 54
+        "count": 53
       },
       {
         "label": "iso-depth",
-        "count": 50
+        "count": 49
       }
     ]
   }
