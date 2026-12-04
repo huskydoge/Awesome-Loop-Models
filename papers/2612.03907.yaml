@@ -1,0 +1,37 @@
+title: 'Recurloop Transformer: Superposition Across Depth and Tokens'
+authors:
+- Wenjun Feng
+- Yifei Shen
+- Hao Liu
+- Jinbo Sun
+- Haoxiang Guan
+- Guang Liang
+- Xiaoqian Cheng
+- Zhouchen Lin
+- Bin Shao
+- Jiyan He
+year: 2026
+published_date: '2026-12-02'
+added_date: "2026-12-03"
+venue: arXiv
+survey_section:
+- open-problems/depth-into-time
+- capabilities/efficiency
+- scaling/compute-optimal
+loop_topology: prelude-core-coda
+sharing: full
+depth_control: sampled-train
+claims:
+- compute-efficiency
+- param-efficiency
+comparison:
+- iso-param
+- iso-flop
+survey_core: false
+desc: Introduces Recurloop, which pairs a looped Prelude-Core-Coda stack with gated two-stream
+  feedback of each position's final state into the next token, giving up to 2.39x FLOP
+  efficiency over looped baselines from 113M to 1.3B parameters and 73.24 vs 59.67
+  GSM8K at 1.3B.
+links:
+  arxiv: https://arxiv.org/abs/2612.03907
+  hf: https://huggingface.co/zgcagi/Recurloop-1.3B

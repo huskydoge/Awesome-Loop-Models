@@ -1,0 +1,31 @@
+title: 'Shallow Training, Deep Gains: Scaling Reward Fine-Tuning Across Depths in Looped
+  Models'
+authors:
+- Boshi Zhang
+- SiYuan Ma
+- Yudong Gao
+- Yutian Zhang
+- Fenghua Zhang
+- Xiaojin Huang
+- Runhan Huang
+year: 2026
+published_date: '2026-12-02'
+added_date: "2026-12-03"
+venue: arXiv
+survey_section:
+- training/post-training
+loop_topology: unspecified
+sharing: full
+depth_control: unspecified
+claims:
+- compute-efficiency
+comparison: []
+survey_core: false
+desc: Shows that reward fine-tuning looped models with shallow-depth rollouts and deploying
+  the shared block at full depth beats full-depth training under matched GPU time on
+  most image and language tests across six looped models, such as Ouro MATH-500 87.8 vs
+  84.8.
+links:
+  arxiv: https://arxiv.org/abs/2612.03067
+  github: https://github.com/DocZbs/ShallowTraining
+  project: https://doczbs.github.io/ShallowTraining/

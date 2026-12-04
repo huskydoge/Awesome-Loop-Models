@@ -495,6 +495,12 @@
     "papers/2612.00301.yaml",
     "papers/2612.00989.yaml",
     "papers/2612.02451.yaml",
+    "papers/2612.02990.yaml",
+    "papers/2612.03067.yaml",
+    "papers/2612.03102.yaml",
+    "papers/2612.03196.yaml",
+    "papers/2612.03418.yaml",
+    "papers/2612.03907.yaml",
     "papers/edge-recvit-efficient-vision-transformer-via-semantic-refined-dynamic-recursion.yaml",
     "papers/implicitly-defined-neural-networks-for-sequence-labeling.yaml",
     "papers/openreview-chaingpt.yaml",
@@ -837,7 +843,7 @@
       },
       {
         "label": "capabilities/efficiency",
-        "count": 71
+        "count": 73
       },
       {
         "label": "scaling/test-time",
@@ -857,7 +863,7 @@
       },
       {
         "label": "applications/vision",
-        "count": 43
+        "count": 44
       },
       {
         "label": "applications/language-speech-multimodal",
@@ -865,11 +871,11 @@
       },
       {
         "label": "architecture/topology",
-        "count": 41
+        "count": 42
       },
       {
         "label": "systems/kv-memory",
-        "count": 39
+        "count": 40
       },
       {
         "label": "understanding/interpretability",
@@ -896,20 +902,20 @@
         "count": 33
       },
       {
+        "label": "scaling/compute-optimal",
+        "count": 32
+      },
+      {
         "label": "capabilities/generalization",
         "count": 31
       },
       {
-        "label": "scaling/compute-optimal",
-        "count": 31
-      },
-      {
         "label": "systems/batching-parallel",
-        "count": 27
+        "count": 28
       },
       {
         "label": "training/post-training",
-        "count": 26
+        "count": 27
       },
       {
         "label": "capabilities/expressivity",
@@ -917,7 +923,7 @@
       },
       {
         "label": "open-problems/depth-into-time",
-        "count": 22
+        "count": 23
       },
       {
         "label": "systems/quantization-edge",
@@ -933,7 +939,7 @@
       },
       {
         "label": "applications/flow-3d",
-        "count": 15
+        "count": 16
       },
       {
         "label": "foundations/implicit",
@@ -959,15 +965,15 @@
     "loop_topology": [
       {
         "label": "whole-stack",
-        "count": 182
+        "count": 185
       },
       {
         "label": "prelude-core-coda",
-        "count": 97
+        "count": 98
       },
       {
         "label": "unspecified",
-        "count": 53
+        "count": 55
       },
       {
         "label": "partial",
@@ -989,11 +995,11 @@
     "sharing": [
       {
         "label": "full",
-        "count": 426
+        "count": 430
       },
       {
         "label": "partial-adapter",
-        "count": 42
+        "count": 44
       },
       {
         "label": "expert-routed",
@@ -1007,7 +1013,7 @@
     "depth_control": [
       {
         "label": "fixed",
-        "count": 252
+        "count": 256
       },
       {
         "label": "adaptive-halting",
@@ -1015,7 +1021,7 @@
       },
       {
         "label": "unspecified",
-        "count": 57
+        "count": 58
       },
       {
         "label": "convergence",
@@ -1023,17 +1029,17 @@
       },
       {
         "label": "sampled-train",
-        "count": 47
+        "count": 48
       }
     ],
     "claims": [
       {
         "label": "compute-efficiency",
-        "count": 175
+        "count": 178
       },
       {
         "label": "param-efficiency",
-        "count": 150
+        "count": 152
       },
       {
         "label": "test-time-scaling",
@@ -1041,7 +1047,7 @@
       },
       {
         "label": "memory-efficiency",
-        "count": 69
+        "count": 70
       },
       {
         "label": "failure-mode",
@@ -1067,7 +1073,7 @@
     "comparison": [
       {
         "label": "iso-param",
-        "count": 81
+        "count": 82
       },
       {
         "label": "unclear",
@@ -1075,11 +1081,11 @@
       },
       {
         "label": "iso-flop",
-        "count": 52
+        "count": 54
       },
       {
         "label": "iso-depth",
-        "count": 49
+        "count": 50
       }
     ]
   }

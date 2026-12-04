@@ -1,0 +1,26 @@
+title: 'BiLoopFormer: Reusing a Shared Transformer Stack Forward and Backward for Vision'
+authors:
+- Zhuoran Zheng
+year: 2026
+published_date: '2026-12-02'
+added_date: "2026-12-03"
+venue: arXiv
+survey_section:
+- architecture/topology
+- applications/vision
+- capabilities/efficiency
+loop_topology: whole-stack
+sharing: partial-adapter
+depth_control: fixed
+claims:
+- param-efficiency
+comparison:
+- iso-flop
+- iso-depth
+survey_core: false
+desc: Introduces BiLoopFormer, which sweeps one shared Transformer stack forward under
+  a prefix mask and backward under a suffix mask, reaching 64.58% on CIFAR-10 with 3.6x
+  fewer parameters than a FLOP-matched ViT (67.33%) while a compute-matched ResNet
+  still wins.
+links:
+  arxiv: https://arxiv.org/abs/2612.03102

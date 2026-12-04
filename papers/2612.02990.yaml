@@ -1,0 +1,34 @@
+title: 'DLA: Decomposed Latent Attention for Looped Language Models'
+authors:
+- Zhenhe Wu
+- Weihua He
+- Xinlai Kang
+- Yaping Jin
+- Haoyu Wang
+- Hanlin Xu
+- Weizhe Lin
+- Yonghan Dong
+- Yihang Lou
+- Xianjie Wu
+- Yaoyuan Wang
+- Jie Hu
+- Hanting Chen
+year: 2026
+published_date: '2026-12-02'
+added_date: "2026-12-03"
+venue: arXiv
+survey_section:
+- systems/kv-memory
+loop_topology: unspecified
+sharing: full
+depth_control: fixed
+claims:
+- memory-efficiency
+comparison: []
+survey_core: false
+desc: Introduces DLA, which caches the cross-loop mean of keys and values at full width
+  plus low-rank contrast codes for each loop; on Ouro-1.4B-Thinking and Huginn-3.5B it
+  cuts resident memory 23.5% against LLA, and its sliding-window variant cuts it 15.2%
+  against HLA.
+links:
+  arxiv: https://arxiv.org/abs/2612.02990
