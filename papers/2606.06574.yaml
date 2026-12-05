@@ -25,14 +25,14 @@ links:
   alphaxiv: https://www.alphaxiv.org/abs/2606.06574
   github: https://github.com/tianyi-lab/PoLar
   openreview: https://openreview.net/forum?id=pl10b6EQAN
-citations: 16
+citations: 17
 citation_sources:
-  semantic_scholar: 16
-  openalex: 14
+  semantic_scholar: 17
+  openalex: 15
   opencitations: 0
 citation_source_best: semantic_scholar
-metrics_updated: '2026-11-30'
-github_stars: 51
+metrics_updated: '2026-12-05'
+github_stars: 52
 star_sources:
-  github_api: 51
+  github_api: 52
 star_source_best: github_api

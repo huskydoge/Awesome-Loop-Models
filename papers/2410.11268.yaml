@@ -27,11 +27,11 @@ links:
   arxiv: https://arxiv.org/abs/2410.11268
   openreview: https://openreview.net/forum?id=4C1aRz2gRq
 citation_source_best: semantic_scholar
-citations: 34
+citations: 35
 citation_sources:
-  semantic_scholar: 34
-  openalex: 30
+  semantic_scholar: 35
+  openalex: 31
   opencitations: 0
-metrics_updated: '2026-12-02'
+metrics_updated: '2026-12-05'
 peer_reviewed: true
 venue_source: https://proceedings.mlr.press/v258/chen25i.html
