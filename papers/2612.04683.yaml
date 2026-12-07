@@ -1,0 +1,26 @@
+title: 'Loop Deeper or Branch Wider? Final-Loop Mixtures for Looped Language Models'
+authors:
+- Jonathan Williams
+- Wenhao Chai
+- Esin Türeci
+- Karthik R. Narasimhan
+year: 2026
+published_date: '2026-12-02'
+added_date: "2026-12-06"
+venue: arXiv
+survey_section:
+- architecture/topology
+- scaling/compute-optimal
+loop_topology: whole-stack
+sharing: full
+depth_control: fixed
+claims:
+- compute-efficiency
+comparison: []
+survey_core: false
+desc: Runs the last loop of a looped language model twice in parallel, from the hidden
+  state and from a learned offset of it, and gates the two predictions; at equal training
+  FLOPs this beats adding a loop in 5 of 6 in-distribution and all 6 out-of-distribution
+  settings from 150M to 500M while decoding 14-29% faster.
+links:
+  arxiv: https://arxiv.org/abs/2612.04683

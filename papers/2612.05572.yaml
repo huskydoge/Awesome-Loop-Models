@@ -1,0 +1,26 @@
+title: 'LOON: Efficient Self-Speculative Decoding for Looped Language Models on Mobile
+  NPUs'
+authors:
+- Zhe Dong
+- Guanyu Cai
+- Jiliang Wang
+year: 2026
+published_date: '2026-12-03'
+added_date: "2026-12-06"
+venue: arXiv
+survey_section:
+- systems/quantization-edge
+- systems/batching-parallel
+loop_topology: whole-stack
+sharing: full
+depth_control: fixed
+claims:
+- compute-efficiency
+comparison: []
+survey_core: false
+desc: Presents LOON, a training-free mobile-NPU runtime for cross-round self-speculative
+  decoding of looped language models that batches projections by step, groups attention
+  and KV by round and checks drafts early, reaching 1.31-3.94x the decode throughput
+  of the fastest baseline across 27 phone, model and task settings.
+links:
+  arxiv: https://arxiv.org/abs/2612.05572

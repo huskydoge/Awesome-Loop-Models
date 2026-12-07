@@ -1,0 +1,37 @@
+title: 'LoopDrive: Compact End-to-End Autonomous Driving with Selectively Looped Transformers'
+authors:
+- Haodi Weng
+- Bohan Li
+- Tong Zhao
+- Dongcheng Luo
+- Zhenxin Diao
+- Xiwu Chen
+- Feiyang Tan
+- Hangning Zhou
+- Hao Zhao
+year: 2026
+published_date: '2026-12-03'
+added_date: "2026-12-06"
+venue: arXiv
+survey_section:
+- applications/embodied-other
+- capabilities/efficiency
+- training/retrofitting
+loop_topology: prelude-core-coda
+sharing: partial-adapter
+depth_control: sampled-train
+claims:
+- param-efficiency
+- compute-efficiency
+- failure-mode
+comparison:
+- unclear
+survey_core: false
+desc: Introduces LoopDrive, which loops shared blocks in the perception encoder (distilled
+  from DINOv2, then LoRA-adapted) and the trajectory decoder of the DrivoR planner while
+  keeping the scorer untied, matching DrivoR on NAVSIM-v1 (93.8 vs 93.7 PDMS) with 48%
+  fewer parameters and 16.5% fewer GFLOPs.
+links:
+  arxiv: https://arxiv.org/abs/2612.06316
+  github: https://github.com/AFARI-Research/LoopDrive
+  project: https://victorvv-1024.github.io/LoopDrive/
