@@ -31,13 +31,13 @@ links:
   arxiv: https://arxiv.org/abs/2611.34923
   github: https://github.com/hustvl/MoLT
 citation_source_best: semantic_scholar
-citations: 3
+citations: 4
 citation_sources:
-  semantic_scholar: 3
+  semantic_scholar: 4
   openalex: 2
   opencitations: 0
 star_source_best: github_api
-github_stars: 172
+github_stars: 175
 star_sources:
-  github_api: 172
-metrics_updated: '2026-12-06'
+  github_api: 175
+metrics_updated: '2026-12-07'

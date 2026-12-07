@@ -27,13 +27,13 @@ links:
   arxiv: https://arxiv.org/abs/2507.02199
   openreview: https://openreview.net/forum?id=roIQdXMuEj
   github: https://github.com/wenquanlu/huginn-latent-cot
-citations: 32
-metrics_updated: '2026-11-18'
+citations: 33
+metrics_updated: '2026-12-07'
 citation_sources:
-  semantic_scholar: 32
+  semantic_scholar: 33
   opencitations: 0
 citation_source_best: semantic_scholar
-github_stars: 23
+github_stars: 22
 star_sources:
-  github_api: 23
+  github_api: 22
 star_source_best: github_api
