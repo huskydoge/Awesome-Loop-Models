@@ -11,7 +11,7 @@ authors:
 - Hao Zhao
 year: 2026
 published_date: '2026-12-03'
-added_date: "2026-12-06"
+added_date: '2026-12-06'
 venue: arXiv
 survey_section:
 - applications/embodied-other
@@ -28,10 +28,21 @@ comparison:
 - unclear
 survey_core: false
 desc: Introduces LoopDrive, which loops shared blocks in the perception encoder (distilled
-  from DINOv2, then LoRA-adapted) and the trajectory decoder of the DrivoR planner while
-  keeping the scorer untied, matching DrivoR on NAVSIM-v1 (93.8 vs 93.7 PDMS) with 48%
-  fewer parameters and 16.5% fewer GFLOPs.
+  from DINOv2, then LoRA-adapted) and the trajectory decoder of the DrivoR planner
+  while keeping the scorer untied, matching DrivoR on NAVSIM-v1 (93.8 vs 93.7 PDMS)
+  with 48% fewer parameters and 16.5% fewer GFLOPs.
 links:
   arxiv: https://arxiv.org/abs/2612.06316
   github: https://github.com/AFARI-Research/LoopDrive
   project: https://victorvv-1024.github.io/LoopDrive/
+citation_source_best: semantic_scholar
+citations: 0
+citation_sources:
+  semantic_scholar: 0
+  openalex: 0
+  opencitations: 0
+star_source_best: github_api
+github_stars: 46
+star_sources:
+  github_api: 46
+metrics_updated: '2026-12-07'

@@ -6,7 +6,7 @@ authors:
 - Jiliang Wang
 year: 2026
 published_date: '2026-12-03'
-added_date: "2026-12-06"
+added_date: '2026-12-06'
 venue: arXiv
 survey_section:
 - systems/quantization-edge
@@ -24,3 +24,10 @@ desc: Presents LOON, a training-free mobile-NPU runtime for cross-round self-spe
   of the fastest baseline across 27 phone, model and task settings.
 links:
   arxiv: https://arxiv.org/abs/2612.05572
+citation_source_best: semantic_scholar
+citations: 0
+citation_sources:
+  semantic_scholar: 0
+  openalex: 0
+  opencitations: 0
+metrics_updated: '2026-12-07'

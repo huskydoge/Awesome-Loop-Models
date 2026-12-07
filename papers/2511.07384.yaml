@@ -33,9 +33,9 @@ links:
   arxiv: https://arxiv.org/abs/2511.07384
   github: https://github.com/mcleish7/retrofitting-recurrence
   hf: https://huggingface.co/collections/tomg-group-umd/retrofitting-recurrence
-citations: 95
+citations: 96
 citation_sources:
-  semantic_scholar: 95
+  semantic_scholar: 96
   openalex: 81
   opencitations: 0
 citation_source_best: semantic_scholar

@@ -9,7 +9,7 @@ authors:
 year: 2026
 published_date: '2026-11-04'
 added_date: '2026-11-05'
-venue: "Second BabyLM Workshop"
+venue: Second BabyLM Workshop
 survey_section:
 - capabilities/efficiency
 - understanding/failure-modes
@@ -30,11 +30,11 @@ desc: Compares a 12-layer stack looped four times with standard Transformers und
 links:
   arxiv: https://arxiv.org/abs/2611.06206
 citation_source_best: semantic_scholar
-citations: 0
+citations: 1
 citation_sources:
-  semantic_scholar: 0
+  semantic_scholar: 1
   openalex: 0
   opencitations: 0
-metrics_updated: '2026-11-08'
+metrics_updated: '2026-12-07'
 peer_reviewed: true
-venue_source: "https://aclanthology.org/2026.babylm-main.43/"
+venue_source: https://aclanthology.org/2026.babylm-main.43/

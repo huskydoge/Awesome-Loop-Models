@@ -23,8 +23,8 @@ links:
   alphaxiv: https://www.alphaxiv.org/abs/2607.15456
 citations: 23
 citation_sources:
-  semantic_scholar: 22
+  semantic_scholar: 23
   openalex: 23
   opencitations: 0
-citation_source_best: openalex
+citation_source_best: semantic_scholar
 metrics_updated: '2026-12-07'

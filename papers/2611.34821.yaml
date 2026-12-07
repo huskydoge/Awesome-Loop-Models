@@ -33,10 +33,10 @@ links:
   github: https://github.com/datamllab/LoopTitan
   project: https://datamllab.github.io/LoopTitan/
   hf: https://huggingface.co/NaturalScale
-citation_source_best: openalex
+citation_source_best: semantic_scholar
 citations: 1
 citation_sources:
-  semantic_scholar: 0
+  semantic_scholar: 1
   openalex: 1
   opencitations: 0
 star_source_best: github_api

@@ -26,9 +26,9 @@ desc: Shows that in Huginn-0125 and Raven-Llama only late loops need accurate pr
 links:
   arxiv: https://arxiv.org/abs/2610.34436
 citation_source_best: semantic_scholar
-citations: 0
+citations: 1
 citation_sources:
-  semantic_scholar: 0
+  semantic_scholar: 1
   opencitations: 0
   openalex: 0
-metrics_updated: '2026-10-29'
+metrics_updated: '2026-12-07'
