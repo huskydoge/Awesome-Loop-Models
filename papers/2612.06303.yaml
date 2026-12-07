@@ -1,0 +1,25 @@
+title: 'What Extra Euler Steps Reveal About Residual Networks: Feature Dynamics in
+  Weight-Tied and Untied Stages'
+authors:
+- Jaume Ivars Grimalt
+year: 2026
+published_date: '2026-12-03'
+added_date: "2026-12-06"
+venue: arXiv
+survey_section:
+- understanding/why
+- understanding/interpretability
+loop_topology: partial
+sharing: full
+depth_control: fixed
+claims: []
+comparison:
+- iso-depth
+survey_core: false
+desc: Applies each residual block of trained ConvNeXt, Swin and ResNet models R times
+  at step 1/R, finding refinement costs under one top-1 point while changing the horizon
+  collapses accuracy, and shows a weight-tied ConvNeXt-T stage forms one smooth flow
+  that loses 1.40 points with 34% fewer parameters.
+links:
+  arxiv: https://arxiv.org/abs/2612.06303
+  github: https://github.com/jaume2000/dynamics_skip_nn

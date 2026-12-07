@@ -1,0 +1,26 @@
+title: 'EvoReasoner: Geometry Guided Expert Specialization for Recursive Reasoning'
+authors:
+- Haowen Chen
+- Han Li
+- Junyu Zhong
+- Guozhang Chen
+year: 2026
+published_date: '2026-12-03'
+added_date: "2026-12-06"
+venue: arXiv
+survey_section:
+- architecture/sharing
+- architecture/depth-control
+loop_topology: hierarchical
+sharing: expert-routed
+depth_control: adaptive-halting
+claims:
+- compute-efficiency
+comparison: []
+survey_core: false
+desc: Builds a cascade of Tiny Recursive Model experts in which each successor inherits
+  its parent, doubles the recurrent budget and fine-tunes on failure-enriched inputs
+  found by clustering recurrent CLS states, reaching 95.78% on Sudoku-Extreme, 9.45
+  points above TRM-64 with 55% fewer recurrent steps.
+links:
+  arxiv: https://arxiv.org/abs/2612.04990
