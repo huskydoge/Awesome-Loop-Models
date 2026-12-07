@@ -501,9 +501,7 @@
     "papers/2612.03418.yaml",
     "papers/2612.03907.yaml",
     "papers/2612.04683.yaml",
-    "papers/2612.04990.yaml",
     "papers/2612.05572.yaml",
-    "papers/2612.06303.yaml",
     "papers/2612.06316.yaml",
     "papers/edge-recvit-efficient-vision-transformer-via-semantic-refined-dynamic-recursion.yaml",
     "papers/implicitly-defined-neural-networks-for-sequence-labeling.yaml",
@@ -839,7 +837,7 @@
     "survey_section": [
       {
         "label": "architecture/depth-control",
-        "count": 97
+        "count": 96
       },
       {
         "label": "training/supervision-optimization",
@@ -883,11 +881,7 @@
       },
       {
         "label": "understanding/interpretability",
-        "count": 40
-      },
-      {
-        "label": "architecture/sharing",
-        "count": 38
+        "count": 39
       },
       {
         "label": "architecture/state-memory",
@@ -899,6 +893,10 @@
       },
       {
         "label": "architecture/hybrid",
+        "count": 37
+      },
+      {
+        "label": "architecture/sharing",
         "count": 37
       },
       {
@@ -935,7 +933,7 @@
       },
       {
         "label": "understanding/why",
-        "count": 22
+        "count": 21
       },
       {
         "label": "open-problems/diffusion",
@@ -981,11 +979,11 @@
       },
       {
         "label": "partial",
-        "count": 52
+        "count": 51
       },
       {
         "label": "hierarchical",
-        "count": 44
+        "count": 43
       },
       {
         "label": "implicit-fixed-point",
@@ -999,7 +997,7 @@
     "sharing": [
       {
         "label": "full",
-        "count": 433
+        "count": 432
       },
       {
         "label": "partial-adapter",
@@ -1007,7 +1005,7 @@
       },
       {
         "label": "expert-routed",
-        "count": 14
+        "count": 13
       },
       {
         "label": "unspecified",
@@ -1017,11 +1015,11 @@
     "depth_control": [
       {
         "label": "fixed",
-        "count": 258
+        "count": 257
       },
       {
         "label": "adaptive-halting",
-        "count": 85
+        "count": 84
       },
       {
         "label": "unspecified",
@@ -1039,7 +1037,7 @@
     "claims": [
       {
         "label": "compute-efficiency",
-        "count": 182
+        "count": 181
       },
       {
         "label": "param-efficiency",
@@ -1089,7 +1087,7 @@
       },
       {
         "label": "iso-depth",
-        "count": 50
+        "count": 49
       }
     ]
   }
