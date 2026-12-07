@@ -20,10 +20,10 @@ desc: Introduces ACT, a deterministic differentiable halting algorithm that lets
   and emitting an output.
 links:
   arxiv: https://arxiv.org/abs/1603.08983
-citations: 1143
+citations: 1144
 citation_sources:
-  semantic_scholar: 1033
-  openalex: 1143
+  semantic_scholar: 1036
+  openalex: 1144
   opencitations: 1
 citation_source_best: openalex
-metrics_updated: '2026-12-06'
+metrics_updated: '2026-12-07'
