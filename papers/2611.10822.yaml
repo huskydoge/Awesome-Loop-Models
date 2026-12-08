@@ -5,7 +5,9 @@ authors:
 year: 2026
 published_date: '2026-11-07'
 added_date: '2026-11-10'
-venue: arXiv
+venue: NeurIPS
+peer_reviewed: true
+venue_source: https://neurips.cc/virtual/2026/poster/153029
 survey_section:
 - architecture/depth-control
 - applications/embodied-other

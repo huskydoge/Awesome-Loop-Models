@@ -503,6 +503,9 @@
     "papers/2612.04683.yaml",
     "papers/2612.05572.yaml",
     "papers/2612.06316.yaml",
+    "papers/2612.06822.yaml",
+    "papers/2612.07005.yaml",
+    "papers/2612.07682.yaml",
     "papers/edge-recvit-efficient-vision-transformer-via-semantic-refined-dynamic-recursion.yaml",
     "papers/implicitly-defined-neural-networks-for-sequence-labeling.yaml",
     "papers/openreview-chaingpt.yaml",
@@ -845,7 +848,7 @@
       },
       {
         "label": "capabilities/efficiency",
-        "count": 73
+        "count": 74
       },
       {
         "label": "scaling/test-time",
@@ -864,12 +867,12 @@
         "count": 46
       },
       {
-        "label": "applications/vision",
+        "label": "applications/language-speech-multimodal",
         "count": 43
       },
       {
-        "label": "applications/language-speech-multimodal",
-        "count": 42
+        "label": "applications/vision",
+        "count": 43
       },
       {
         "label": "architecture/topology",
@@ -877,11 +880,19 @@
       },
       {
         "label": "systems/kv-memory",
-        "count": 40
+        "count": 41
       },
       {
         "label": "understanding/interpretability",
         "count": 39
+      },
+      {
+        "label": "architecture/hybrid",
+        "count": 38
+      },
+      {
+        "label": "architecture/sharing",
+        "count": 38
       },
       {
         "label": "architecture/state-memory",
@@ -892,16 +903,8 @@
         "count": 37
       },
       {
-        "label": "architecture/hybrid",
-        "count": 37
-      },
-      {
-        "label": "architecture/sharing",
-        "count": 37
-      },
-      {
         "label": "applications/graphs-science",
-        "count": 33
+        "count": 34
       },
       {
         "label": "scaling/compute-optimal",
@@ -917,7 +920,7 @@
       },
       {
         "label": "training/post-training",
-        "count": 27
+        "count": 28
       },
       {
         "label": "capabilities/expressivity",
@@ -932,12 +935,12 @@
         "count": 23
       },
       {
-        "label": "understanding/why",
+        "label": "open-problems/diffusion",
         "count": 21
       },
       {
-        "label": "open-problems/diffusion",
-        "count": 20
+        "label": "understanding/why",
+        "count": 21
       },
       {
         "label": "applications/flow-3d",
@@ -971,15 +974,15 @@
       },
       {
         "label": "prelude-core-coda",
-        "count": 99
+        "count": 100
       },
       {
         "label": "unspecified",
-        "count": 55
+        "count": 56
       },
       {
         "label": "partial",
-        "count": 51
+        "count": 52
       },
       {
         "label": "hierarchical",
@@ -997,11 +1000,11 @@
     "sharing": [
       {
         "label": "full",
-        "count": 432
+        "count": 434
       },
       {
         "label": "partial-adapter",
-        "count": 44
+        "count": 45
       },
       {
         "label": "expert-routed",
@@ -1015,7 +1018,7 @@
     "depth_control": [
       {
         "label": "fixed",
-        "count": 257
+        "count": 259
       },
       {
         "label": "adaptive-halting",
@@ -1031,7 +1034,7 @@
       },
       {
         "label": "sampled-train",
-        "count": 49
+        "count": 50
       }
     ],
     "claims": [
@@ -1041,7 +1044,7 @@
       },
       {
         "label": "param-efficiency",
-        "count": 152
+        "count": 153
       },
       {
         "label": "test-time-scaling",
@@ -1049,7 +1052,7 @@
       },
       {
         "label": "memory-efficiency",
-        "count": 70
+        "count": 72
       },
       {
         "label": "failure-mode",
@@ -1075,7 +1078,7 @@
     "comparison": [
       {
         "label": "iso-param",
-        "count": 82
+        "count": 83
       },
       {
         "label": "unclear",
@@ -1083,11 +1086,11 @@
       },
       {
         "label": "iso-flop",
-        "count": 53
+        "count": 54
       },
       {
         "label": "iso-depth",
-        "count": 49
+        "count": 50
       }
     ]
   }
