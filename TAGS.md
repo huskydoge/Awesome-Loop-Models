@@ -21,7 +21,7 @@ List every section the entry belongs to; the first entry is its primary section.
 
 **§3 Capabilities, Benefits and Trade-offs**
 
-- `capabilities/efficiency` — §3.1 Parameter, data, and compute efficiency (10 / 74)
+- `capabilities/efficiency` — §3.1 Parameter, data, and compute efficiency (9 / 73)
 - `capabilities/expressivity` — §3.2 Expressivity and reasoning capacity (20 / 25)
 - `capabilities/generalization` — §3.3 Length, easy-to-hard, and compositional generalization (14 / 31)
 
@@ -32,7 +32,7 @@ List every section the entry belongs to; the first entry is its primary section.
 - `architecture/topology` — §4.1 Loop topology (15 / 42)
 - `architecture/residual-init` — §4.2 Residual manipulation and initialization (15 / 51)
 - `architecture/state-memory` — §4.3 Recurrent state and loop-time memory (15 / 38)
-- `architecture/sharing` — §4.4 Weight-sharing schemes and iteration-dependent computation (9 / 38)
+- `architecture/sharing` — §4.4 Weight-sharing schemes and iteration-dependent computation (9 / 37)
 - `architecture/depth-control` — §4.5 Controlling recurrence depth (32 / 96)
 - `architecture/hybrid` — §4.6 Hybrid looped architectures (21 / 38)
 
@@ -50,7 +50,7 @@ List every section the entry belongs to; the first entry is its primary section.
 **§7 Systems and Infrastructure**
 
 - `systems/quantization-edge` — §7.1 Quantization and edge deployment (14 / 23)
-- `systems/kv-memory` — §7.2 KV cache and memory (20 / 41)
+- `systems/kv-memory` — §7.2 KV cache and memory (20 / 40)
 - `systems/batching-parallel` — §7.3 Loop-level batching, scheduling, and parallel execution (21 / 29)
 
 ### Part IV. Understanding and Applications
@@ -83,7 +83,7 @@ Where the loop sits in the network (one value, papers only).
 
 - `whole-stack` (186)
 - `prelude-core-coda` (100)
-- `partial` (52)
+- `partial` (51)
 - `hierarchical` (43)
 - `shifted-parallel` (26)
 - `implicit-fixed-point` (40)
@@ -94,7 +94,7 @@ Where the loop sits in the network (one value, papers only).
 How parameters are shared across iterations (one value, papers only).
 
 - `full` (434)
-- `partial-adapter` (45)
+- `partial-adapter` (44)
 - `expert-routed` (13)
 - `unspecified` (11)
 
@@ -102,7 +102,7 @@ How parameters are shared across iterations (one value, papers only).
 
 How the number of iterations is decided (one value, papers only).
 
-- `fixed` (259)
+- `fixed` (258)
 - `sampled-train` (50)
 - `adaptive-halting` (84)
 - `convergence` (52)
@@ -112,9 +112,9 @@ How the number of iterations is decided (one value, papers only).
 
 What the paper argues looping buys or costs (list, papers only).
 
-- `param-efficiency` (153)
+- `param-efficiency` (152)
 - `compute-efficiency` (181)
-- `memory-efficiency` (72)
+- `memory-efficiency` (71)
 - `data-efficiency` (24)
 - `expressivity` (37)
 - `length-generalization` (41)
@@ -127,6 +127,6 @@ What the paper argues looping buys or costs (list, papers only).
 Which quantity is held fixed when the paper compares looped and untied models (list; empty when there is no such comparison).
 
 - `iso-param` (83)
-- `iso-flop` (54)
-- `iso-depth` (50)
+- `iso-flop` (53)
+- `iso-depth` (49)
 - `unclear` (57)
