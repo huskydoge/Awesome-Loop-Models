@@ -1,24 +1,33 @@
-title: "Loop2Vec: Depth-Recurrent LLMs as Reasoning Retrievers"
+title: 'Loop2Vec: Depth-Recurrent LLMs as Reasoning Retrievers'
 authors:
-  - "Jakob Sturm"
-  - "Altin Azizi"
-  - "Andre Luckow"
-  - "Georg Groh"
+- Jakob Sturm
+- Altin Azizi
+- Andre Luckow
+- Georg Groh
 year: 2026
-published_date: "2026-12-04"
-added_date: "2026-12-07"
-venue: "arXiv"
+published_date: '2026-12-04'
+added_date: '2026-12-07'
+venue: arXiv
 survey_section:
-  - "applications/language-speech-multimodal"
-  - "training/post-training"
-loop_topology: "unspecified"
-sharing: "full"
-depth_control: "fixed"
+- applications/language-speech-multimodal
+- training/post-training
+loop_topology: unspecified
+sharing: full
+depth_control: fixed
 claims:
-  - "memory-efficiency"
+- memory-efficiency
 comparison:
-  - "iso-param"
+- iso-param
 survey_core: false
-desc: "Converts looped LLMs (Ouro, Huginn, HRM, a retrofitted Llama) into embedding retrievers by contrastive training and trace distillation into loop passes; Ouro-1.4B reaches 0.293 nDCG@10 on BRIGHT, on par with 4B-8B LaSER at 3.70-5.34x less GPU memory."
+desc: Converts looped LLMs (Ouro, Huginn, HRM, a retrofitted Llama) into embedding
+  retrievers by contrastive training and trace distillation into loop passes; Ouro-1.4B
+  reaches 0.293 nDCG@10 on BRIGHT, on par with 4B-8B LaSER at 3.70-5.34x less GPU
+  memory.
 links:
-  arxiv: "https://arxiv.org/abs/2612.07682"
+  arxiv: https://arxiv.org/abs/2612.07682
+citation_source_best: semantic_scholar
+citations: 0
+citation_sources:
+  semantic_scholar: 0
+  opencitations: 0
+metrics_updated: '2026-12-08'
