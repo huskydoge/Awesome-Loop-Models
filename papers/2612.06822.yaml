@@ -1,0 +1,24 @@
+title: "LoopMOF: Looped Diffusion for All-Atom Generation of Metal-Organic Frameworks"
+authors:
+  - "Fengxu Yang"
+  - "Jack D. Evans"
+year: 2026
+published_date: "2026-12-04"
+added_date: "2026-12-07"
+venue: "arXiv"
+survey_section:
+  - "applications/graphs-science"
+  - "open-problems/diffusion"
+  - "architecture/hybrid"
+loop_topology: "prelude-core-coda"
+sharing: "full"
+depth_control: "sampled-train"
+claims: []
+comparison: []
+survey_core: false
+desc: "Loops four weight-tied transformer blocks four times over atoms and an explicit bond graph inside each diffusion denoising step; 50.3% of 300,000 generated MOFs are strictly valid after relaxation, and at equal sampling time four loops beat one loop with more steps (50.6% vs 33.8%)."
+links:
+  arxiv: "https://arxiv.org/abs/2612.06822"
+  github: "https://github.com/fengxuyy/LoopMOF"
+  hf: "https://huggingface.co/fengxuyy/LoopMOF"
+  project: "https://loopmof.com"

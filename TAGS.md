@@ -34,12 +34,12 @@ List every section the entry belongs to; the first entry is its primary section.
 - `architecture/state-memory` — §4.3 Recurrent state and loop-time memory (15 / 38)
 - `architecture/sharing` — §4.4 Weight-sharing schemes and iteration-dependent computation (9 / 37)
 - `architecture/depth-control` — §4.5 Controlling recurrence depth (32 / 96)
-- `architecture/hybrid` — §4.6 Hybrid looped architectures (21 / 37)
+- `architecture/hybrid` — §4.6 Hybrid looped architectures (21 / 38)
 
 **§5 Learning Algorithms**
 
 - `training/supervision-optimization` — §5.1 Supervision, credit assignment, and loop-specific optimization (31 / 85)
-- `training/post-training` — §5.2 Post-training and reinforcement learning (13 / 27)
+- `training/post-training` — §5.2 Post-training and reinforcement learning (13 / 28)
 - `training/retrofitting` — §5.3 Retrofitting pretrained models into looped models (22 / 46)
 
 **§6 Scaling Laws**
@@ -63,17 +63,17 @@ List every section the entry belongs to; the first entry is its primary section.
 
 **§9 Applications**
 
-- `applications/language-speech-multimodal` — §9.1 Language, code, speech, and multimodal tasks (32 / 42)
+- `applications/language-speech-multimodal` — §9.1 Language, code, speech, and multimodal tasks (33 / 43)
 - `applications/vision` — §9.2 Visual recognition, restoration, and generation (27 / 43)
 - `applications/flow-3d` — §9.3 Flow, stereo, and 3D geometry (14 / 16)
-- `applications/graphs-science` — §9.4 Graphs, structured data, and scientific modeling (23 / 33)
+- `applications/graphs-science` — §9.4 Graphs, structured data, and scientific modeling (24 / 34)
 - `applications/embodied-other` — §9.5 Embodied AI and other domains (32 / 37)
 
 ### Part V. Open Problems
 
 **§10 Open Problems**
 
-- `open-problems/diffusion` — §10.1 Unification with diffusion models (5 / 20)
+- `open-problems/diffusion` — §10.1 Unification with diffusion models (5 / 21)
 - `open-problems/depth-into-time` — §10.2 Folding depth into time (15 / 23)
 - `open-problems/monitorability-safety` — §10.3 Monitorability and safety (1 / 4)
 
@@ -82,18 +82,18 @@ List every section the entry belongs to; the first entry is its primary section.
 Where the loop sits in the network (one value, papers only).
 
 - `whole-stack` (186)
-- `prelude-core-coda` (99)
+- `prelude-core-coda` (100)
 - `partial` (51)
 - `hierarchical` (43)
 - `shifted-parallel` (26)
 - `implicit-fixed-point` (40)
-- `unspecified` (55)
+- `unspecified` (56)
 
 ## Sharing (`sharing`)
 
 How parameters are shared across iterations (one value, papers only).
 
-- `full` (432)
+- `full` (434)
 - `partial-adapter` (44)
 - `expert-routed` (13)
 - `unspecified` (11)
@@ -102,8 +102,8 @@ How parameters are shared across iterations (one value, papers only).
 
 How the number of iterations is decided (one value, papers only).
 
-- `fixed` (257)
-- `sampled-train` (49)
+- `fixed` (258)
+- `sampled-train` (50)
 - `adaptive-halting` (84)
 - `convergence` (52)
 - `unspecified` (58)
@@ -114,7 +114,7 @@ What the paper argues looping buys or costs (list, papers only).
 
 - `param-efficiency` (152)
 - `compute-efficiency` (181)
-- `memory-efficiency` (70)
+- `memory-efficiency` (71)
 - `data-efficiency` (24)
 - `expressivity` (37)
 - `length-generalization` (41)
@@ -126,7 +126,7 @@ What the paper argues looping buys or costs (list, papers only).
 
 Which quantity is held fixed when the paper compares looped and untied models (list; empty when there is no such comparison).
 
-- `iso-param` (82)
+- `iso-param` (83)
 - `iso-flop` (53)
 - `iso-depth` (49)
 - `unclear` (57)

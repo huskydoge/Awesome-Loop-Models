@@ -1,63 +1,56 @@
 {
-  "date": "2026-12-06",
-  "title": "Daily Loop-Model Briefing - 2026-12-06",
+  "date": "2026-12-07",
+  "title": "Daily Loop-Model Briefing - 2026-12-07",
   "status": "added",
-  "summary": "Three additions: a final-loop mixture that spends an extra loop's compute on two parallel branches; a phone NPU runtime for self-speculative decoding of looped language models; and a compact driving planner that loops its encoder and decoder but not its scorer.",
+  "summary": "Two additions: a recipe that turns pretrained looped language models into reasoning retrievers, and a materials generator that loops weight-tied blocks inside every denoising step.",
   "highlights": [
-    "Final-loop mixtures run a looped language model's last loop twice in parallel and gate the two predictions, beating an extra loop at equal training FLOPs in 11 of 12 settings from 150M to 500M while decoding 14-29% faster.",
-    "LOON lifts decode throughput of Ouro and OrbitLM looped models on three phones to 1.31-3.94x the fastest existing backend, without retraining.",
-    "LoopDrive loops the encoder and trajectory decoder of the DrivoR planner, matching it on NAVSIM-v1 with 48% fewer parameters and 16.5% fewer GFLOPs."
+    "Loop2Vec converts Ouro-1.4B into a retriever that matches 4B and 8B LaSER on BRIGHT (0.293 nDCG@10) with 3.70-5.34x less GPU memory.",
+    "LoopMOF loops four weight-tied blocks four times per denoising step; at equal sampling time four loops beat one loop with more steps, 50.6% vs 33.8% strict validity."
   ],
   "candidates": [
     {
-      "id": "2612.04683",
-      "title": "Loop Deeper or Branch Wider? Final-Loop Mixtures for Looped Language Models",
+      "id": "2612.07005",
+      "title": "CED-Loop: Depth Looping for Memory-Bound Decoder Inference",
+      "verdict": "near-miss",
+      "url": "https://arxiv.org/abs/2612.07005"
+    },
+    {
+      "id": "2612.07682",
+      "title": "Loop2Vec: Depth-Recurrent LLMs as Reasoning Retrievers",
       "verdict": "added",
-      "url": "https://arxiv.org/abs/2612.04683"
+      "url": "https://arxiv.org/abs/2612.07682"
     },
     {
-      "id": "2612.04990",
-      "title": "EvoReasoner: Geometry Guided Expert Specialization for Recursive Reasoning",
-      "verdict": "near-miss",
-      "url": "https://arxiv.org/abs/2612.04990"
-    },
-    {
-      "id": "2612.05572",
-      "title": "LOON: Efficient Self-Speculative Decoding for Looped Language Models on Mobile NPUs",
+      "id": "2612.06822",
+      "title": "LoopMOF: Looped Diffusion for All-Atom Generation of Metal-Organic Frameworks",
       "verdict": "added",
-      "url": "https://arxiv.org/abs/2612.05572"
+      "url": "https://arxiv.org/abs/2612.06822"
     },
     {
-      "id": "2612.06303",
-      "title": "What Extra Euler Steps Reveal About Residual Networks: Feature Dynamics in Weight-Tied and Untied Stages",
+      "id": "2612.07574",
+      "title": "Contradictions Live in Cohomology",
       "verdict": "near-miss",
-      "url": "https://arxiv.org/abs/2612.06303"
+      "url": "https://arxiv.org/abs/2612.07574"
     },
     {
-      "id": "2612.06316",
-      "title": "LoopDrive: Compact End-to-End Autonomous Driving with Selectively Looped Transformers",
-      "verdict": "added",
-      "url": "https://arxiv.org/abs/2612.06316"
-    },
-    {
-      "id": "2612.05083",
-      "title": "Turing Equivalence and Characterizing P with Chain of Continuous Thought Softmax Transformers",
+      "id": "2612.06444",
+      "title": "When Continuous Latent Reasoning Fails: A Controlled Study of Representation Collapse",
       "verdict": "near-miss",
-      "url": "https://arxiv.org/abs/2612.05083"
+      "url": "https://arxiv.org/abs/2612.06444"
     },
     {
-      "id": "2612.04177",
-      "title": "JeVLM: System 1.5 Made Easy for VLMs",
+      "id": "2612.07173",
+      "title": "Fused Multi-Latent Reasoning: Unified Multimodal Reasoning in Latent Space",
       "verdict": "near-miss",
-      "url": "https://arxiv.org/abs/2612.04177"
+      "url": "https://arxiv.org/abs/2612.07173"
     },
     {
-      "id": "2612.05825",
-      "title": "Fewer Messages or Coarser Messages? An Equal-Bit Comparison Between Recurrent Modules",
+      "id": "2612.07701",
+      "title": "STORM: Simplicial Topological Recurrent Models",
       "verdict": "near-miss",
-      "url": "https://arxiv.org/abs/2612.05825"
+      "url": "https://arxiv.org/abs/2612.07701"
     }
   ],
-  "source_path": "briefings/2026/12/2026-12-06.md",
-  "body_markdown": "# Daily Loop-Model Briefing - 2026-12-06\n\n## Outcome\n\nThree papers were added. Final-loop mixtures put the compute of one more loop into two parallel\ncopies of a looped language model's last loop. LOON makes looped language models decode faster on\nphone NPUs. LoopDrive tests looping inside a driving planner and finds it helps perception and\ntrajectory generation but not trajectory scoring. Two further in-scope papers, on recursive puzzle\nexperts and on weight-tied residual stages, are listed under near misses.\n\nNone of today's additions cite Benhao Huang's work.\n\n## Added\n\n### Loop Deeper or Branch Wider? Final-Loop Mixtures for Looped Language Models\n\n[arXiv:2612.04683](https://arxiv.org/abs/2612.04683) · Code: none stated\n\n**TL;DR:** Running the last loop twice in parallel, from the hidden state and from a learned offset\nof it, and gating the two predictions beats adding a loop at the same training cost in 11 of 12\nsettings.\n\n- **Setup:** Whole-block looped language models of 150M, 250M and 500M parameters (3, 6 and 15\n  layers, width 1536) with two to four loops, trained on 10B FineWeb-Edu tokens; an L-loop mixture\n  is compared with a plain (L+1)-loop model, which costs the same training FLOPs per token.\n- **Mechanism / Method:**\n  - After the usual loops, the last loop runs again from a shifted copy of the state produced by a\n    small offset network; both branches share the loop block and the readout.\n  - A learned gate mixes the two next-token distributions and the mixture's log-loss replaces the\n    final-loop loss, so each branch learns mostly on the tokens it predicts best.\n  - Mixtures start from the plain model's 2B-token checkpoint and continue on the same data.\n- **Results:**\n  - Better than the plain (L+1)-loop model in 5 of 6 in-distribution and all 6 out-of-distribution\n    perplexity settings, with a lead that grows with depth.\n  - At batch size one it needs 14-29% less time per generated token than the deeper model, with the\n    same KV cache.\n  - The full design beats every ablated variant in 47 of 48 comparisons; frozen random offsets lose\n    to the plain model.\n- **Caveat:** Single seed, untuned learning rate, at most 500M parameters, and 4-23% more inference\n  FLOPs than the plain model with the same number of loops.\n- **Why added:** A new way to spend extra compute inside a weight-tied looped block, compared\n  directly with running one more loop.\n\n### LOON: Efficient Self-Speculative Decoding for Looped Language Models on Mobile NPUs\n\n[arXiv:2612.05572](https://arxiv.org/abs/2612.05572) · Code: none stated\n\n**TL;DR:** A training-free runtime for phone NPUs batches looped-model work by step and by round\nand checks drafts early, reaching 1.31-3.94x the decode throughput of the fastest existing backend.\n\n- **Setup:** Ouro-1.4B, OrbitLM-1.8B and Ouro-2.6B on Xiaomi 14, OnePlus 15 and Xiaomi 17 (Hexagon\n  NPUs), on GSM8K, BBH and MBPP, all 27 combinations, against llama.cpp CPU and GPU, llama.cpp-npu\n  and MNN-Hexagon under the same speculative strategy.\n- **Mechanism / Method:**\n  - StepPack batches the projections of tokens at different rounds that share a weight block, and\n    loads the next block while the NPU computes the current one.\n  - RoundKV groups attention queries by round and writes KV entries in the kernel's native layout.\n  - TileCheck uses spare rows of the output projection to check drafts at an intermediate round and\n    stop work on wrong continuations early.\n- **Results:**\n  - 1.31-3.94x the decode throughput of the fastest baseline in each configuration, with no\n    statistically significant accuracy loss.\n  - Mean GSM8K request latency drops from 9.45 s to 4.15 s for Ouro-1.4B and from 19.60 s to 8.21 s\n    for Ouro-2.6B; estimated energy per request falls 5.8% on Xiaomi 14 against the authors' own unoptimized port.\n- **Caveat:** Specific to Qualcomm Hexagon NPUs and to cross-round speculative schedules.\n- **Why added:** Systems work built around the shared weights and per-round state of looped language\n  models.\n\n### LoopDrive: Compact End-to-End Autonomous Driving with Selectively Looped Transformers\n\n[arXiv:2612.06316](https://arxiv.org/abs/2612.06316) · Code:\n[AFARI-Research/LoopDrive](https://github.com/AFARI-Research/LoopDrive) · Project:\n[victorvv-1024.github.io/LoopDrive](https://victorvv-1024.github.io/LoopDrive/)\n\n**TL;DR:** Looping the perception encoder and trajectory decoder of the DrivoR planner, but not its\nscorer, matches DrivoR on NAVSIM-v1 (93.8 vs 93.7 PDMS) with 48% fewer parameters and 16.5% fewer\nGFLOPs.\n\n- **Setup:** Built on DrivoR with four cameras; evaluated on NAVSIM-v1, NAVSIM-v2 and HUGSIM against\n  DrivoR and other end-to-end planners.\n- **Mechanism / Method:**\n  - The ViT-S encoder keeps its first and last blocks single and loops three middle blocks, 10 block\n    applications by default; the trajectory decoder loops a shared block 8 times.\n  - Loop counts are sampled in training, and an interval embedding tells the shared block its\n    position in the rollout.\n  - The looped encoder is first distilled from DINOv2 on ImageNet, then frozen and adapted to\n    driving with rank-32 LoRA.\n- **Results:**\n  - 21M parameters and 292 GFLOPs against DrivoR's 41M and 350, at 93.8 against 93.7 PDMS.\n  - Highest average route completion and HUGSIM driving score among the compared methods; 48.6\n    EPDMS on NAVSIM-v2 without extra data.\n  - Looping the scorer gives no gain and slightly lowers PDMS; removing interval conditioning drops\n    PDMS from 91.5 to 90.3 in ablation.\n- **Caveat:** Gains over DrivoR are within a few tenths of a point, and accuracy degrades outside the\n  trained loop range.\n- **Why added:** Shared blocks reused across loop steps inside a driving planner, with a study of\n  which modules benefit from looping.\n\n## Catalog update\n\nThis week's metadata check covered 106 catalog papers for venue records, official code links and\ncommunity comment links. One code link was added.\n\n- **LoopAhead** ([2610.21594](https://arxiv.org/abs/2610.21594)): added the official code link\n  [zixuan264/LoopAhead](https://github.com/zixuan264/LoopAhead), which the paper's updated arXiv\n  version states (\"Our code is available at ...\").\n- No official proceedings or acceptance pages could be confirmed. Four papers state an acceptance in\n  their arXiv comments and stay unchanged until an official record can be checked:\n  [2604.21106](https://arxiv.org/abs/2604.21106) and [2606.03287](https://arxiv.org/abs/2606.03287)\n  at NeurIPS 2026, [2610.39701](https://arxiv.org/abs/2610.39701) at ACCV 2026, and\n  [2611.28774](https://arxiv.org/abs/2611.28774) in IEEE Transactions on Vehicular Technology.\n- No new community comment links were found.\n\n## Near misses\n\n- **EvoReasoner** ([2612.04990](https://arxiv.org/abs/2612.04990)): in scope, a cascade of Tiny\n  Recursive Model experts that reaches 95.78% on Sudoku-Extreme with 55% fewer recurrent steps than\n  TRM-64, but tested only on synthetic puzzles and each expert adds a full parameter copy; held back\n  for now.\n- **What Extra Euler Steps Reveal About Residual Networks** ([2612.06303](https://arxiv.org/abs/2612.06303)):\n  compares a weight-tied ConvNeXt-T stage with its untied version, but the paper is mainly about\n  residual networks in general and tested on vision only; held back for now.\n- **Turing Equivalence with Chain of Continuous Thought** ([2612.05083](https://arxiv.org/abs/2612.05083)):\n  theory of Coconut-style transformers that feed the final hidden state back as the next input; no\n  layers are reused inside one forward pass.\n- **JeVLM** ([2612.04177](https://arxiv.org/abs/2612.04177)): alternates fast and deliberate modes of\n  one frozen vision-language model across repeated calls; nothing is looped inside the model.\n- **Fewer Messages or Coarser Messages?** ([2612.05825](https://arxiv.org/abs/2612.05825)): studies\n  communication between GRU and LSTM modules; ordinary sequence recurrence."
+  "source_path": "briefings/2026/12/2026-12-07.md",
+  "body_markdown": "# Daily Loop-Model Briefing - 2026-12-07\n\n## Outcome\n\nTwo papers were added. Loop2Vec asks whether the loop of a pretrained looped language model can do\nthe reasoning work of an embedding model, and finds that it can. LoopMOF puts a weight-tied loop\ninside each denoising step of a crystal-structure generator. CED-Loop, an in-scope paper on\nlooping decoder blocks for memory-bound decoding, is listed under near misses.\n\nNone of today's additions cite Benhao Huang's work.\n\n## Added\n\n### Loop2Vec: Depth-Recurrent LLMs as Reasoning Retrievers\n\n[arXiv:2612.07682](https://arxiv.org/abs/2612.07682) · Code: none stated\n\n**TL;DR:** Fine-tuning looped language models into embedders lets their loop passes carry the\nreasoning of a retriever, and Ouro-1.4B matches 4B and 8B LaSER on BRIGHT with far less memory.\n\n- **Setup:** Ouro-1.4B and 2.6B, Huginn-3.5B, HRM-1B and a recurrence-retrofitted Llama-1B,\n  converted with about 82k synthetic ReasonEmbed examples; evaluated on all 12 BRIGHT domains\n  (nDCG@10) against conventional LLM embedders and LaSER.\n- **Mechanism / Method:**\n  - Contrastive training with LoRA adapters shared across loop passes and full backpropagation\n    through the recurrence.\n  - Optional trace distillation maps reasoning traces onto the loop states, following LaSER.\n- **Results:**\n  - Looping adds +0.048 (Ouro), +0.082 (Huginn) and +0.090 (HRM) nDCG@10 over the same weights\n    run once; the retrofitted Llama loses 0.033.\n  - Ouro-1.4B with trace distillation scores 0.293, against 0.289 and 0.285 for LaSER-4B and -8B,\n    with 3.70-5.34x lower peak memory but 8-33% lower throughput.\n  - On Ouro, loop passes and thinking tokens score on par, and combining them adds nothing.\n- **Caveat:** Mostly single runs, in-domain training data, and one retrofitted model behind the\n  negative retrofit result.\n- **Why added:** Uses the shared-block loop of pretrained looped LLMs as the compute of an\n  embedding model, with a looped-vs-single-pass comparison at fixed parameters.\n\n### LoopMOF: Looped Diffusion for All-Atom Generation of Metal-Organic Frameworks\n\n[arXiv:2612.06822](https://arxiv.org/abs/2612.06822) · Code:\n[fengxuyy/LoopMOF](https://github.com/fengxuyy/LoopMOF) · Project: [loopmof.com](https://loopmof.com)\n\n**TL;DR:** A diffusion model that loops weight-tied blocks over atoms and a bond graph inside each\ndenoising step generates a 300,000-structure MOF database, half of it strictly valid after relaxation.\n\n- **Setup:** A small causal transformer writes composition and cell; a 189M-parameter diffusion\n  model places atoms; trained on 20k QMOF structures of up to 500 atoms and compared with Mofasa.\n- **Mechanism / Method:**\n  - Inside each denoiser call, a head block, four weight-tied looped blocks and a tail block; the\n    looped blocks run four times at the same noise level, each loop revising the bonds of the last.\n  - Loop count is drawn from 1 to 4 during training, and every loop is supervised.\n- **Results:**\n  - After relaxation, 73.4% of 300,000 samples pass 15 MOFChecker checks, 50.3% are strictly valid\n    and 37.0% chemically plausible; Mofasa reaches 27.1% strict validity.\n  - At equal sampling time, four loops reach 50.6% strict validity against 33.8% for one loop with\n    more denoising steps; above 150 atoms, loops more than triple strict validity.\n- **Caveat:** No comparison with an untied network of equal depth or parameters; only about half of\n  valid samples are chemically plausible.\n- **Why added:** A weight-tied loop reused within one denoiser forward pass, with a direct\n  loops-versus-steps comparison.\n\n## Catalog update\n\nThis week's metadata check covered 92 catalog papers for venue records, official code links and\ncommunity comment links. One venue record was added.\n\n- **Learning When to Think: Adaptive Internal Computation for Reinforcement Learning**\n  ([2611.10822](https://arxiv.org/abs/2611.10822)): now listed as NeurIPS, from its\n  [NeurIPS 2026 poster page](https://neurips.cc/virtual/2026/poster/153029).\n- Three further papers state an acceptance in their arXiv comments and stay unchanged until an\n  official record can be checked: [2609.30277](https://arxiv.org/abs/2609.30277) at LoG 2026,\n  [2611.19446](https://arxiv.org/abs/2611.19446) at the NeurIPS 2026 LIGHT workshop, and\n  [2611.29171](https://arxiv.org/abs/2611.29171) at the NeurIPS 2026 AXIOM workshop.\n- No new official code links or community comment links were found.\n\n## Near misses\n\n- **CED-Loop** ([2612.07005](https://arxiv.org/abs/2612.07005)): in scope, runs each decoder block\n  of a Qwen3-1.7B encoder-decoder twice in place for 20% fewer parameters, but tested at one scale\n  with one seed, loses 1.6 benchmark points, and the draft reports inconsistent training budgets;\n  held back for now.\n- **Contradictions Live in Cohomology** ([2612.07574](https://arxiv.org/abs/2612.07574)): solves a\n  sheaf equilibrium with a numerical linear solver over learned rotations; no learned block is\n  iterated, and looped transformers appear only as a baseline.\n- **When Continuous Latent Reasoning Fails** ([2612.06444](https://arxiv.org/abs/2612.06444)):\n  studies collapse in continuous chain-of-thought that feeds the last hidden state back as the next\n  input; no layers are reused inside one forward pass.\n- **Fused Multi-Latent Reasoning** ([2612.07173](https://arxiv.org/abs/2612.07173)): latent\n  reasoning units for vision-language models, distilled from multimodal step embeddings; no layer\n  is reused inside one forward pass.\n- **STORM** ([2612.07701](https://arxiv.org/abs/2612.07701)): recurrent forecasting models on\n  simplicial complexes; ordinary sequence recurrence."
 }
