@@ -1,0 +1,27 @@
+title: 'LoopHR: Efficient High-Resolution Image Generation via Detail-Aware Loop Allocation'
+authors:
+- 'Chao Liu'
+- 'Yinhan Zhang'
+- 'Yi He'
+- 'Yue Ma'
+- 'Anyi Rao'
+- 'Yeying Jin'
+year: 2026
+published_date: '2026-12-05'
+added_date: "2026-12-08"
+venue: arXiv
+survey_section:
+- applications/vision
+- architecture/depth-control
+- open-problems/diffusion
+loop_topology: prelude-core-coda
+sharing: full
+depth_control: adaptive-halting
+claims:
+- compute-efficiency
+comparison: []
+survey_core: false
+desc: 'Generates 2K-4K images training-free with a frozen 258M Looped-DiT run on native-resolution windows, giving detailed windows up to four loops of its shared blocks and flat ones fewer; with a FLUX.1-Krea reference it reaches the best 4K Patch-FID in its comparison (47.14) in 75 s.'
+links:
+  arxiv: https://arxiv.org/abs/2612.09152
+  project: https://loophr.github.io

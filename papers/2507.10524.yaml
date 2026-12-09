@@ -16,6 +16,8 @@ year: 2025
 published_date: '2025-07-14'
 added_date: '2026-04-24'
 venue: NeurIPS
+peer_reviewed: true
+venue_source: https://papers.neurips.cc/paper_files/paper/2025/hash/8b08bbf8b420faa6eeb4020720582ec7-Abstract-Conference.html
 survey_section:
 - architecture/depth-control
 - scaling/compute-optimal

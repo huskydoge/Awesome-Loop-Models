@@ -1,0 +1,20 @@
+title: 'GALA: Global Amortized Latent Attention for KV Cache Compression'
+authors:
+- 'Guang Yang'
+- 'Fengchen Liu'
+year: 2026
+published_date: '2026-12-06'
+added_date: "2026-12-08"
+venue: arXiv
+survey_section:
+- systems/kv-memory
+- systems/quantization-edge
+loop_topology: prelude-core-coda
+sharing: full
+depth_control: fixed
+claims: []
+comparison: []
+survey_core: false
+desc: 'Compresses the KV cache of a looped MoE language model by encoding one shared latent base per token at its first full-attention visit plus small FP8 residuals for every later loop visit; on the 26.40B Inkling-2-Mini it cuts full-attention KV payload 8.0x while keeping 99.1% of six-benchmark accuracy.'
+links:
+  arxiv: https://arxiv.org/abs/2612.10105

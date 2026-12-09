@@ -1,0 +1,23 @@
+title: 'LoopMax: Aggressive Speculative Decoding for Looped Transformers'
+authors:
+- 'Haiquan Lu'
+- 'Zigeng Chen'
+- 'Xinchao Wang'
+year: 2026
+published_date: '2026-12-07'
+added_date: "2026-12-08"
+venue: arXiv
+survey_section:
+- systems/batching-parallel
+- systems/kv-memory
+loop_topology: unspecified
+sharing: full
+depth_control: fixed
+claims: []
+comparison: []
+survey_core: false
+desc: 'Drafts token blocks for looped transformers with a shallow pass of the target''s own backbone reading its final-loop KV cache, and pre-verifies drafts with the first loops before running the rest once; across Ouro-1.4B, Ouro-2.6B and Huginn-3.5B it averages 9.90x lossless speedup under greedy decoding.'
+links:
+  arxiv: https://arxiv.org/abs/2612.11533
+  github: https://github.com/haiquanlu/LoopMax
+  hf: https://huggingface.co/collections/haiquanlu/loopmax

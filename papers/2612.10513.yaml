@@ -1,0 +1,19 @@
+title: 'LoopSeer: Budgeted Forest Verification for Looped Mixture-of-Experts Language Models'
+authors:
+- 'Muhan Xiao'
+- 'Shijian Li'
+year: 2026
+published_date: '2026-12-07'
+added_date: "2026-12-08"
+venue: arXiv
+survey_section:
+- systems/batching-parallel
+loop_topology: prelude-core-coda
+sharing: full
+depth_control: fixed
+claims: []
+comparison: []
+survey_core: false
+desc: 'Makes speculative decoding lossless and bandwidth-aware for looped MoE models by aligning drafter features to prelude, core and coda stages across loop counts, allocating a fixed draft budget across requests and verifying all loop passes together; it reaches up to 2.37x single-request and 2.22x batched speedup.'
+links:
+  arxiv: https://arxiv.org/abs/2612.10513
