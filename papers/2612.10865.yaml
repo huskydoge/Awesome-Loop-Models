@@ -1,17 +1,17 @@
-title: 'Structure-from-Motion by Looping a Feedforward Transformer'
+title: Structure-from-Motion by Looping a Feedforward Transformer
 authors:
-- 'Linfei Pan'
-- 'Samuel Rota Bulò'
-- 'Nikhil Keetha'
-- 'Duncan Zauss'
-- 'Yuchen Zhang'
-- 'Manuel Lopez-Antequera'
-- 'Peter Hedman'
-- 'Peter Kontschieder'
-- 'Johannes Schönberger'
+- Linfei Pan
+- Samuel Rota Bulò
+- Nikhil Keetha
+- Duncan Zauss
+- Yuchen Zhang
+- Manuel Lopez-Antequera
+- Peter Hedman
+- Peter Kontschieder
+- Johannes Schönberger
 year: 2026
 published_date: '2026-12-07'
-added_date: "2026-12-08"
+added_date: '2026-12-08'
 venue: arXiv
 survey_section:
 - applications/flow-3d
@@ -27,7 +27,16 @@ claims:
 comparison:
 - iso-flop
 survey_core: false
-desc: 'Loops the multi-view aggregator of the pretrained VGGT-Omega on its own latent scene state, re-injecting the image encodings each pass and stopping when the state converges; LoopMap reaches 78.3 pose AUC@5 against 57.3 for the base model, and four loops beat a 4x deeper untied network at equal compute (67.6 vs 62.1).'
+desc: Loops the multi-view aggregator of the pretrained VGGT-Omega on its own latent
+  scene state, re-injecting the image encodings each pass and stopping when the state
+  converges; LoopMap reaches 78.3 pose AUC@5 against 57.3 for the base model, and
+  four loops beat a 4x deeper untied network at equal compute (67.6 vs 62.1).
 links:
   arxiv: https://arxiv.org/abs/2612.10865
   project: https://facebookresearch.github.io/loopmap/
+citation_source_best: semantic_scholar
+citations: 0
+citation_sources:
+  semantic_scholar: 0
+  opencitations: 0
+metrics_updated: '2026-12-09'

@@ -1,10 +1,11 @@
-title: 'Unleashing the Intuition Potential of Looped Reasoning Models with Memory-Based Steering'
+title: Unleashing the Intuition Potential of Looped Reasoning Models with Memory-Based
+  Steering
 authors:
-- 'Yourong Zang'
-- 'Jean-Luc Thiffeault'
+- Yourong Zang
+- Jean-Luc Thiffeault
 year: 2026
 published_date: '2026-12-04'
-added_date: "2026-12-08"
+added_date: '2026-12-08'
 venue: arXiv
 survey_section:
 - scaling/test-time
@@ -17,6 +18,15 @@ claims:
 - test-time-scaling
 comparison: []
 survey_core: false
-desc: 'Introduces the push, a training-free steering rule that moves a looped reasoner''s latent state away from its recently shown answers; across 45 checkpoints of EqR, EBR and FPRM on Sudoku-Extreme and mazes it beats matched-norm noise on 42, raising EqR Sudoku accuracy from 70.18% to 87.62%.'
+desc: Introduces the push, a training-free steering rule that moves a looped reasoner's
+  latent state away from its recently shown answers; across 45 checkpoints of EqR,
+  EBR and FPRM on Sudoku-Extreme and mazes it beats matched-norm noise on 42, raising
+  EqR Sudoku accuracy from 70.18% to 87.62%.
 links:
   arxiv: https://arxiv.org/abs/2612.08401
+citation_source_best: semantic_scholar
+citations: 0
+citation_sources:
+  semantic_scholar: 0
+  opencitations: 0
+metrics_updated: '2026-12-09'

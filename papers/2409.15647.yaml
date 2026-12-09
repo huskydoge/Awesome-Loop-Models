@@ -27,7 +27,7 @@ links:
   github: https://github.com/UW-Madison-Lee-Lab/looped-tf
 citations: 139
 citation_sources:
-  semantic_scholar: 129
+  semantic_scholar: 132
   openalex: 139
   opencitations: 0
 citation_source_best: openalex
@@ -35,4 +35,4 @@ github_stars: 15
 star_sources:
   github_api: 15
 star_source_best: github_api
-metrics_updated: '2026-12-05'
+metrics_updated: '2026-12-09'

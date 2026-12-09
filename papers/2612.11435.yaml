@@ -1,13 +1,13 @@
-title: 'Latent Depth Recursion Reveals Post-Training Dynamics in Multimodal LLMs'
+title: Latent Depth Recursion Reveals Post-Training Dynamics in Multimodal LLMs
 authors:
-- 'Sanghwan Kim'
-- 'Kristiyan Sakalyan'
-- 'Leo Schwinn'
-- 'Quentin Bouniot'
-- 'Zeynep Akata'
+- Sanghwan Kim
+- Kristiyan Sakalyan
+- Leo Schwinn
+- Quentin Bouniot
+- Zeynep Akata
 year: 2026
 published_date: '2026-12-07'
-added_date: "2026-12-08"
+added_date: '2026-12-08'
 venue: arXiv
 survey_section:
 - understanding/why
@@ -20,6 +20,15 @@ claims: []
 comparison:
 - iso-param
 survey_core: false
-desc: 'Measures, by running every repeat-one-block route, how many errors re-executing a block of a model''s own layers can fix across LLM-to-MLLM training stages, finding this budget shrinks (37.5% to 17.4% on ARC-C); training GSPO through a repeated block wins 5 of 6 categories on InternVL3.5-2B.'
+desc: Measures, by running every repeat-one-block route, how many errors re-executing
+  a block of a model's own layers can fix across LLM-to-MLLM training stages, finding
+  this budget shrinks (37.5% to 17.4% on ARC-C); training GSPO through a repeated
+  block wins 5 of 6 categories on InternVL3.5-2B.
 links:
   arxiv: https://arxiv.org/abs/2612.11435
+citation_source_best: semantic_scholar
+citations: 0
+citation_sources:
+  semantic_scholar: 0
+  opencitations: 0
+metrics_updated: '2026-12-09'

@@ -27,13 +27,13 @@ desc: Measures the parameter value of recurrence in looped language models with 
 links:
   arxiv: https://arxiv.org/abs/2604.21106
   github: https://github.com/kschwethelm/looped-lm-scaling
-citations: 54
+citations: 55
 citation_sources:
-  semantic_scholar: 54
+  semantic_scholar: 55
   openalex: 43
   opencitations: 0
 citation_source_best: semantic_scholar
-metrics_updated: '2026-12-07'
+metrics_updated: '2026-12-09'
 star_source_best: github_api
 github_stars: 13
 star_sources:

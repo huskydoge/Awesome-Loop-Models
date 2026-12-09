@@ -1,14 +1,14 @@
 title: 'LoopViM: Looped Visual Memory Transformer'
 authors:
-- 'Xingyu Chen'
-- 'Yue Chen'
-- 'Huachen Gao'
-- 'Baorui Ma'
-- 'Andreas Geiger'
-- 'Anpei Chen'
+- Xingyu Chen
+- Yue Chen
+- Huachen Gao
+- Baorui Ma
+- Andreas Geiger
+- Anpei Chen
 year: 2026
 published_date: '2026-12-07'
-added_date: "2026-12-08"
+added_date: '2026-12-08'
 venue: arXiv
 survey_section:
 - architecture/state-memory
@@ -22,8 +22,21 @@ claims:
 - compute-efficiency
 comparison: []
 survey_core: false
-desc: 'Replaces full global attention in a looped multi-view 3D reconstruction transformer with a compact working memory that persists across recurrent iterations and gathers and broadcasts evidence, trained across memory sizes and depths; it matches the full-attention looped DVLT with 4.7x less computation.'
+desc: Replaces full global attention in a looped multi-view 3D reconstruction transformer
+  with a compact working memory that persists across recurrent iterations and gathers
+  and broadcasts evidence, trained across memory sizes and depths; it matches the
+  full-attention looped DVLT with 4.7x less computation.
 links:
   arxiv: https://arxiv.org/abs/2612.11715
   github: https://github.com/Inception3D/LoopViM
   project: https://rover-xingyu.github.io/LoopViM
+citation_source_best: semantic_scholar
+citations: 0
+citation_sources:
+  semantic_scholar: 0
+  opencitations: 0
+star_source_best: github_api
+github_stars: 43
+star_sources:
+  github_api: 43
+metrics_updated: '2026-12-09'
