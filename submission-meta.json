@@ -504,7 +504,6 @@
     "papers/2612.05572.yaml",
     "papers/2612.06316.yaml",
     "papers/2612.06822.yaml",
-    "papers/2612.06928.yaml",
     "papers/2612.07682.yaml",
     "papers/2612.08401.yaml",
     "papers/2612.08874.yaml",
@@ -514,7 +513,6 @@
     "papers/2612.10513.yaml",
     "papers/2612.10823.yaml",
     "papers/2612.10865.yaml",
-    "papers/2612.10918.yaml",
     "papers/2612.11435.yaml",
     "papers/2612.11533.yaml",
     "papers/2612.11715.yaml",
@@ -852,7 +850,7 @@
     "survey_section": [
       {
         "label": "architecture/depth-control",
-        "count": 100
+        "count": 99
       },
       {
         "label": "training/supervision-optimization",
@@ -860,7 +858,7 @@
       },
       {
         "label": "capabilities/efficiency",
-        "count": 76
+        "count": 75
       },
       {
         "label": "scaling/test-time",
@@ -880,7 +878,7 @@
       },
       {
         "label": "applications/vision",
-        "count": 47
+        "count": 46
       },
       {
         "label": "applications/language-speech-multimodal",
@@ -895,16 +893,16 @@
         "count": 42
       },
       {
-        "label": "architecture/hybrid",
-        "count": 39
-      },
-      {
         "label": "architecture/state-memory",
         "count": 39
       },
       {
         "label": "understanding/interpretability",
         "count": 39
+      },
+      {
+        "label": "architecture/hybrid",
+        "count": 38
       },
       {
         "label": "applications/embodied-other",
@@ -939,12 +937,12 @@
         "count": 25
       },
       {
-        "label": "open-problems/diffusion",
+        "label": "systems/quantization-edge",
         "count": 25
       },
       {
-        "label": "systems/quantization-edge",
-        "count": 25
+        "label": "open-problems/diffusion",
+        "count": 24
       },
       {
         "label": "open-problems/depth-into-time",
@@ -986,7 +984,7 @@
       },
       {
         "label": "prelude-core-coda",
-        "count": 105
+        "count": 104
       },
       {
         "label": "unspecified",
@@ -994,7 +992,7 @@
       },
       {
         "label": "partial",
-        "count": 55
+        "count": 54
       },
       {
         "label": "hierarchical",
@@ -1016,11 +1014,11 @@
       },
       {
         "label": "partial-adapter",
-        "count": 46
+        "count": 45
       },
       {
         "label": "expert-routed",
-        "count": 14
+        "count": 13
       },
       {
         "label": "unspecified",
@@ -1030,7 +1028,7 @@
     "depth_control": [
       {
         "label": "fixed",
-        "count": 267
+        "count": 265
       },
       {
         "label": "adaptive-halting",
@@ -1052,11 +1050,11 @@
     "claims": [
       {
         "label": "compute-efficiency",
-        "count": 185
+        "count": 184
       },
       {
         "label": "param-efficiency",
-        "count": 154
+        "count": 153
       },
       {
         "label": "test-time-scaling",
@@ -1090,7 +1088,7 @@
     "comparison": [
       {
         "label": "iso-param",
-        "count": 86
+        "count": 85
       },
       {
         "label": "unclear",
@@ -1098,11 +1096,11 @@
       },
       {
         "label": "iso-flop",
-        "count": 55
+        "count": 54
       },
       {
         "label": "iso-depth",
-        "count": 50
+        "count": 49
       }
     ]
   }

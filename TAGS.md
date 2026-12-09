@@ -21,7 +21,7 @@ List every section the entry belongs to; the first entry is its primary section.
 
 **§3 Capabilities, Benefits and Trade-offs**
 
-- `capabilities/efficiency` — §3.1 Parameter, data, and compute efficiency (9 / 76)
+- `capabilities/efficiency` — §3.1 Parameter, data, and compute efficiency (9 / 75)
 - `capabilities/expressivity` — §3.2 Expressivity and reasoning capacity (20 / 25)
 - `capabilities/generalization` — §3.3 Length, easy-to-hard, and compositional generalization (14 / 31)
 
@@ -33,8 +33,8 @@ List every section the entry belongs to; the first entry is its primary section.
 - `architecture/residual-init` — §4.2 Residual manipulation and initialization (15 / 52)
 - `architecture/state-memory` — §4.3 Recurrent state and loop-time memory (16 / 39)
 - `architecture/sharing` — §4.4 Weight-sharing schemes and iteration-dependent computation (9 / 37)
-- `architecture/depth-control` — §4.5 Controlling recurrence depth (32 / 100)
-- `architecture/hybrid` — §4.6 Hybrid looped architectures (22 / 39)
+- `architecture/depth-control` — §4.5 Controlling recurrence depth (32 / 99)
+- `architecture/hybrid` — §4.6 Hybrid looped architectures (21 / 38)
 
 **§5 Learning Algorithms**
 
@@ -64,7 +64,7 @@ List every section the entry belongs to; the first entry is its primary section.
 **§9 Applications**
 
 - `applications/language-speech-multimodal` — §9.1 Language, code, speech, and multimodal tasks (33 / 43)
-- `applications/vision` — §9.2 Visual recognition, restoration, and generation (29 / 47)
+- `applications/vision` — §9.2 Visual recognition, restoration, and generation (28 / 46)
 - `applications/flow-3d` — §9.3 Flow, stereo, and 3D geometry (15 / 18)
 - `applications/graphs-science` — §9.4 Graphs, structured data, and scientific modeling (24 / 34)
 - `applications/embodied-other` — §9.5 Embodied AI and other domains (32 / 37)
@@ -73,7 +73,7 @@ List every section the entry belongs to; the first entry is its primary section.
 
 **§10 Open Problems**
 
-- `open-problems/diffusion` — §10.1 Unification with diffusion models (5 / 25)
+- `open-problems/diffusion` — §10.1 Unification with diffusion models (5 / 24)
 - `open-problems/depth-into-time` — §10.2 Folding depth into time (15 / 23)
 - `open-problems/monitorability-safety` — §10.3 Monitorability and safety (1 / 4)
 
@@ -82,8 +82,8 @@ List every section the entry belongs to; the first entry is its primary section.
 Where the loop sits in the network (one value, papers only).
 
 - `whole-stack` (187)
-- `prelude-core-coda` (105)
-- `partial` (55)
+- `prelude-core-coda` (104)
+- `partial` (54)
 - `hierarchical` (43)
 - `shifted-parallel` (26)
 - `implicit-fixed-point` (40)
@@ -94,15 +94,15 @@ Where the loop sits in the network (one value, papers only).
 How parameters are shared across iterations (one value, papers only).
 
 - `full` (444)
-- `partial-adapter` (46)
-- `expert-routed` (14)
+- `partial-adapter` (45)
+- `expert-routed` (13)
 - `unspecified` (11)
 
 ## Depth control (`depth_control`)
 
 How the number of iterations is decided (one value, papers only).
 
-- `fixed` (267)
+- `fixed` (265)
 - `sampled-train` (51)
 - `adaptive-halting` (85)
 - `convergence` (53)
@@ -112,8 +112,8 @@ How the number of iterations is decided (one value, papers only).
 
 What the paper argues looping buys or costs (list, papers only).
 
-- `param-efficiency` (154)
-- `compute-efficiency` (185)
+- `param-efficiency` (153)
+- `compute-efficiency` (184)
 - `memory-efficiency` (71)
 - `data-efficiency` (24)
 - `expressivity` (37)
@@ -126,7 +126,7 @@ What the paper argues looping buys or costs (list, papers only).
 
 Which quantity is held fixed when the paper compares looped and untied models (list; empty when there is no such comparison).
 
-- `iso-param` (86)
-- `iso-flop` (55)
-- `iso-depth` (50)
+- `iso-param` (85)
+- `iso-flop` (54)
+- `iso-depth` (49)
 - `unclear` (57)
