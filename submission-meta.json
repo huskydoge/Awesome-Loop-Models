@@ -504,7 +504,20 @@
     "papers/2612.05572.yaml",
     "papers/2612.06316.yaml",
     "papers/2612.06822.yaml",
+    "papers/2612.06928.yaml",
     "papers/2612.07682.yaml",
+    "papers/2612.08401.yaml",
+    "papers/2612.08874.yaml",
+    "papers/2612.09015.yaml",
+    "papers/2612.09152.yaml",
+    "papers/2612.10105.yaml",
+    "papers/2612.10513.yaml",
+    "papers/2612.10823.yaml",
+    "papers/2612.10865.yaml",
+    "papers/2612.10918.yaml",
+    "papers/2612.11435.yaml",
+    "papers/2612.11533.yaml",
+    "papers/2612.11715.yaml",
     "papers/edge-recvit-efficient-vision-transformer-via-semantic-refined-dynamic-recursion.yaml",
     "papers/implicitly-defined-neural-networks-for-sequence-labeling.yaml",
     "papers/openreview-chaingpt.yaml",
@@ -839,7 +852,7 @@
     "survey_section": [
       {
         "label": "architecture/depth-control",
-        "count": 96
+        "count": 100
       },
       {
         "label": "training/supervision-optimization",
@@ -847,30 +860,34 @@
       },
       {
         "label": "capabilities/efficiency",
-        "count": 73
+        "count": 76
       },
       {
         "label": "scaling/test-time",
-        "count": 63
+        "count": 65
       },
       {
         "label": "architecture/residual-init",
-        "count": 51
-      },
-      {
-        "label": "understanding/failure-modes",
-        "count": 49
+        "count": 52
       },
       {
         "label": "training/retrofitting",
-        "count": 46
+        "count": 50
+      },
+      {
+        "label": "understanding/failure-modes",
+        "count": 50
+      },
+      {
+        "label": "applications/vision",
+        "count": 47
       },
       {
         "label": "applications/language-speech-multimodal",
         "count": 43
       },
       {
-        "label": "applications/vision",
+        "label": "systems/kv-memory",
         "count": 43
       },
       {
@@ -878,20 +895,16 @@
         "count": 42
       },
       {
-        "label": "systems/kv-memory",
-        "count": 40
+        "label": "architecture/hybrid",
+        "count": 39
+      },
+      {
+        "label": "architecture/state-memory",
+        "count": 39
       },
       {
         "label": "understanding/interpretability",
         "count": 39
-      },
-      {
-        "label": "architecture/hybrid",
-        "count": 38
-      },
-      {
-        "label": "architecture/state-memory",
-        "count": 38
       },
       {
         "label": "applications/embodied-other",
@@ -910,19 +923,27 @@
         "count": 33
       },
       {
+        "label": "systems/batching-parallel",
+        "count": 32
+      },
+      {
         "label": "capabilities/generalization",
         "count": 31
       },
       {
-        "label": "systems/batching-parallel",
-        "count": 29
-      },
-      {
         "label": "training/post-training",
-        "count": 28
+        "count": 30
       },
       {
         "label": "capabilities/expressivity",
+        "count": 25
+      },
+      {
+        "label": "open-problems/diffusion",
+        "count": 25
+      },
+      {
+        "label": "systems/quantization-edge",
         "count": 25
       },
       {
@@ -930,20 +951,12 @@
         "count": 23
       },
       {
-        "label": "systems/quantization-edge",
+        "label": "understanding/why",
         "count": 23
       },
       {
-        "label": "open-problems/diffusion",
-        "count": 21
-      },
-      {
-        "label": "understanding/why",
-        "count": 21
-      },
-      {
         "label": "applications/flow-3d",
-        "count": 16
+        "count": 18
       },
       {
         "label": "foundations/implicit",
@@ -969,19 +982,19 @@
     "loop_topology": [
       {
         "label": "whole-stack",
-        "count": 186
+        "count": 187
       },
       {
         "label": "prelude-core-coda",
-        "count": 100
+        "count": 105
       },
       {
         "label": "unspecified",
-        "count": 56
+        "count": 59
       },
       {
         "label": "partial",
-        "count": 51
+        "count": 55
       },
       {
         "label": "hierarchical",
@@ -999,15 +1012,15 @@
     "sharing": [
       {
         "label": "full",
-        "count": 434
+        "count": 444
       },
       {
         "label": "partial-adapter",
-        "count": 44
+        "count": 46
       },
       {
         "label": "expert-routed",
-        "count": 13
+        "count": 14
       },
       {
         "label": "unspecified",
@@ -1017,37 +1030,37 @@
     "depth_control": [
       {
         "label": "fixed",
-        "count": 258
+        "count": 267
       },
       {
         "label": "adaptive-halting",
-        "count": 84
+        "count": 85
       },
       {
         "label": "unspecified",
-        "count": 58
+        "count": 59
       },
       {
         "label": "convergence",
-        "count": 52
+        "count": 53
       },
       {
         "label": "sampled-train",
-        "count": 50
+        "count": 51
       }
     ],
     "claims": [
       {
         "label": "compute-efficiency",
-        "count": 181
+        "count": 185
       },
       {
         "label": "param-efficiency",
-        "count": 152
+        "count": 154
       },
       {
         "label": "test-time-scaling",
-        "count": 92
+        "count": 94
       },
       {
         "label": "memory-efficiency",
@@ -1077,7 +1090,7 @@
     "comparison": [
       {
         "label": "iso-param",
-        "count": 83
+        "count": 86
       },
       {
         "label": "unclear",
@@ -1085,11 +1098,11 @@
       },
       {
         "label": "iso-flop",
-        "count": 53
+        "count": 55
       },
       {
         "label": "iso-depth",
-        "count": 49
+        "count": 50
       }
     ]
   }

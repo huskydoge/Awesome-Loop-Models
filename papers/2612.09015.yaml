@@ -1,0 +1,25 @@
+title: 'JELLO: Learning to Loop Diffusion Transformers for Reward Alignment'
+authors:
+- 'Leo Zhu'
+- 'Abhinav Shrivastava'
+- 'Anirud Aggarwal'
+year: 2026
+published_date: '2026-12-05'
+added_date: "2026-12-08"
+venue: arXiv
+survey_section:
+- training/retrofitting
+- open-problems/diffusion
+- training/post-training
+- applications/vision
+loop_topology: partial
+sharing: full
+depth_control: fixed
+claims:
+- compute-efficiency
+comparison: []
+survey_core: false
+desc: 'Learns which blocks of a pretrained diffusion transformer to repeat at each denoising step by evolutionary search over loop schedules coupled with inherited reward-trained adapters; on Scale-RAE DiT-9.8B it scores 83.85 on DPG-Bench against 82.55 for Loop Guidance with 75% less inference compute.'
+links:
+  arxiv: https://arxiv.org/abs/2612.09015
+  project: https://jello-diffusion.github.io/

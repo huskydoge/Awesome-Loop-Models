@@ -1,0 +1,24 @@
+title: 'Fast and Slow Thinking in AI'
+authors:
+- 'GuangYang Wu'
+year: 2026
+published_date: '2026-12-04'
+added_date: "2026-12-08"
+venue: arXiv
+survey_section:
+- architecture/hybrid
+- architecture/depth-control
+- capabilities/efficiency
+loop_topology: prelude-core-coda
+sharing: expert-routed
+depth_control: fixed
+claims:
+- compute-efficiency
+comparison:
+- iso-param
+- iso-flop
+survey_core: false
+desc: 'Compares 19 parameter-matched adaptive-compute MoE language models, including a two-layer core looped twice with per-pass routers and zero-compute skip experts; that Fast-Slow Loop-MoE has the lowest validation loss over 3 seeds (2.9916), while adaptive depth reallocation stops helping past about 30M tokens.'
+links:
+  arxiv: https://arxiv.org/abs/2612.06928
+  github: https://github.com/JoeyMonki/Fast-and-Slow-Thinking-in-AI

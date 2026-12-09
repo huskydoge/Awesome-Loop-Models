@@ -1,0 +1,24 @@
+title: 'LoopTransX: Lossless Acceleration of Looped Transformer Decoding on Mobile NPUs'
+authors:
+- 'Taehwan Park'
+- 'Joonha Park'
+- 'Jaeyun Shim'
+- 'Seonjin Na'
+- 'Taesik Gong'
+year: 2026
+published_date: '2026-12-05'
+added_date: "2026-12-08"
+venue: arXiv
+survey_section:
+- systems/quantization-edge
+- systems/batching-parallel
+- systems/kv-memory
+loop_topology: unspecified
+sharing: full
+depth_control: fixed
+claims: []
+comparison: []
+survey_core: false
+desc: 'Speeds up looped LLM decoding on smartphone NPUs by drafting tokens from replayed text and intermediate-loop predictions and deferring the remaining loops of confident tokens to batch them at the same depth; on Ouro, Huginn and Raven-OLMo it is 3.30-5.72x faster than autoregressive decoding.'
+links:
+  arxiv: https://arxiv.org/abs/2612.08874
