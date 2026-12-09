@@ -32,7 +32,7 @@ citation_source_best: semantic_scholar
 citations: 22
 citation_sources:
   semantic_scholar: 22
-  openalex: 20
+  openalex: 21
   opencitations: 0
 star_source_best: github_api
 github_stars: 59

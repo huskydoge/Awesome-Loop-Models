@@ -32,10 +32,10 @@ desc: 'Proposes HRM, a brain-inspired recurrent architecture with two coupled mo
 links:
   arxiv: https://arxiv.org/abs/2506.21734
   github: https://github.com/sapientinc/HRM
-citations: 322
+citations: 324
 citation_sources:
-  semantic_scholar: 240
-  openalex: 322
+  semantic_scholar: 241
+  openalex: 324
   opencitations: 0
 citation_source_best: openalex
 metrics_updated: '2026-12-09'

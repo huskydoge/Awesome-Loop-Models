@@ -26,11 +26,11 @@ links:
   alphaxiv: https://www.alphaxiv.org/abs/2609.04963
   github: https://github.com/GilpinLab/loopscape
 citation_source_best: openalex
-citations: 7
+citations: 8
 citation_sources:
   semantic_scholar: 6
   opencitations: 0
-  openalex: 7
+  openalex: 8
 star_source_best: github_api
 github_stars: 91
 star_sources:

@@ -24,10 +24,10 @@ desc: Retrofits frozen pretrained transformers with a training-free inference wr
 links:
   arxiv: https://arxiv.org/abs/2605.23872
   alphaxiv: https://www.alphaxiv.org/abs/2605.23872
-citations: 31
+citations: 32
 citation_sources:
   semantic_scholar: 30
-  openalex: 31
+  openalex: 32
   opencitations: 0
 citation_source_best: openalex
 metrics_updated: '2026-12-09'

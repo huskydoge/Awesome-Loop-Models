@@ -23,10 +23,10 @@ desc: Introduces PTRM, an inference-time scaling framework for Tiny Recursive Mo
 links:
   arxiv: https://arxiv.org/abs/2605.19943
   github: https://github.com/amins01/ptrm
-citations: 35
+citations: 36
 citation_sources:
   semantic_scholar: 32
-  openalex: 35
+  openalex: 36
   opencitations: 0
 citation_source_best: openalex
 metrics_updated: '2026-12-09'
