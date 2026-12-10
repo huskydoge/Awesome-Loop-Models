@@ -11,6 +11,8 @@ year: 2025
 published_date: '2024-10-28'
 added_date: '2026-04-24'
 venue: ICLR
+peer_reviewed: true
+venue_source: https://proceedings.iclr.cc/paper_files/paper/2025/hash/54d6a55225cebbdc16fbb0e45c5bdf2b-Abstract-Conference.html
 survey_section:
 - training/retrofitting
 - architecture/sharing

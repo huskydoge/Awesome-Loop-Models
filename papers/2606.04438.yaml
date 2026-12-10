@@ -10,7 +10,9 @@ authors:
 year: 2026
 published_date: '2026-06-03'
 added_date: '2026-06-04'
-venue: arXiv
+venue: EMNLP
+peer_reviewed: true
+venue_source: https://aclanthology.org/2026.emnlp-main.2160/
 survey_section:
 - architecture/hybrid
 - architecture/sharing
