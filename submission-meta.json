@@ -509,7 +509,6 @@
     "papers/2612.08874.yaml",
     "papers/2612.09015.yaml",
     "papers/2612.09152.yaml",
-    "papers/2612.09387.yaml",
     "papers/2612.10105.yaml",
     "papers/2612.10513.yaml",
     "papers/2612.10823.yaml",
@@ -902,7 +901,7 @@
       },
       {
         "label": "understanding/interpretability",
-        "count": 42
+        "count": 41
       },
       {
         "label": "architecture/sharing",
@@ -988,7 +987,7 @@
     "loop_topology": [
       {
         "label": "whole-stack",
-        "count": 192
+        "count": 191
       },
       {
         "label": "prelude-core-coda",
@@ -1018,7 +1017,7 @@
     "sharing": [
       {
         "label": "full",
-        "count": 450
+        "count": 449
       },
       {
         "label": "partial-adapter",
@@ -1036,7 +1035,7 @@
     "depth_control": [
       {
         "label": "fixed",
-        "count": 271
+        "count": 270
       },
       {
         "label": "adaptive-halting",
