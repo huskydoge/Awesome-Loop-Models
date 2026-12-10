@@ -1,4 +1,4 @@
-title: "Expressivity Gains and Frozen-KV Bottlenecks in Looped Transformers"
+title: Expressivity Gains and Frozen-KV Bottlenecks in Looped Transformers
 authors:
 - Qizhuo Xie
 - Fang Niu
@@ -9,8 +9,8 @@ authors:
 - Bin Chong
 - Tieke He
 year: 2026
-published_date: "2026-12-08"
-added_date: "2026-12-09"
+published_date: '2026-12-08'
+added_date: '2026-12-09'
 venue: arXiv
 survey_section:
 - capabilities/expressivity
@@ -23,6 +23,15 @@ claims:
 comparison:
 - iso-depth
 survey_core: false
-desc: Proves that looped transformers refreshing all keys and values each loop match same-depth unshared transformers, while freezing the input KV cache turns a T-loop model into a T-round communication protocol that needs k loops for k-hop pointer chasing instead of about log k.
+desc: Proves that looped transformers refreshing all keys and values each loop match
+  same-depth unshared transformers, while freezing the input KV cache turns a T-loop
+  model into a T-round communication protocol that needs k loops for k-hop pointer
+  chasing instead of about log k.
 links:
   arxiv: https://arxiv.org/abs/2612.12433
+citation_source_best: semantic_scholar
+citations: 0
+citation_sources:
+  semantic_scholar: 0
+  opencitations: 0
+metrics_updated: '2026-12-10'

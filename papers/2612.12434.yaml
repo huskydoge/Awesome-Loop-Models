@@ -1,4 +1,4 @@
-title: "RiboLoop: A parameter-efficient and interpretable RNA foundation Model"
+title: 'RiboLoop: A parameter-efficient and interpretable RNA foundation Model'
 authors:
 - Jiahao Zhang
 - Shiyu Jiang
@@ -13,8 +13,8 @@ authors:
 - Yanjun Li
 - Lijie Hu
 year: 2026
-published_date: "2026-12-08"
-added_date: "2026-12-09"
+published_date: '2026-12-08'
+added_date: '2026-12-09'
 venue: arXiv
 survey_section:
 - applications/graphs-science
@@ -27,9 +27,22 @@ claims:
 - param-efficiency
 comparison: []
 survey_core: false
-desc: Pretrains RNA language models that loop shared Transformer blocks (one block 12 times, or a six-block core five times) and traces representations across loops; the core-looped model leads zero-shot RNA mutation-effect prediction with mean |rho| 0.273 against 0.192 for Evo 2 (40B), about 260x larger.
+desc: Pretrains RNA language models that loop shared Transformer blocks (one block
+  12 times, or a six-block core five times) and traces representations across loops;
+  the core-looped model leads zero-shot RNA mutation-effect prediction with mean |rho|
+  0.273 against 0.192 for Evo 2 (40B), about 260x larger.
 links:
   arxiv: https://arxiv.org/abs/2612.12434
   github: https://github.com/mbzuai-pai/RiboLoop
   hf: https://huggingface.co/collections/mbzuai-pai-lab/riboloop-foundation-models
   project: https://pa-interp.github.io/riboloop/
+citation_source_best: semantic_scholar
+citations: 0
+citation_sources:
+  semantic_scholar: 0
+  opencitations: 0
+star_source_best: github_api
+github_stars: 16
+star_sources:
+  github_api: 16
+metrics_updated: '2026-12-10'

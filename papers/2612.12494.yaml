@@ -1,4 +1,4 @@
-title: "Looped Foundation Transformer for Video Geometry"
+title: Looped Foundation Transformer for Video Geometry
 authors:
 - Zequn Chen
 - Zhengyu Zou
@@ -7,8 +7,8 @@ authors:
 - Dingwen Zhang
 - Zhizhong Su
 year: 2026
-published_date: "2026-12-08"
-added_date: "2026-12-09"
+published_date: '2026-12-08'
+added_date: '2026-12-09'
 venue: arXiv
 survey_section:
 - applications/flow-3d
@@ -19,8 +19,21 @@ depth_control: sampled-train
 claims: []
 comparison: []
 survey_core: false
-desc: Reconstructs video geometry with two weight-shared loops, one aggregating features over widening temporal windows and one refining per-frame cameras fed back into the features; at 514.5M parameters it reaches 0.0734 AbsRel on SpatialBench against 0.1136 for a retrained VGGT-Omega.
+desc: Reconstructs video geometry with two weight-shared loops, one aggregating features
+  over widening temporal windows and one refining per-frame cameras fed back into
+  the features; at 514.5M parameters it reaches 0.0734 AbsRel on SpatialBench against
+  0.1136 for a retrained VGGT-Omega.
 links:
   arxiv: https://arxiv.org/abs/2612.12494
   github: https://github.com/HorizonRobotics/LoFT
   project: https://horizonrobotics.github.io/robot_lab/loft
+citation_source_best: semantic_scholar
+citations: 0
+citation_sources:
+  semantic_scholar: 0
+  opencitations: 0
+star_source_best: github_api
+github_stars: 3
+star_sources:
+  github_api: 3
+metrics_updated: '2026-12-10'

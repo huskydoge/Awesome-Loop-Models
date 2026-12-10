@@ -1,11 +1,11 @@
-title: "Depth Is Not Enough: Compositional Generalization in Looped Transformers"
+title: 'Depth Is Not Enough: Compositional Generalization in Looped Transformers'
 authors:
 - Quentin Guilhot
 - Hugh Blayney
 - Xiaowen Dong
 year: 2026
-published_date: "2026-12-08"
-added_date: "2026-12-09"
+published_date: '2026-12-08'
+added_date: '2026-12-09'
 venue: arXiv
 survey_section:
 - understanding/failure-modes
@@ -19,6 +19,15 @@ claims:
 comparison:
 - iso-param
 survey_core: false
-desc: Builds a task ladder from prefix scans to arithmetic trees and shows that looped transformers extrapolate only when operands sit at fixed offsets; more iterations, larger models and a 3.5B looped model do not help, while supplying true operand positions to a frozen model repairs most failures.
+desc: Builds a task ladder from prefix scans to arithmetic trees and shows that looped
+  transformers extrapolate only when operands sit at fixed offsets; more iterations,
+  larger models and a 3.5B looped model do not help, while supplying true operand
+  positions to a frozen model repairs most failures.
 links:
   arxiv: https://arxiv.org/abs/2612.12889
+citation_source_best: semantic_scholar
+citations: 0
+citation_sources:
+  semantic_scholar: 0
+  opencitations: 0
+metrics_updated: '2026-12-10'

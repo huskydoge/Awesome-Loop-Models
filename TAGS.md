@@ -58,7 +58,7 @@ List every section the entry belongs to; the first entry is its primary section.
 **§8 Understanding Why Looped Models Work**
 
 - `understanding/why` — §8.1 Why looped models work (7 / 23)
-- `understanding/interpretability` — §8.2 Mechanistic interpretability (26 / 42)
+- `understanding/interpretability` — §8.2 Mechanistic interpretability (25 / 41)
 - `understanding/failure-modes` — §8.3 When looping does not help: limits and failure modes (17 / 51)
 
 **§9 Applications**
@@ -81,7 +81,7 @@ List every section the entry belongs to; the first entry is its primary section.
 
 Where the loop sits in the network (one value, papers only).
 
-- `whole-stack` (192)
+- `whole-stack` (191)
 - `prelude-core-coda` (107)
 - `partial` (54)
 - `hierarchical` (43)
@@ -93,7 +93,7 @@ Where the loop sits in the network (one value, papers only).
 
 How parameters are shared across iterations (one value, papers only).
 
-- `full` (450)
+- `full` (449)
 - `partial-adapter` (47)
 - `expert-routed` (13)
 - `unspecified` (11)
@@ -102,7 +102,7 @@ How parameters are shared across iterations (one value, papers only).
 
 How the number of iterations is decided (one value, papers only).
 
-- `fixed` (271)
+- `fixed` (270)
 - `sampled-train` (52)
 - `adaptive-halting` (85)
 - `convergence` (54)
