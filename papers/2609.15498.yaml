@@ -27,10 +27,10 @@ desc: Compares a Transformer block reused twelve times with a twelve-layer untie
 links:
   arxiv: https://arxiv.org/abs/2609.15498
   alphaxiv: https://www.alphaxiv.org/abs/2609.15498
-citation_source_best: semantic_scholar
-citations: 0
+citation_source_best: openalex
+citations: 1
 citation_sources:
   semantic_scholar: 0
   opencitations: 0
-  openalex: 0
-metrics_updated: '2026-11-09'
+  openalex: 1
+metrics_updated: '2026-12-10'

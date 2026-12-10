@@ -29,10 +29,10 @@ desc: Introduces the Loopie MoE looped Transformer series, arguing that repeated
 links:
   arxiv: https://arxiv.org/abs/2607.16051
   alphaxiv: https://www.alphaxiv.org/abs/2607.16051
-citations: 33
+citations: 34
 citation_sources:
   semantic_scholar: 15
-  openalex: 33
+  openalex: 34
   opencitations: 0
 citation_source_best: openalex
-metrics_updated: '2026-12-09'
+metrics_updated: '2026-12-10'

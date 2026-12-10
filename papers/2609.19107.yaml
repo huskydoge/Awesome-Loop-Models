@@ -33,9 +33,9 @@ citations: 10
 citation_sources:
   semantic_scholar: 10
   opencitations: 0
-  openalex: 7
+  openalex: 8
 star_source_best: github_api
 github_stars: 23
 star_sources:
   github_api: 23
-metrics_updated: '2026-12-09'
+metrics_updated: '2026-12-10'
