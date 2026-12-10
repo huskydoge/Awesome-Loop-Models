@@ -1,0 +1,27 @@
+title: "RecScale: Stack Less, Loop More for Parameter-Efficient Scaling in Sequential Recommendation"
+authors:
+- Yuqing Liu
+- Huiyuan Chen
+- Jingru Cheng
+- Geo Zhang
+- Philip S. Yu
+year: 2026
+published_date: "2026-12-07"
+added_date: "2026-12-09"
+venue: arXiv
+survey_section:
+- applications/embodied-other
+- architecture/sharing
+- capabilities/efficiency
+loop_topology: whole-stack
+sharing: partial-adapter
+depth_control: fixed
+claims:
+- param-efficiency
+comparison:
+- iso-depth
+survey_core: false
+desc: Loops a few shared HSTU or Mamba-2 recommender blocks with per-depth LoRA adapters; at an effective depth of 16, two blocks looped eight times cut encoder parameters 87.5% for a 3-4% NDCG loss, and adapters shrink the HSTU loss to 0.94% while Mamba-2 gains 1.50%.
+links:
+  arxiv: https://arxiv.org/abs/2612.12107
+  github: https://github.com/KevinC2015/RecScale

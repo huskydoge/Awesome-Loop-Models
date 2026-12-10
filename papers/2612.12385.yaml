@@ -1,0 +1,27 @@
+title: "LoopDistill: Student-Aware Knowledge Distillation for Looped Language Models"
+authors:
+- Yucheng Zhang
+- Yuhang Zhou
+- Bo Peng
+- Yifan Wu
+- Zhuokai Zhao
+- Serena Li
+- Bruno Ribeiro
+- Lizhu Zhang
+- Mingyi Wang
+year: 2026
+published_date: "2026-12-08"
+added_date: "2026-12-09"
+venue: arXiv
+survey_section:
+- training/post-training
+- training/supervision-optimization
+loop_topology: whole-stack
+sharing: full
+depth_control: fixed
+claims: []
+comparison: []
+survey_core: false
+desc: Distills a looped language model with depth-specific targets built from teacher-corrected rollouts of selected loops, aligned to the final loop's gradient; with Ouro-2.6B-Base as student it beats the strongest baseline by 12.7 points (Qwen3-30B-A3B teacher) and 3.5 points (gpt-oss-20B) on average.
+links:
+  arxiv: https://arxiv.org/abs/2612.12385

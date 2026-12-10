@@ -1,0 +1,31 @@
+title: "Scaling Looped Language Models: Regularization and Efficiency in Depth"
+authors:
+- Boyi Zeng
+- Jianyu Wei
+- Bo Yang
+- Zekang Li
+- Shijie Cao
+- Zhouhan Lin
+- Fuli Luo
+year: 2026
+published_date: "2026-12-08"
+added_date: "2026-12-09"
+venue: arXiv
+survey_section:
+- scaling/compute-optimal
+- training/retrofitting
+- architecture/sharing
+- capabilities/efficiency
+loop_topology: prelude-core-coda
+sharing: partial-adapter
+depth_control: fixed
+claims:
+- param-efficiency
+- data-efficiency
+- compute-efficiency
+comparison:
+- iso-flop
+survey_core: false
+desc: Adds a second pass over a 22-layer block of a 700B MoE model with only the experts tied between passes; for 0.74% more parameters it matches depth upcycling (+38%) on agentic benchmarks, lowers validation loss on repeated data by 11% versus the unlooped model and needs 11-36% fewer tokens per rollout.
+links:
+  arxiv: https://arxiv.org/abs/2612.13385

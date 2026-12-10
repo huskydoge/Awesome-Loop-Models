@@ -509,6 +509,7 @@
     "papers/2612.08874.yaml",
     "papers/2612.09015.yaml",
     "papers/2612.09152.yaml",
+    "papers/2612.09387.yaml",
     "papers/2612.10105.yaml",
     "papers/2612.10513.yaml",
     "papers/2612.10823.yaml",
@@ -516,6 +517,13 @@
     "papers/2612.11435.yaml",
     "papers/2612.11533.yaml",
     "papers/2612.11715.yaml",
+    "papers/2612.12107.yaml",
+    "papers/2612.12385.yaml",
+    "papers/2612.12433.yaml",
+    "papers/2612.12434.yaml",
+    "papers/2612.12494.yaml",
+    "papers/2612.12889.yaml",
+    "papers/2612.13385.yaml",
     "papers/edge-recvit-efficient-vision-transformer-via-semantic-refined-dynamic-recursion.yaml",
     "papers/implicitly-defined-neural-networks-for-sequence-labeling.yaml",
     "papers/openreview-chaingpt.yaml",
@@ -854,11 +862,11 @@
       },
       {
         "label": "training/supervision-optimization",
-        "count": 85
+        "count": 86
       },
       {
         "label": "capabilities/efficiency",
-        "count": 75
+        "count": 78
       },
       {
         "label": "scaling/test-time",
@@ -870,71 +878,71 @@
       },
       {
         "label": "training/retrofitting",
-        "count": 50
+        "count": 51
       },
       {
         "label": "understanding/failure-modes",
-        "count": 50
+        "count": 51
       },
       {
         "label": "applications/vision",
         "count": 46
       },
       {
+        "label": "systems/kv-memory",
+        "count": 44
+      },
+      {
         "label": "applications/language-speech-multimodal",
         "count": 43
       },
       {
-        "label": "systems/kv-memory",
+        "label": "architecture/topology",
         "count": 43
       },
       {
-        "label": "architecture/topology",
+        "label": "understanding/interpretability",
         "count": 42
+      },
+      {
+        "label": "architecture/sharing",
+        "count": 39
       },
       {
         "label": "architecture/state-memory",
         "count": 39
       },
       {
-        "label": "understanding/interpretability",
-        "count": 39
+        "label": "applications/embodied-other",
+        "count": 38
       },
       {
         "label": "architecture/hybrid",
         "count": 38
       },
       {
-        "label": "applications/embodied-other",
-        "count": 37
-      },
-      {
-        "label": "architecture/sharing",
-        "count": 37
-      },
-      {
         "label": "applications/graphs-science",
-        "count": 34
+        "count": 35
       },
       {
         "label": "scaling/compute-optimal",
-        "count": 33
+        "count": 34
+      },
+      {
+        "label": "capabilities/generalization",
+        "count": 32
       },
       {
         "label": "systems/batching-parallel",
         "count": 32
       },
       {
-        "label": "capabilities/generalization",
+        "label": "training/post-training",
         "count": 31
       },
       {
-        "label": "training/post-training",
-        "count": 30
-      },
-      {
         "label": "capabilities/expressivity",
-        "count": 25
+        "count": 26
       },
       {
         "label": "systems/quantization-edge",
@@ -954,7 +962,7 @@
       },
       {
         "label": "applications/flow-3d",
-        "count": 18
+        "count": 19
       },
       {
         "label": "foundations/implicit",
@@ -980,11 +988,11 @@
     "loop_topology": [
       {
         "label": "whole-stack",
-        "count": 187
+        "count": 192
       },
       {
         "label": "prelude-core-coda",
-        "count": 104
+        "count": 107
       },
       {
         "label": "unspecified",
@@ -1010,11 +1018,11 @@
     "sharing": [
       {
         "label": "full",
-        "count": 444
+        "count": 450
       },
       {
         "label": "partial-adapter",
-        "count": 45
+        "count": 47
       },
       {
         "label": "expert-routed",
@@ -1028,7 +1036,7 @@
     "depth_control": [
       {
         "label": "fixed",
-        "count": 265
+        "count": 271
       },
       {
         "label": "adaptive-halting",
@@ -1040,21 +1048,21 @@
       },
       {
         "label": "convergence",
-        "count": 53
+        "count": 54
       },
       {
         "label": "sampled-train",
-        "count": 51
+        "count": 52
       }
     ],
     "claims": [
       {
         "label": "compute-efficiency",
-        "count": 184
+        "count": 185
       },
       {
         "label": "param-efficiency",
-        "count": 153
+        "count": 156
       },
       {
         "label": "test-time-scaling",
@@ -1066,7 +1074,7 @@
       },
       {
         "label": "failure-mode",
-        "count": 67
+        "count": 68
       },
       {
         "label": "stability",
@@ -1078,17 +1086,17 @@
       },
       {
         "label": "expressivity",
-        "count": 37
+        "count": 38
       },
       {
         "label": "data-efficiency",
-        "count": 24
+        "count": 25
       }
     ],
     "comparison": [
       {
         "label": "iso-param",
-        "count": 85
+        "count": 86
       },
       {
         "label": "unclear",
@@ -1096,11 +1104,11 @@
       },
       {
         "label": "iso-flop",
-        "count": 54
+        "count": 55
       },
       {
         "label": "iso-depth",
-        "count": 49
+        "count": 51
       }
     ]
   }

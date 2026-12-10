@@ -1,0 +1,21 @@
+title: "Interpreting Learned Self-Organization in Neural Particle Automata: Analysis and Visualization of Internal Dynamics"
+authors:
+- Hyunsoo Kim
+- Woojoo Lee
+- Rafsan Habibullayev
+- Jinah Park
+year: 2026
+published_date: "2026-12-06"
+added_date: "2026-12-09"
+venue: arXiv
+survey_section:
+- understanding/interpretability
+loop_topology: whole-stack
+sharing: full
+depth_control: fixed
+claims: []
+comparison: []
+survey_core: false
+desc: Tracks the internal states of neural particle automata, which apply one learned local update rule for 128 steps, with sliced Wasserstein distances and UMAP trajectories, revealing staged class separation and emergent meso-scale features on point-cloud classifiers reaching 96.50% on a new LOOPS dataset.
+links:
+  arxiv: https://arxiv.org/abs/2612.09387
