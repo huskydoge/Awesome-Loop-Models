@@ -1,0 +1,25 @@
+title: 'Direct Mixture Optimization: Your Looped Language Model is Secretly a Finite Mixture Model'
+authors:
+- Ziqi Wei
+- Kexin Huang
+- Leheng Sheng
+- Junkang Wu
+- Jiancan Wu
+- Xiang Wang
+year: 2026
+published_date: "2026-12-09"
+added_date: "2026-12-10"
+venue: arXiv
+survey_section:
+- architecture/depth-control
+- training/supervision-optimization
+- systems/kv-memory
+loop_topology: whole-stack
+sharing: full
+depth_control: adaptive-halting
+claims: []
+comparison: []
+survey_core: false
+desc: Treats a looped language model with a learned exit head as a finite mixture over depths and trains it on the mixture's exact likelihood instead of Ouro-style expected cross-entropy; at 135M parameters on FineWeb-Edu it cuts validation perplexity by 5.6-5.8% and learns adaptive exits without regularization.
+links:
+  arxiv: https://arxiv.org/abs/2612.14712

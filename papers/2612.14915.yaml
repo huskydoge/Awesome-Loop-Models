@@ -1,0 +1,24 @@
+title: 'Scaling Latent Width: Dynamic-Width Looped Transformers for Non-Monotonic Constraint Satisfaction'
+authors:
+- Yixin Wu
+- Haipeng Li
+- Jin Ning
+year: 2026
+published_date: "2026-12-09"
+added_date: "2026-12-10"
+venue: arXiv
+survey_section:
+- architecture/topology
+- scaling/test-time
+- understanding/failure-modes
+loop_topology: shifted-parallel
+sharing: full
+depth_control: fixed
+claims:
+- test-time-scaling
+- failure-mode
+comparison: []
+survey_core: false
+desc: Runs K parallel hypothesis slots through one shared looped block with a cross-slot attention workspace; at about 1.8M parameters, four slots reach 62.91% on Sudoku-Extreme, 98.55% on graph coloring and 93.50% on 3-SAT, where deepening a single track to 48 loops degrades.
+links:
+  arxiv: https://arxiv.org/abs/2612.14915

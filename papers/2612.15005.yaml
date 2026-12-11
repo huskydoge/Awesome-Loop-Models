@@ -1,0 +1,24 @@
+title: 'LoopDAS: Delta-Guided Activation Sparsity for Efficient Inference in Looped Language Models'
+authors:
+- Zhaoxu Ding
+- Yuan Hua
+- Zhijie Jian
+- Ziyi Cheng
+- Jilin Zhang
+- Hong Chen
+year: 2026
+published_date: "2026-12-09"
+added_date: "2026-12-10"
+venue: arXiv
+survey_section:
+- systems/quantization-edge
+loop_topology: unspecified
+sharing: full
+depth_control: fixed
+claims:
+- compute-efficiency
+comparison: []
+survey_core: false
+desc: Sparsifies the shared projections of looped language models training-free by updating only channels whose input changed most since the previous loop, plus fitted cross-loop rotations; at 60% sparsity Huginn keeps 62.77% zero-shot accuracy (dense 62.80%) with 1.23-1.46x decoding speedups.
+links:
+  arxiv: https://arxiv.org/abs/2612.15005

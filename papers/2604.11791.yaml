@@ -10,7 +10,9 @@ authors:
 year: 2026
 published_date: '2026-04-13'
 added_date: '2026-04-24'
-venue: arXiv
+venue: NeurIPS
+peer_reviewed: true
+venue_source: https://neurips.cc/virtual/2026/poster/153805
 survey_section:
 - understanding/interpretability
 loop_topology: unspecified
