@@ -8,7 +8,9 @@ authors:
 year: 2026
 published_date: '2026-06-29'
 added_date: '2026-06-29'
-venue: arXiv
+venue: NeurIPS
+peer_reviewed: true
+venue_source: https://neurips.cc/virtual/2026/poster/152714
 survey_section:
 - architecture/depth-control
 - scaling/test-time

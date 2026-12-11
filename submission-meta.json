@@ -523,6 +523,11 @@
     "papers/2612.12494.yaml",
     "papers/2612.12889.yaml",
     "papers/2612.13385.yaml",
+    "papers/2612.14519.yaml",
+    "papers/2612.14712.yaml",
+    "papers/2612.14915.yaml",
+    "papers/2612.15005.yaml",
+    "papers/2612.15467.yaml",
     "papers/edge-recvit-efficient-vision-transformer-via-semantic-refined-dynamic-recursion.yaml",
     "papers/implicitly-defined-neural-networks-for-sequence-labeling.yaml",
     "papers/openreview-chaingpt.yaml",
@@ -857,30 +862,30 @@
     "survey_section": [
       {
         "label": "architecture/depth-control",
-        "count": 99
+        "count": 100
       },
       {
         "label": "training/supervision-optimization",
-        "count": 86
+        "count": 87
       },
       {
         "label": "capabilities/efficiency",
-        "count": 78
+        "count": 79
       },
       {
         "label": "scaling/test-time",
-        "count": 65
+        "count": 66
       },
       {
         "label": "architecture/residual-init",
+        "count": 53
+      },
+      {
+        "label": "understanding/failure-modes",
         "count": 52
       },
       {
         "label": "training/retrofitting",
-        "count": 51
-      },
-      {
-        "label": "understanding/failure-modes",
         "count": 51
       },
       {
@@ -889,14 +894,14 @@
       },
       {
         "label": "systems/kv-memory",
+        "count": 46
+      },
+      {
+        "label": "architecture/topology",
         "count": 44
       },
       {
         "label": "applications/language-speech-multimodal",
-        "count": 43
-      },
-      {
-        "label": "architecture/topology",
         "count": 43
       },
       {
@@ -905,7 +910,7 @@
       },
       {
         "label": "architecture/sharing",
-        "count": 39
+        "count": 40
       },
       {
         "label": "architecture/state-memory",
@@ -921,18 +926,18 @@
       },
       {
         "label": "applications/graphs-science",
-        "count": 35
+        "count": 36
       },
       {
         "label": "scaling/compute-optimal",
         "count": 34
       },
       {
-        "label": "capabilities/generalization",
-        "count": 32
+        "label": "systems/batching-parallel",
+        "count": 33
       },
       {
-        "label": "systems/batching-parallel",
+        "label": "capabilities/generalization",
         "count": 32
       },
       {
@@ -945,7 +950,7 @@
       },
       {
         "label": "systems/quantization-edge",
-        "count": 25
+        "count": 26
       },
       {
         "label": "open-problems/diffusion",
@@ -987,7 +992,7 @@
     "loop_topology": [
       {
         "label": "whole-stack",
-        "count": 191
+        "count": 193
       },
       {
         "label": "prelude-core-coda",
@@ -995,7 +1000,7 @@
       },
       {
         "label": "unspecified",
-        "count": 59
+        "count": 61
       },
       {
         "label": "partial",
@@ -1011,17 +1016,17 @@
       },
       {
         "label": "shifted-parallel",
-        "count": 26
+        "count": 27
       }
     ],
     "sharing": [
       {
         "label": "full",
-        "count": 449
+        "count": 453
       },
       {
         "label": "partial-adapter",
-        "count": 47
+        "count": 48
       },
       {
         "label": "expert-routed",
@@ -1035,11 +1040,11 @@
     "depth_control": [
       {
         "label": "fixed",
-        "count": 270
+        "count": 273
       },
       {
         "label": "adaptive-halting",
-        "count": 85
+        "count": 86
       },
       {
         "label": "unspecified",
@@ -1047,7 +1052,7 @@
       },
       {
         "label": "convergence",
-        "count": 54
+        "count": 55
       },
       {
         "label": "sampled-train",
@@ -1057,27 +1062,27 @@
     "claims": [
       {
         "label": "compute-efficiency",
-        "count": 185
+        "count": 187
       },
       {
         "label": "param-efficiency",
-        "count": 156
+        "count": 157
       },
       {
         "label": "test-time-scaling",
-        "count": 94
+        "count": 95
       },
       {
         "label": "memory-efficiency",
-        "count": 71
+        "count": 72
       },
       {
         "label": "failure-mode",
-        "count": 68
+        "count": 69
       },
       {
         "label": "stability",
-        "count": 54
+        "count": 55
       },
       {
         "label": "length-generalization",
@@ -1099,7 +1104,7 @@
       },
       {
         "label": "unclear",
-        "count": 57
+        "count": 58
       },
       {
         "label": "iso-flop",
