@@ -8,8 +8,8 @@ authors:
 - Bernie Wang
 - Shuai Zhang
 year: 2026
-published_date: "2026-12-09"
-added_date: "2026-12-10"
+published_date: '2026-12-09'
+added_date: '2026-12-10'
 venue: arXiv
 survey_section:
 - systems/batching-parallel
@@ -22,6 +22,15 @@ claims:
 - compute-efficiency
 comparison: []
 survey_core: false
-desc: Serves looped language models at user-chosen recurrence depths with one LoRA adapter per depth on a frozen shared backbone, loop-level scheduling and depth-aware KV memory; on Ouro-2.6B and HRM-Text-1B it reaches up to 2.36x the throughput of baselines on state-of-the-art serving systems.
+desc: Serves looped language models at user-chosen recurrence depths with one LoRA
+  adapter per depth on a frozen shared backbone, loop-level scheduling and depth-aware
+  KV memory; on Ouro-2.6B and HRM-Text-1B it reaches up to 2.36x the throughput of
+  baselines on state-of-the-art serving systems.
 links:
   arxiv: https://arxiv.org/abs/2612.15467
+citation_source_best: semantic_scholar
+citations: 0
+citation_sources:
+  semantic_scholar: 0
+  opencitations: 0
+metrics_updated: '2026-12-11'

@@ -21,7 +21,7 @@ List every section the entry belongs to; the first entry is its primary section.
 
 **§3 Capabilities, Benefits and Trade-offs**
 
-- `capabilities/efficiency` — §3.1 Parameter, data, and compute efficiency (9 / 79)
+- `capabilities/efficiency` — §3.1 Parameter, data, and compute efficiency (9 / 78)
 - `capabilities/expressivity` — §3.2 Expressivity and reasoning capacity (21 / 26)
 - `capabilities/generalization` — §3.3 Length, easy-to-hard, and compositional generalization (14 / 32)
 
@@ -30,7 +30,7 @@ List every section the entry belongs to; the first entry is its primary section.
 **§4 Architecture and Design**
 
 - `architecture/topology` — §4.1 Loop topology (16 / 44)
-- `architecture/residual-init` — §4.2 Residual manipulation and initialization (15 / 53)
+- `architecture/residual-init` — §4.2 Residual manipulation and initialization (15 / 52)
 - `architecture/state-memory` — §4.3 Recurrent state and loop-time memory (16 / 39)
 - `architecture/sharing` — §4.4 Weight-sharing schemes and iteration-dependent computation (9 / 40)
 - `architecture/depth-control` — §4.5 Controlling recurrence depth (33 / 100)
@@ -66,7 +66,7 @@ List every section the entry belongs to; the first entry is its primary section.
 - `applications/language-speech-multimodal` — §9.1 Language, code, speech, and multimodal tasks (33 / 43)
 - `applications/vision` — §9.2 Visual recognition, restoration, and generation (28 / 46)
 - `applications/flow-3d` — §9.3 Flow, stereo, and 3D geometry (16 / 19)
-- `applications/graphs-science` — §9.4 Graphs, structured data, and scientific modeling (26 / 36)
+- `applications/graphs-science` — §9.4 Graphs, structured data, and scientific modeling (25 / 35)
 - `applications/embodied-other` — §9.5 Embodied AI and other domains (33 / 38)
 
 ### Part V. Open Problems
@@ -81,7 +81,7 @@ List every section the entry belongs to; the first entry is its primary section.
 
 Where the loop sits in the network (one value, papers only).
 
-- `whole-stack` (193)
+- `whole-stack` (192)
 - `prelude-core-coda` (107)
 - `partial` (54)
 - `hierarchical` (43)
@@ -93,7 +93,7 @@ Where the loop sits in the network (one value, papers only).
 
 How parameters are shared across iterations (one value, papers only).
 
-- `full` (453)
+- `full` (452)
 - `partial-adapter` (48)
 - `expert-routed` (13)
 - `unspecified` (11)
@@ -105,21 +105,21 @@ How the number of iterations is decided (one value, papers only).
 - `fixed` (273)
 - `sampled-train` (52)
 - `adaptive-halting` (86)
-- `convergence` (55)
+- `convergence` (54)
 - `unspecified` (59)
 
 ## Claims (`claims`)
 
 What the paper argues looping buys or costs (list, papers only).
 
-- `param-efficiency` (157)
+- `param-efficiency` (156)
 - `compute-efficiency` (187)
-- `memory-efficiency` (72)
+- `memory-efficiency` (71)
 - `data-efficiency` (25)
 - `expressivity` (38)
 - `length-generalization` (41)
 - `test-time-scaling` (95)
-- `stability` (55)
+- `stability` (54)
 - `failure-mode` (69)
 
 ## Looped-vs-untied comparison (`comparison`)
@@ -129,4 +129,4 @@ Which quantity is held fixed when the paper compares looped and untied models (l
 - `iso-param` (86)
 - `iso-flop` (55)
 - `iso-depth` (51)
-- `unclear` (58)
+- `unclear` (57)

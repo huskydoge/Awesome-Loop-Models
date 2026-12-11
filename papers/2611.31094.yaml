@@ -42,7 +42,7 @@ citation_sources:
   opencitations: 0
   openalex: 1
 star_source_best: github_api
-github_stars: 120
+github_stars: 121
 star_sources:
-  github_api: 120
-metrics_updated: '2026-12-10'
+  github_api: 121
+metrics_updated: '2026-12-11'
