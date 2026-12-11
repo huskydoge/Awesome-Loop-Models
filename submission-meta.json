@@ -523,7 +523,6 @@
     "papers/2612.12494.yaml",
     "papers/2612.12889.yaml",
     "papers/2612.13385.yaml",
-    "papers/2612.14519.yaml",
     "papers/2612.14712.yaml",
     "papers/2612.14915.yaml",
     "papers/2612.15005.yaml",
@@ -870,7 +869,7 @@
       },
       {
         "label": "capabilities/efficiency",
-        "count": 79
+        "count": 78
       },
       {
         "label": "scaling/test-time",
@@ -878,7 +877,7 @@
       },
       {
         "label": "architecture/residual-init",
-        "count": 53
+        "count": 52
       },
       {
         "label": "understanding/failure-modes",
@@ -926,7 +925,7 @@
       },
       {
         "label": "applications/graphs-science",
-        "count": 36
+        "count": 35
       },
       {
         "label": "scaling/compute-optimal",
@@ -992,7 +991,7 @@
     "loop_topology": [
       {
         "label": "whole-stack",
-        "count": 193
+        "count": 192
       },
       {
         "label": "prelude-core-coda",
@@ -1022,7 +1021,7 @@
     "sharing": [
       {
         "label": "full",
-        "count": 453
+        "count": 452
       },
       {
         "label": "partial-adapter",
@@ -1052,7 +1051,7 @@
       },
       {
         "label": "convergence",
-        "count": 55
+        "count": 54
       },
       {
         "label": "sampled-train",
@@ -1066,7 +1065,7 @@
       },
       {
         "label": "param-efficiency",
-        "count": 157
+        "count": 156
       },
       {
         "label": "test-time-scaling",
@@ -1074,7 +1073,7 @@
       },
       {
         "label": "memory-efficiency",
-        "count": 72
+        "count": 71
       },
       {
         "label": "failure-mode",
@@ -1082,7 +1081,7 @@
       },
       {
         "label": "stability",
-        "count": 55
+        "count": 54
       },
       {
         "label": "length-generalization",
@@ -1104,7 +1103,7 @@
       },
       {
         "label": "unclear",
-        "count": 58
+        "count": 57
       },
       {
         "label": "iso-flop",
