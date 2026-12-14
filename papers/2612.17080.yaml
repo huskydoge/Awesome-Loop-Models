@@ -1,0 +1,35 @@
+title: 'LoopExit: Prefill Early Exit with Cache Sharing for Looped Transformers'
+authors:
+- Jiayu Qin
+- Shipeng Bai
+- You Wu
+- Hong Liu
+- Xili Wang
+- Pingwei Sun
+- Jianchao Tan
+- Jiacheng Li
+- He Zhang
+- Yifan Lu
+- Jiaqi Zhang
+- Kefeng Zhang
+- Yuchen Xie
+- Xunliang Cai
+year: 2026
+published_date: '2026-12-10'
+added_date: "2026-12-13"
+venue: arXiv
+survey_section:
+- systems/kv-memory
+- capabilities/efficiency
+loop_topology: prelude-core-coda
+sharing: full
+depth_control: fixed
+claims:
+- compute-efficiency
+- memory-efficiency
+comparison:
+- iso-depth
+survey_core: false
+desc: Exits prefill halfway through a Prelude-Core-Coda loop, sending only the last prompt tokens through the remaining Core rounds against shared midpoint KV while decoding keeps all rounds; it cuts prefill compute and persistent KV by 48.6% and speeds time to first token 1.92-1.98x at 128K.
+links:
+  arxiv: https://arxiv.org/abs/2612.17080
