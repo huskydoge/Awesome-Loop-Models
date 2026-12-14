@@ -1,0 +1,22 @@
+title: 'RAM-i-DEQ: Physics-Informed Warm-Starting of Deep Equilibrium Models for Accelerated MRI Reconstruction'
+authors:
+- Antonin Clerc
+- Baudouin Denis de Senneville
+- Nicolas Papadakis
+year: 2026
+published_date: '2026-12-09'
+added_date: "2026-12-13"
+venue: arXiv
+survey_section:
+- applications/vision
+- architecture/residual-init
+loop_topology: implicit-fixed-point
+sharing: full
+depth_control: convergence
+claims:
+- compute-efficiency
+comparison: []
+survey_core: false
+desc: Warm-starts an inertial deep equilibrium model for MRI reconstruction from a frozen pretrained reconstruction network, reaching 28.50 dB on single-coil fastMRI knee while reaching equilibrium about 3.2x faster than the same DEQ without warm-starting.
+links:
+  arxiv: https://arxiv.org/abs/2612.14418

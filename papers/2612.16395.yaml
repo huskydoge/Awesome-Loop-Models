@@ -1,0 +1,22 @@
+title: 'Thinking is Talking: Looped Transformers Natively Support Latent Communication'
+authors:
+- Jiaheng Chen
+year: 2026
+published_date: '2026-12-10'
+added_date: "2026-12-13"
+venue: arXiv
+survey_section:
+- applications/language-speech-multimodal
+- architecture/state-memory
+- understanding/why
+loop_topology: unspecified
+sharing: full
+depth_control: fixed
+claims: []
+comparison:
+- unclear
+survey_core: false
+desc: Shows that frozen looped language models can exchange recurrent states between instances by injecting one instance's loop state into another's shared block, with no training; on Ouro-2.6B this recovers 95-99.8% of full-text communication accuracy on RACE and MCTest, unlike conventional transformers.
+links:
+  arxiv: https://arxiv.org/abs/2612.16395
+  github: https://github.com/llisnotavailable/Thinking-is-Talking
