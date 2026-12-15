@@ -532,6 +532,8 @@
     "papers/2612.15928.yaml",
     "papers/2612.16395.yaml",
     "papers/2612.17080.yaml",
+    "papers/2612.17704.yaml",
+    "papers/2612.18672.yaml",
     "papers/edge-recvit-efficient-vision-transformer-via-semantic-refined-dynamic-recursion.yaml",
     "papers/implicitly-defined-neural-networks-for-sequence-labeling.yaml",
     "papers/openreview-chaingpt.yaml",
@@ -881,11 +883,11 @@
         "count": 66
       },
       {
-        "label": "architecture/residual-init",
-        "count": 53
+        "label": "understanding/failure-modes",
+        "count": 55
       },
       {
-        "label": "understanding/failure-modes",
+        "label": "architecture/residual-init",
         "count": 53
       },
       {
@@ -909,11 +911,11 @@
         "count": 44
       },
       {
-        "label": "architecture/sharing",
-        "count": 41
+        "label": "understanding/interpretability",
+        "count": 43
       },
       {
-        "label": "understanding/interpretability",
+        "label": "architecture/sharing",
         "count": 41
       },
       {
@@ -990,13 +992,13 @@
       },
       {
         "label": "open-problems/monitorability-safety",
-        "count": 4
+        "count": 5
       }
     ],
     "loop_topology": [
       {
         "label": "whole-stack",
-        "count": 193
+        "count": 194
       },
       {
         "label": "prelude-core-coda",
@@ -1004,7 +1006,7 @@
       },
       {
         "label": "unspecified",
-        "count": 62
+        "count": 63
       },
       {
         "label": "partial",
@@ -1026,7 +1028,7 @@
     "sharing": [
       {
         "label": "full",
-        "count": 456
+        "count": 458
       },
       {
         "label": "partial-adapter",
@@ -1044,7 +1046,7 @@
     "depth_control": [
       {
         "label": "fixed",
-        "count": 276
+        "count": 278
       },
       {
         "label": "adaptive-halting",
@@ -1082,7 +1084,7 @@
       },
       {
         "label": "failure-mode",
-        "count": 69
+        "count": 71
       },
       {
         "label": "stability",
@@ -1104,7 +1106,7 @@
     "comparison": [
       {
         "label": "iso-param",
-        "count": 88
+        "count": 89
       },
       {
         "label": "unclear",
@@ -1112,7 +1114,7 @@
       },
       {
         "label": "iso-flop",
-        "count": 55
+        "count": 56
       },
       {
         "label": "iso-depth",

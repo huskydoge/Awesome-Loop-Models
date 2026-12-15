@@ -1,0 +1,29 @@
+title: 'Refusal Beyond Training Depth: Representation-Behavior Dissociation in Looped Language Models'
+authors:
+- Mohan Wang
+- Yanran Li
+- Fengxiang He
+- Fengshuo Liu
+- Jing Wang
+- Atsushi Suzuki
+- Xiaosong Yang
+- Jian Jun Zhang
+- Lu Yin
+year: 2026
+published_date: '2026-12-11'
+added_date: "2026-12-14"
+venue: arXiv
+survey_section:
+- open-problems/monitorability-safety
+- understanding/interpretability
+- understanding/failure-modes
+loop_topology: whole-stack
+sharing: full
+depth_control: fixed
+claims:
+- failure-mode
+comparison: []
+survey_core: false
+desc: Shows that past their training depth, looped language models keep refusal linearly decodable while coherent refusal collapses behind low attack success rates, and introduces SafeLoop, a training-free per-loop refusal-direction anchor that adds 29 points of effective refusal in Ouro-1.4B at six times its training depth.
+links:
+  arxiv: https://arxiv.org/abs/2612.18672

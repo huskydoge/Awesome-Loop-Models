@@ -24,6 +24,8 @@ desc: Replaces direct feedback in a looped Transformer with a rectified-flow-sty
   at 32, reaches 17.72 perplexity versus 57.72.
 links:
   arxiv: https://arxiv.org/abs/2611.16265
+  github: https://github.com/Liusuthu/Rectified-Looped-Transformer
+  hf: https://huggingface.co/collections/Liusuthu/rectified-looped-transformer-rlt
 citation_source_best: openalex
 citations: 1
 citation_sources:

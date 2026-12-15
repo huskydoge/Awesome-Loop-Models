@@ -1,0 +1,23 @@
+title: 'Depth Without Composition: Why Pretrained Looped Language Models Fail Latent Two-Hop Reasoning'
+authors:
+- Ramraj Chandradevan
+- Sayontan Ghosh
+year: 2026
+published_date: '2026-12-10'
+added_date: "2026-12-14"
+venue: arXiv
+survey_section:
+- understanding/failure-modes
+- understanding/interpretability
+loop_topology: unspecified
+sharing: full
+depth_control: fixed
+claims:
+- failure-mode
+comparison:
+- iso-param
+- iso-flop
+survey_core: false
+desc: Tests Ouro and Huginn on 52,827 real-fact two-hop queries and finds that extra loops raise single-hop accuracy but never lift conditioned composability above parameter- or FLOP-matched dense models, because each loop recomputes from prompt-prefix states instead of reusing the previous loop's last-position state.
+links:
+  arxiv: https://arxiv.org/abs/2612.17704

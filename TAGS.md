@@ -58,8 +58,8 @@ List every section the entry belongs to; the first entry is its primary section.
 **§8 Understanding Why Looped Models Work**
 
 - `understanding/why` — §8.1 Why looped models work (7 / 24)
-- `understanding/interpretability` — §8.2 Mechanistic interpretability (25 / 41)
-- `understanding/failure-modes` — §8.3 When looping does not help: limits and failure modes (17 / 53)
+- `understanding/interpretability` — §8.2 Mechanistic interpretability (25 / 43)
+- `understanding/failure-modes` — §8.3 When looping does not help: limits and failure modes (18 / 55)
 
 **§9 Applications**
 
@@ -75,25 +75,25 @@ List every section the entry belongs to; the first entry is its primary section.
 
 - `open-problems/diffusion` — §10.1 Unification with diffusion models (5 / 24)
 - `open-problems/depth-into-time` — §10.2 Folding depth into time (15 / 23)
-- `open-problems/monitorability-safety` — §10.3 Monitorability and safety (1 / 4)
+- `open-problems/monitorability-safety` — §10.3 Monitorability and safety (2 / 5)
 
 ## Loop topology (`loop_topology`)
 
 Where the loop sits in the network (one value, papers only).
 
-- `whole-stack` (193)
+- `whole-stack` (194)
 - `prelude-core-coda` (108)
 - `partial` (55)
 - `hierarchical` (43)
 - `shifted-parallel` (27)
 - `implicit-fixed-point` (41)
-- `unspecified` (62)
+- `unspecified` (63)
 
 ## Sharing (`sharing`)
 
 How parameters are shared across iterations (one value, papers only).
 
-- `full` (456)
+- `full` (458)
 - `partial-adapter` (49)
 - `expert-routed` (13)
 - `unspecified` (11)
@@ -102,7 +102,7 @@ How parameters are shared across iterations (one value, papers only).
 
 How the number of iterations is decided (one value, papers only).
 
-- `fixed` (276)
+- `fixed` (278)
 - `sampled-train` (53)
 - `adaptive-halting` (86)
 - `convergence` (55)
@@ -120,13 +120,13 @@ What the paper argues looping buys or costs (list, papers only).
 - `length-generalization` (42)
 - `test-time-scaling` (95)
 - `stability` (54)
-- `failure-mode` (69)
+- `failure-mode` (71)
 
 ## Looped-vs-untied comparison (`comparison`)
 
 Which quantity is held fixed when the paper compares looped and untied models (list; empty when there is no such comparison).
 
-- `iso-param` (88)
-- `iso-flop` (55)
+- `iso-param` (89)
+- `iso-flop` (56)
 - `iso-depth` (53)
 - `unclear` (58)
