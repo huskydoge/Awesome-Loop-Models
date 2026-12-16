@@ -1,45 +1,141 @@
 {
-  "date": "2026-12-14",
-  "title": "Daily Loop-Model Briefing - 2026-12-14",
+  "date": "2026-12-15",
+  "title": "Daily Loop-Model Briefing - 2026-12-15",
   "status": "added",
-  "summary": "Two analyses of pretrained looped language models: one finds that safety refusal breaks down past the training depth even while the refusal signal stays readable, the other finds that extra loops do not let Ouro or Huginn compose two stored facts.",
+  "summary": "Fourteen papers on looped models: serving, speculative decoding and KV compression for looped language models, new write-control and memory designs, interpretability studies of Ouro, Huginn and Tiny Recursive Models, a learnable equilibrium equation for neural operators, and a critical review of looped Transformers.",
   "highlights": [
-    "Deep in Ouro-1.4B's extrapolation regime, attack success rates of 6% or less hide generation failure above 90%; the training-free SafeLoop anchor adds 29 points of effective refusal at six times the training depth.",
-    "Across 52,827 real-fact two-hop queries, more loops quadruple Ouro-1.4B's first-hop accuracy but never lift conditioned composability above parameter- or FLOP-matched dense Qwen3 models.",
-    "Swapping the last-position loop state between queries flips at most 1.8% of answers, while swapping prompt-prefix states flips 40-49%: each loop recomputes from the prompt."
+    "In Ouro-1.4B the next iteration writes removed features back: only 23% of a concept removal survives one loop, versus 83% in a non-looped model, so features must be ablated at every loop.",
+    "LoopServe schedules looped language models at loop-step granularity and reaches 1.69x geometric-mean capacity over fixed-depth vLLM under per-request depth.",
+    "At 25% saved computation, dropping whole loops costs 0.1-1.4 points, while skipping layers inside loops costs 14-42 points in almost all cases."
   ],
   "candidates": [
     {
-      "id": "2612.18672",
-      "title": "Refusal Beyond Training Depth: Representation-Behavior Dissociation in Looped Language Models",
+      "id": "2612.21288",
+      "title": "Looped Transformers Share One Feature Space and Repair Removed Features",
       "verdict": "added",
-      "url": "https://arxiv.org/abs/2612.18672"
+      "url": "https://arxiv.org/abs/2612.21288"
     },
     {
-      "id": "2612.17704",
-      "title": "Depth Without Composition: Why Pretrained Looped Language Models Fail Latent Two-Hop Reasoning",
+      "id": "2612.20507",
+      "title": "LoopServe: Efficient Serving of Looped Language Models at Loop-Step Granularity",
       "verdict": "added",
-      "url": "https://arxiv.org/abs/2612.17704"
+      "url": "https://arxiv.org/abs/2612.20507"
     },
     {
-      "id": "2612.18472",
-      "title": "Recursive Dense Retrieval",
-      "verdict": "near-miss",
-      "url": "https://arxiv.org/abs/2612.18472"
+      "id": "2612.22671",
+      "title": "DeltaLoop: Controlling Residual Writes in Looped Transformers",
+      "verdict": "added",
+      "url": "https://arxiv.org/abs/2612.22671"
     },
     {
-      "id": "2612.18233",
-      "title": "CrashDefNet: Autoregressive Crash Prediction on Finite Element Meshes with Contact and Material State in the Loop",
-      "verdict": "near-miss",
-      "url": "https://arxiv.org/abs/2612.18233"
+      "id": "2612.19383",
+      "title": "Adaptive Supervision Helps Tiny Recursive Models Learn Better",
+      "verdict": "added",
+      "url": "https://arxiv.org/abs/2612.19383"
     },
     {
-      "id": "2612.18058",
-      "title": "Holographic Quantum Recurrent Neural Networks for Single-Shot Generative Modeling",
+      "id": "2612.21644",
+      "title": "Rethinking Depth in Looped Transformers: Mechanisms, Capabilities, and Computational Trade-offs",
+      "verdict": "added",
+      "url": "https://arxiv.org/abs/2612.21644"
+    },
+    {
+      "id": "2612.20448",
+      "title": "The Cost of Pruning Looped Language Models",
+      "verdict": "added",
+      "url": "https://arxiv.org/abs/2612.20448"
+    },
+    {
+      "id": "2612.19421",
+      "title": "Coherent Parallel Drafting for Speculative Decoding in Looped Language Models",
+      "verdict": "added",
+      "url": "https://arxiv.org/abs/2612.19421"
+    },
+    {
+      "id": "2612.21686",
+      "title": "Pencil-DEQ: Learning Equilibrium Equations for Neural Operators",
+      "verdict": "added",
+      "url": "https://arxiv.org/abs/2612.21686"
+    },
+    {
+      "id": "2612.19518",
+      "title": "PoFormer: Recurrent Pointer Addressing for Length Generalization",
+      "verdict": "added",
+      "url": "https://arxiv.org/abs/2612.19518"
+    },
+    {
+      "id": "2612.19736",
+      "title": "Light the Corners: Slot-Memories Control Information Highways over Loops",
+      "verdict": "added",
+      "url": "https://arxiv.org/abs/2612.19736"
+    },
+    {
+      "id": "2612.21564",
+      "title": "LoopDelta: Internal Bit Allocation for Cross-Loop Residual KV Codecs",
+      "verdict": "added",
+      "url": "https://arxiv.org/abs/2612.21564"
+    },
+    {
+      "id": "2612.19950",
+      "title": "Autonomous Self-Optimization of a Variable-Loop Transformer",
+      "verdict": "added",
+      "url": "https://arxiv.org/abs/2612.19950"
+    },
+    {
+      "id": "2612.19236",
+      "title": "Diagnosing Outer Step Computation in Tiny Recursive Models",
+      "verdict": "added",
+      "url": "https://arxiv.org/abs/2612.19236"
+    },
+    {
+      "id": "2612.21667",
+      "title": "The Dynamics of Channel Dominance in Looped Transformers",
+      "verdict": "added",
+      "url": "https://arxiv.org/abs/2612.21667"
+    },
+    {
+      "id": "2612.22025",
+      "title": "Nanbeige4.3-3B: Effective On-Policy Distillation for Strong Compact Agents",
       "verdict": "near-miss",
-      "url": "https://arxiv.org/abs/2612.18058"
+      "url": "https://arxiv.org/abs/2612.22025"
+    },
+    {
+      "id": "2612.20316",
+      "title": "ReCoIL: Recognition-Control Inertia in Looped Language Models",
+      "verdict": "near-miss",
+      "url": "https://arxiv.org/abs/2612.20316"
+    },
+    {
+      "id": "2612.22340",
+      "title": "Lifted Geometry-Aligned GNNs for Max-k-Cut",
+      "verdict": "near-miss",
+      "url": "https://arxiv.org/abs/2612.22340"
+    },
+    {
+      "id": "2612.20570",
+      "title": "Higher-order Graph Neural Networks for Maximum Constraint Satisfaction",
+      "verdict": "near-miss",
+      "url": "https://arxiv.org/abs/2612.20570"
+    },
+    {
+      "id": "2612.21621",
+      "title": "ARStereo: Rethinking Monocular Geometry Priors for Zero-Shot Non-Lambertian Stereo Matching",
+      "verdict": "near-miss",
+      "url": "https://arxiv.org/abs/2612.21621"
+    },
+    {
+      "id": "2612.20623",
+      "title": "Clocked HRM: A Two-Timescale Hierarchical Reasoning Model",
+      "verdict": "near-miss",
+      "url": "https://arxiv.org/abs/2612.20623"
+    },
+    {
+      "id": "2612.19642",
+      "title": "Keep in mind: Can LLMs imagine object relations without speaking?",
+      "verdict": "near-miss",
+      "url": "https://arxiv.org/abs/2612.19642"
     }
   ],
-  "source_path": "briefings/2026/12/2026-12-14.md",
-  "body_markdown": "# Daily Loop-Model Briefing - 2026-12-14\n\n## Outcome\n\nTwo papers were added, both probing what public pretrained looped language models do when given\nmore loops. One shows that safety refusal in Ouro and in dense models converted to loops degrades\npast the training depth even though the refusal direction stays decodable, and proposes a\ntraining-free per-loop fix. The other shows that extra loops in Ouro and Huginn do not close the\ntwo-hop compositionality gap, and traces this to each loop recomputing from the prompt rather than\nbuilding on the previous loop's state. Neither paper cites Benhao Huang's work. One catalog entry\ngained its official code and model links.\n\n## Added\n\n### Refusal Beyond Training Depth: Representation-Behavior Dissociation in Looped Language Models\n\n[arXiv:2612.18672](https://arxiv.org/abs/2612.18672) · Code: none stated\n\n**TL;DR:** Past their training depth, looped language models keep harmful and benign requests\nlinearly separable while coherent refusal collapses; the training-free SafeLoop anchor recovers 29\npoints of effective refusal in Ouro-1.4B at six times its training depth.\n\n- **Setup:** Frozen native looped models (Ouro-1.4B and 2.6B) and dense-to-loop converted Qwen,\n  Llama and Gemma models, run with more loops than they were trained for. Evaluation covers\n  AdvBench and HarmBench, Alpaca, XSTest-safe, five-shot MMLU and four jailbreak protocols, with\n  generation degeneration counted separately from refusal.\n- **Mechanism / Method:** Each hidden state is split into its coordinate on a frozen refusal\n  direction and an orthogonal remainder. SafeLoop, a parameter-free intervention, nudges that\n  coordinate at every loop toward the input's own value at a shallow reference depth, leaving the\n  weights and the orthogonal state unchanged.\n- **Results:** Deep in Ouro-1.4B, attack success rates of 6% or less coexist with generation\n  failure above 90%, so low ASR masks lost refusal. Restoring linear separability only at the final\n  loop recovers less than a quarter of the lost effective refusal. SafeLoop adds 29 points of\n  effective refusal in Ouro-1.4B at six times its training depth, with smaller gains in converted\n  models across 15 model-depth conditions in five families.\n- **Caveat:** Gains vanish when generation degenerates globally, when the readout frame stays\n  aligned (Ouro-2.6B fails mainly through repetition) or when a model lacks a usable\n  one-dimensional refusal axis, and the shallow reference brings extra over-refusal.\n- **Why added:** A safety and mechanism study of fully weight-shared looped models under depth\n  extrapolation.\n\n### Depth Without Composition: Why Pretrained Looped Language Models Fail Latent Two-Hop Reasoning\n\n[arXiv:2612.17704](https://arxiv.org/abs/2612.17704) · Code: none stated\n\n**TL;DR:** Extra loops in Ouro and Huginn raise single-hop factual recall but not latent two-hop\ncomposition, because each loop recomputes its prediction from prompt-prefix states instead of\nreusing the previous loop's last-position state.\n\n- **Setup:** Ouro-1.4B and 2.6B and Huginn-3.5B against parameter-matched Qwen3-1.7B and roughly\n  FLOP-matched Qwen3-4B on 52,827 queries from TwoHopFact and SOCRATES, plus synthetic fine-tuning\n  on fictional facts; a preliminary check covers Inkling-2-Mini.\n- **Mechanism / Method:** Conditioned composability (two-hop accuracy when both single hops are\n  known) is measured per loop, followed by per-loop probing, cross-query swaps of the last-position\n  or prompt-prefix states between loops, and masking of the source-entity span.\n- **Results:** On TwoHopFact, Ouro-1.4B's first-hop accuracy rises from 0.027 at one loop to 0.110\n  at four, but conditioned composability stays within 0.66-0.75 and never beats the dense range.\n  Unseen synthetic compositions stay at 0.000 strict latent accuracy. Swapping the last-position\n  state flips at most 1.8% of answers, while swapping prompt-prefix states flips 40-49%.\n- **Caveat:** Only two public looped families are studied, at 1.4B-3.5B scale; the authors attribute\n  the failure to current looped training recipes rather than to recurrence as such.\n- **Why added:** A negative result and mechanistic account of how pretrained recurrent-depth\n  models use their loops.\n\n## Catalog update\n\nThis week's metadata check covered 98 catalog papers for venue records, official code links and\ncommunity comment links.\n\n- Rectified Looped Transformer ([2611.16265](https://arxiv.org/abs/2611.16265)) now links the\n  official code ([github.com/Liusuthu/Rectified-Looped-Transformer](https://github.com/Liusuthu/Rectified-Looped-Transformer))\n  and model collection on Hugging Face, both linked from the paper itself.\n- No venue changed. Five papers report NeurIPS 2026, NeurIPS 2026 workshop or LoG 2026\n  acceptances in their arXiv comments, but the official proceedings and review pages could not be\n  reached for this check, so their venues stay as they are.\n\n## Near misses\n\n- **Recursive Dense Retrieval** ([2612.18472](https://arxiv.org/abs/2612.18472)): recursion is\n  repeated encoder calls and index lookups that build a retrieval tree, not a reused internal layer.\n- **CrashDefNet** ([2612.18233](https://arxiv.org/abs/2612.18233)): an autoregressive rollout of a\n  mesh surrogate that feeds each predicted state back as the next input.\n- **Holographic Quantum Recurrent Neural Networks**\n  ([2612.18058](https://arxiv.org/abs/2612.18058)): ordinary sequence recurrence in a quantum\n  circuit, with no layer reused in depth."
+  "source_path": "briefings/2026/12/2026-12-15.md",
+  "body_markdown": "# Daily Loop-Model Briefing - 2026-12-15\n\n## Outcome\n\nFourteen papers were added. Four concern running looped language models efficiently (LoopServe,\nCoherent Parallel Drafting, LoopDelta and a pruning study), four change how loops are built or\ntrained (DeltaLoop, Spinner, PoFormer, AS-TRM), three look inside trained loops, and the rest are a\nself-practice study, an equilibrium model for PDEs and a review.\n\nThree cite Benhao Huang's work. AS-TRM adopts the residual metric of Equilibrium Reasoners and\ndiscusses it as one of its two closest works. The review uses the ablations of \"Towards Looped\nModels Done Right, Part I\" as evidence. LoopServe cites Part I as background.\n\n## Added\n\n### Looped Transformers Share One Feature Space and Repair Removed Features\n\n[arXiv:2612.21288](https://arxiv.org/abs/2612.21288) · Code: promised, not yet linked\n\n**TL;DR:** One sparse autoencoder can cover every iteration of a looped Transformer, and the next\niteration writes removed features back, leaving only 23% (Ouro) and 14% (recAMPLIFY) of a removal.\n\n- **Setup:** Ouro-1.4B and the protein model recAMPLIFY-1m against the non-looped SmolLM2-1.7B and\n  AMPLIFY-350M, with partial replications on Ouro-2.6B and Recurrent-TinyLlama.\n- **Mechanism / Method:** Shared and per-iteration TopK sparse autoencoders are compared, then\n  features are removed at one or all iterations while MLP or attention outputs are held fixed.\n- **Results:** After one more iteration, 0.23 (Ouro) and 0.14 (recAMPLIFY) of a concept removal\n  remains, against 0.83 and 0.98 in the non-looped models. Holding the MLPs raises recAMPLIFY's\n  figure from 14% to 85%. Removing a feature at all four iterations hurts 3.4 and 4.2 times as much\n  as the single removals combined.\n- **Caveat:** Recurrent-TinyLlama shows only a 1.20 factor versus 1.07 for its non-looped\n  counterpart, so the compounding effect is not uniform across looped models.\n- **Why added:** A controlled mechanistic study of what weight sharing does to features across loops.\n\n### LoopServe: Efficient Serving of Looped Language Models at Loop-Step Granularity\n\n[arXiv:2612.20507](https://arxiv.org/abs/2612.20507) · Code: none stated\n\n**TL;DR:** LoopServe schedules individual loop steps instead of whole tokens and reaches 1.69x\ngeometric-mean capacity over fixed-depth vLLM under per-request depth.\n\n- **Setup:** Ouro, Huginn-0125, Dory-4B and Inkling 2 Mini on GSM8K and ShareGPT request traces, on\n  single H100 GPUs, against vLLM variants and loop-sglang.\n- **Mechanism / Method:** A step layer below the token scheduler commits exits, execution and KV\n  decisions together. It combines a dedicated control core, bucketed batching of tokens at\n  different depths, and KV paging over token position and loop step.\n- **Results:** Active-kernel GPU time rises to 77-90%. With identical adaptive criteria it sustains\n  2.0x the request rate of loop-sglang and 2.7x that of patched vLLM at matched latency.\n- **Caveat:** Single-GPU serving only, with several baselines ported by the authors. Over static\n  vLLM self-speculation the capacity gain at matched latency is 1.02-1.14x.\n- **Why added:** A serving system designed around the loop step of weight-shared language models.\n- **Cites Benhao's work:** \"Towards Looped Models Done Right, Part I\", as background on looped-MoE\n  and hybrid designs.\n\n### DeltaLoop: Controlling Residual Writes in Looped Transformers\n\n[arXiv:2612.22671](https://arxiv.org/abs/2612.22671) · Code: none stated\n\n**TL;DR:** Controlling what shared attention blocks write back on each pass lets a looped Transformer\nmatch a standard one trained with 1.51x the compute.\n\n- **Setup:** Prelude-core-coda models with 58M-1.1B parameters, four loops by default, trained from\n  scratch on FineWeb-Edu at five budgets from 1e18 to 1e20 FLOPs.\n- **Mechanism / Method:** Before each shared output projection, DeltaLoop normalizes the attention\n  context, softly removes its overlap with the previous pass and applies a bounded gate, alongside\n  attention-based routing over earlier states.\n- **Results:** Validation loss at 1e20 FLOPs is 2.3469, against 2.3887 for the standard loop and\n  2.3598 for Full Attention Residuals. CORE is 18.24 versus 17.06 for the standard loop.\n- **Caveat:** The compute multiplier counts FLOPs, not wall-clock time, and fully routed DeltaLoop\n  trains more slowly than a standard loop. Results use one seed and have no untied baseline.\n- **Why added:** Diagnoses and reduces a failure specific to shared weights: aligned residual updates.\n\n### Adaptive Supervision Helps Tiny Recursive Models Learn Better\n\n[arXiv:2612.19383](https://arxiv.org/abs/2612.19383) · Code: promised, not yet linked\n\n**TL;DR:** AS-TRM supervises each thinking step on what is learnable at that point and lifts\nSudoku-Extreme accuracy from 69.7% to 77.6%.\n\n- **Setup:** The 7M-parameter Tiny Recursive Model (TRM) on Sudoku-Extreme, Maze-Hard and ARC-AGI-1,\n  with three to five seeds.\n- **Mechanism / Method:** The current prediction splits the targets into a focus set with full loss\n  weight and a remainder with little or none. Architecture, detached states and halting stay as in TRM.\n- **Results:** Maze-Hard rises from 86.8% to 93.2%. Reaching a target accuracy takes up to 1.79x\n  fewer training steps; in wall-clock time the best Sudoku speedup is 1.53x.\n- **Caveat:** On Maze-Hard, a variant without the adaptive masking scores 93.9%, so the gain there\n  comes from augmentation and adapted targets. ARC-AGI-1 is close to a tie (41.4 versus 40.7).\n- **Why added:** Addresses credit assignment across the steps of a shared recursive network.\n- **Cites Benhao's work:** Equilibrium Reasoners, as one of the two closest related works and the\n  source of the relative-residual convergence metric; it is not a benchmarked baseline.\n\n### Rethinking Depth in Looped Transformers: Mechanisms, Capabilities, and Computational Trade-offs\n\n[arXiv:2612.21644](https://arxiv.org/abs/2612.21644) · Companion list:\n[Awesome-Loop-Transformers](https://github.com/Mrkkew/Awesome-Loop-Transformers)\n\n**TL;DR:** A review that asks when extra passes really help, separating training depth, extra\ninference passes and reallocation of a fixed budget.\n\n- **Setup:** A narrative review covering language, vision, multimodal reasoning, embodied control and\n  systems. It trains no new models but re-analyzes published tables.\n- **Mechanism / Method:** Reported gains are decomposed by source and compared with budget-matched\n  mixtures, oracle exits and cache-reuse assumptions.\n- **Results:** Across 20 published Ouro checkpoint-benchmark pairs, six beat their four-pass score at\n  five passes and none do at eight. A stable prediction is a poor stopping signal, because later\n  tokens may still need the states that further passes would compute.\n- **Caveat:** Single-author narrative without a stated search protocol, and thin on deep equilibrium\n  and hierarchical or tiny recursive models.\n- **Why added:** A careful synthesis of evidence about recurrent depth and adaptive halting.\n- **Cites Benhao's work:** \"Towards Looped Models Done Right, Part I\", whose topology and input\n  injection ablations are used as reviewed evidence (MATH500 20.8% to 32.8% with a recurrent core).\n\n### The Cost of Pruning Looped Language Models\n\n[arXiv:2612.20448](https://arxiv.org/abs/2612.20448) · Code:\n[wandb/looped_language_models](https://github.com/wandb/looped_language_models)\n\n**TL;DR:** At equal saved computation, running fewer loops is far cheaper than skipping layers inside\nthe loops.\n\n- **Setup:** Ouro-1.4B and 2.6B, Huginn-0125, and Qwen3-4B and 8B with and without an untrained loop,\n  on seven multiple-choice benchmarks without recovery training.\n- **Mechanism / Method:** Each layer-loop pair is a prunable unit, selected by fixed schedules, block\n  influence, perplexity or Taylor+ scores.\n- **Results:** At 25% saved computation, loop removal costs 0.1-1.4 points, while layer pruning costs\n  14-42 in almost all cases. In Ouro errors build up across loops: pruning the middle layers in all\n  loops of the 2.6B model costs 42.4 points against 20.7 for the single-loop losses combined.\n- **Caveat:** Only two looped families and likelihood-scored multiple choice. No recovery training or\n  generation tests.\n- **Why added:** Shows how weight sharing changes the cost of compression.\n\n### Coherent Parallel Drafting for Speculative Decoding in Looped Language Models\n\n[arXiv:2612.19421](https://arxiv.org/abs/2612.19421) · Code:\n[Aliciaa-svg/coherent_parallel_drafting](https://github.com/Aliciaa-svg/coherent_parallel_drafting)\n\n**TL;DR:** Keeping sampling noise fixed across a looped drafter's refinement rounds raises speedups\nunder stochastic sampling from 3.58x to 4.84x and from 3.73x to 5.29x on two drafters.\n\n- **Setup:** Recurrent Llama 3.2, TinyLlama and OLMo-2 at about 1B parameters and Huginn-3.5B at 32\n  loops, on math, code and reasoning tasks at temperature 1.\n- **Mechanism / Method:** One noise vector per draft position is reused in every refinement round, so\n  the sampled draft stays on the trajectory the recurrence refined. No training is required.\n- **Results:** The two geometric-mean speedups are for the DAS-Wave and Floodgates drafters, with a\n  maximum of 6.87x over autoregressive decoding and a proof of lossless verification.\n- **Caveat:** Tested at batch size 1. The training-free version is roughly level with the earlier\n  LoopSpec method in the shared-engine comparison.\n- **Why added:** Speculative decoding built on the latent recurrence of looped models.\n\n### Pencil-DEQ: Learning Equilibrium Equations for Neural Operators\n\n[arXiv:2612.21686](https://arxiv.org/abs/2612.21686) · Code: none stated\n\n**TL;DR:** Making the outer equilibrium equation learnable lowers mean error by 1.1-22.9% against\nFNO-DEQ on four steady-state PDE benchmarks.\n\n- **Setup:** Darcy flow, steady Navier-Stokes at two viscosities and airfoil flow, against\n  feed-forward, finite weight-tied and equilibrium Fourier neural operators.\n- **Mechanism / Method:** Three learned channel maps scale the state, the shared transition and the\n  lifted input in the fixed-point equation, so they are no longer tied together in one block.\n- **Results:** Error falls from 1.02e-1 to 0.95e-1 on Navier-Stokes at viscosity 0.01 and from 3.89e-2\n  to 3.00e-2 on airfoils. The Navier-Stokes model gains 0.26% more parameters.\n- **Caveat:** Inference takes 14.2% longer, and the gains on Darcy and the harder Navier-Stokes\n  setting are within noise.\n- **Why added:** Changes the fixed-point equation at the center of a deep equilibrium model.\n\n### PoFormer: Recurrent Pointer Addressing for Length Generalization\n\n[arXiv:2612.19518](https://arxiv.org/abs/2612.19518) · Code: none stated\n\n**TL;DR:** A looped Transformer that carries an explicit pointer between iterations generalizes to\nlonger inputs better than standard and looped baselines.\n\n- **Setup:** Six algorithmic tasks such as copying, parity and linked-list traversal, trained on\n  lengths up to 60 (30 for the list) and tested on longer inputs, plus two pointer-supervised tasks.\n- **Mechanism / Method:** The last token's state is passed repeatedly through the same layers.\n  Selected heads replace its position with a pointer updated at each iteration, allowing both local\n  shifts and content-based jumps. A formal language, P-RASP, describes what this can simulate.\n- **Results:** With pointer supervision, bidirectional copying is near-perfect up to about 2.75 times\n  the training length. Unique Set is harder, at 45.1% average out-of-distribution exact match.\n- **Caveat:** Toy tasks, with the main comparisons reported as figures. The 0.6B language model in\n  the appendix is not looped.\n- **Why added:** Adds an explicit loop-time memory state to a weight-shared recurrent Transformer.\n\n### Light the Corners: Slot-Memories Control Information Highways over Loops\n\n[arXiv:2612.19736](https://arxiv.org/abs/2612.19736) · Project page:\n[Spinner](https://metacognitionai.github.io/Spinner/)\n\n**TL;DR:** Spinner adds memory slots and learned residual gates to looped layers, raising OGB-Cube\nplanning success from 70.5% to 74.8%, where a plain loop drops to 69.0%.\n\n- **Setup:** A small latent world model on three control tasks, and frozen Qwen3-1.7B and 4B with six\n  looped middle layers on three question-answering benchmarks.\n- **Mechanism / Method:** Gated memory slots read selected hidden states through masked\n  cross-attention and set layer-wise gates on each pass's residual update.\n- **Results:** At a planning horizon of 20, OGB-Cube success is 42.7% versus 34.2% for the base model.\n  With three loops, Qwen3 gains 0.67-2.15 points, while plain looping loses 0.34-2.14.\n- **Caveat:** A single pass with the new modules already captures most of the gain on two control\n  tasks. At the default horizon, the plain loop slightly beats Spinner on Push-T (93.3 versus 93.2).\n- **Why added:** Controls what a shared block may retain or overwrite from one loop to the next.\n\n### LoopDelta: Internal Bit Allocation for Cross-Loop Residual KV Codecs\n\n[arXiv:2612.21564](https://arxiv.org/abs/2612.21564) · Code: none stated\n\n**TL;DR:** Choosing where to spend bits across loops cuts output divergence by a third on Ouro-1.4B\nat the same KV storage.\n\n- **Setup:** Ouro-1.4B and 2.6B and Huginn-3.5B, without weight updates, evaluated on WikiText-2,\n  GSM8K and MATH-500.\n- **Mechanism / Method:** One loop's cache is an anchor and the others are residuals. LoopDelta\n  measures how sensitive the output is to errors in each loop and weights reconstruction error by it.\n- **Results:** Moving one anchor bit to the first loop lowers KL divergence from 0.0621 to 0.0414. The\n  selector matches exhaustive calibration in all ten Ouro budgets, seven of them also best on\n  held-out text.\n- **Caveat:** Lower divergence does not reliably improve accuracy, and the speed test is an attention\n  microbenchmark rather than end-to-end serving.\n- **Why added:** Targets the KV memory cost created by repeating the same layers.\n\n### Autonomous Self-Optimization of a Variable-Loop Transformer\n\n[arXiv:2612.19950](https://arxiv.org/abs/2612.19950) · Code:\n[canyon-tractian/varloop-self-practice](https://github.com/canyon-tractian/varloop-self-practice)\n\n**TL;DR:** A looped 26B model can use its own deeper passes as a teacher and improve once, but a\nsecond round of self-practice adds nothing.\n\n- **Setup:** TML-d24-varloop-research, a sparse mixture-of-experts model whose middle 12 layers run 1\n  to 5 times, with a 3.3M-parameter update to attention in the looped layers.\n- **Mechanism / Method:** The model writes tasks and checkers, practises at three passes or by\n  repeated sampling, and trains on answers that pass.\n- **Results:** One-pass accuracy on practised drill types rises from 240 to 337 of 520, and three-pass\n  LeetCode accuracy from 41.2% to 45.0%. Four second-round designs stay at the first-round level.\n- **Caveat:** One model, small gains on outside problems, and no transfer to unpractised drill types.\n- **Why added:** Tests loop count as a built-in teacher signal for post-training.\n\n### Diagnosing Outer Step Computation in Tiny Recursive Models\n\n[arXiv:2612.19236](https://arxiv.org/abs/2612.19236) · Code:\n[usafhulk/trm-outer-step-swaps](https://github.com/usafhulk/trm-outer-step-swaps)\n\n**TL;DR:** Recursive models whose answers appear at the same step can rely on their carried states in\nquite different ways.\n\n- **Setup:** Small Tiny Recursive Models composing four permutations, plus a public model trained on\n  Sudoku-Extreme.\n- **Mechanism / Method:** Carried prediction and latent states are swapped between inputs just before\n  a chosen outer step, and the output is compared with both inputs' answers.\n- **Results:** Just before the answer appears, replacing both states leaves one model's answer\n  unchanged in 100.0% of swaps. In two others, swapping the prediction state alone yields the donor's\n  answer in 98.8% and 96.9%. On Sudoku, that swap leaves 0.0% of puzzles solved.\n- **Caveat:** Five small models on one synthetic task. One seed fits neither pattern, and the cause\n  of the difference is not identified.\n- **Why added:** Causal evidence about what a shared recursive network carries between steps.\n\n### The Dynamics of Channel Dominance in Looped Transformers\n\n[arXiv:2612.21667](https://arxiv.org/abs/2612.21667) · Code: none stated\n\n**TL;DR:** The channel with the largest activation reveals little on its own: its size, its rank and\nits effect on later loops can all come apart.\n\n- **Setup:** Six looped checkpoints from the Ouro, Huginn, Parcae and ARLoop families and two\n  feed-forward controls.\n- **Mechanism / Method:** The largest channel is tracked across loops, followed by interventions on\n  single MLP units and on state pairs that share the same peak.\n- **Results:** One Huginn block cuts a channel's median peak by at least 74% on three successive\n  passes, but the channel loses its majority only on the first. In Parcae, two writes account for all\n  72 takeovers by a rival channel among 128 inputs.\n- **Caveat:** Each causal result covers one site in one checkpoint, and all 72 Parcae cases occur at\n  the first token.\n- **Why added:** Uses repeated passes through the same block to study recurrent-state dynamics.\n\n## Catalog update\n\nThis week's metadata check covered 107 catalog papers for venue records, official code links and\ncommunity comment links.\n\n- **Loop, Think, & Generalize** ([2604.07822](https://arxiv.org/abs/2604.07822)) and **Teaching\n  Pretrained Language Models to Think Deeper with Retrofitted Recurrence**\n  ([2511.07384](https://arxiv.org/abs/2511.07384)) are now listed at COLM 2026, from the official\n  [accepted-papers list](https://colm.cc/Conferences/2026/AcceptedPapers).\n- **Sparse Layers are Critical to Scaling Looped Language Models**\n  ([2605.09165](https://arxiv.org/abs/2605.09165)) now links its\n  [official code](https://github.com/ml-ryanlee/looped-moe-scaling).\n- **LT2** ([2605.20670](https://arxiv.org/abs/2605.20670)) now links its\n  [Ouro-hybrid-1.4B checkpoint](https://huggingface.co/chili-lab/Ouro-hybrid-1.4B).\n- Not changed: RecRec ([2607.12945](https://arxiv.org/abs/2607.12945)) has a university repository\n  record for RecSys 2026, but the publisher page could not be read. Acceptances stated only by the\n  authors of [2607.00774](https://arxiv.org/abs/2607.00774),\n  [2611.09458](https://arxiv.org/abs/2611.09458), [2610.19220](https://arxiv.org/abs/2610.19220)\n  and [2610.24135](https://arxiv.org/abs/2610.24135) also stay as they are.\n\n## Near misses\n\n- **Nanbeige4.3-3B** ([2612.22025](https://arxiv.org/abs/2612.22025)): built on a looped Transformer,\n  but the paper is about distillation and does not describe or study the loop.\n- **ReCoIL** ([2612.20316](https://arxiv.org/abs/2612.20316)): in scope through Ouro, but trained on a\n  single question, and its own ablation weakens the main claim.\n- **Lifted Geometry-Aligned GNNs** ([2612.22340](https://arxiv.org/abs/2612.22340)): re-applies the\n  entire network to its own output assignment, close to repeated full-model calls.\n- **TwoSet-RUN-CSP** ([2612.20570](https://arxiv.org/abs/2612.20570)): shared recurrent message\n  passing, but it improves only one of three tasks, with one baseline and single runs.\n- **ARStereo** ([2612.21621](https://arxiv.org/abs/2612.21621)): uses standard recurrent stereo\n  refinement; the main contributions are a feature adapter and a dataset.\n- **Clocked HRM** ([2612.20623](https://arxiv.org/abs/2612.20623)): ordinary sequence recurrence with\n  state-space layers, despite the HRM name.\n- **Keep in mind** ([2612.19642](https://arxiv.org/abs/2612.19642)): a behavioral benchmark that\n  includes looped models among 15 systems without studying looping."
 }

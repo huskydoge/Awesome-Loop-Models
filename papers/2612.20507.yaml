@@ -1,0 +1,24 @@
+title: 'LoopServe: Efficient Serving of Looped Language Models at Loop-Step Granularity'
+authors:
+- Sukmin Cho
+- Jihoon Kim
+- Seungjae Moon
+- Sangjin Choi
+- Youngjin Kwon
+year: 2026
+published_date: '2026-12-13'
+added_date: "2026-12-15"
+venue: arXiv
+survey_section:
+- systems/batching-parallel
+- systems/kv-memory
+loop_topology: unspecified
+sharing: full
+depth_control: adaptive-halting
+claims:
+- compute-efficiency
+comparison: []
+survey_core: false
+desc: Introduces LoopServe, a serving system that schedules looped language models at loop-step granularity with shared step state and two-dimensional KV paging, reaching 1.69x geometric-mean capacity over fixed-depth vLLM under per-request depth across four model families.
+links:
+  arxiv: https://arxiv.org/abs/2612.20507

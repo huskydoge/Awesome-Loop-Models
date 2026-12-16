@@ -1,0 +1,23 @@
+title: Looped Transformers Share One Feature Space and Repair Removed Features
+authors:
+- Anqi Li
+- Zhixuan Ge
+- Jiarong Qian
+- Wei Qiu
+year: 2026
+published_date: '2026-12-14'
+added_date: "2026-12-15"
+venue: arXiv
+survey_section:
+- understanding/interpretability
+- understanding/why
+loop_topology: unspecified
+sharing: full
+depth_control: fixed
+claims: []
+comparison:
+- unclear
+survey_core: false
+desc: Shows that the iterations of Ouro and recAMPLIFY can share one sparse autoencoder and that the next iteration's MLPs write removed features back, leaving only 23% and 14% of a concept removal in place versus 83% and 98% in non-looped models.
+links:
+  arxiv: https://arxiv.org/abs/2612.21288

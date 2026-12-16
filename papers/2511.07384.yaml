@@ -13,7 +13,9 @@ authors:
 year: 2025
 published_date: '2025-11-10'
 added_date: '2026-04-26'
-venue: arXiv
+venue: COLM 2026
+peer_reviewed: true
+venue_source: https://colm.cc/Conferences/2026/AcceptedPapers
 survey_section:
 - training/retrofitting
 - architecture/depth-control

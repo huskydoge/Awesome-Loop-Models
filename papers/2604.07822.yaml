@@ -7,7 +7,9 @@ authors:
 year: 2026
 published_date: '2026-04-09'
 added_date: '2026-04-20'
-venue: arXiv
+venue: COLM
+peer_reviewed: true
+venue_source: https://colm.cc/Conferences/2026/AcceptedPapers
 survey_section:
 - capabilities/generalization
 - capabilities/efficiency
