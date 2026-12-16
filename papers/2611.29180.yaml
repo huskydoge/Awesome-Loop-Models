@@ -27,10 +27,10 @@ desc: Introduces loopxDINO, a weight-tied cross-attention decoder looped over fr
 links:
   arxiv: https://arxiv.org/abs/2611.29180
   github: https://github.com/loopxDINO/loopxDINO
-citation_source_best: semantic_scholar
-citations: 0
+citation_source_best: openalex
+citations: 2
 citation_sources:
-  semantic_scholar: 0
+  semantic_scholar: 1
   opencitations: 0
-  openalex: 0
-metrics_updated: '2026-11-25'
+  openalex: 2
+metrics_updated: '2026-12-16'

@@ -29,13 +29,13 @@ links:
   arxiv: https://arxiv.org/abs/2611.38227
   github: https://github.com/Visionary-Laboratory/LoopVGGT
 citation_source_best: semantic_scholar
-citations: 0
+citations: 1
 citation_sources:
-  semantic_scholar: 0
+  semantic_scholar: 1
   opencitations: 0
-  openalex: 0
+  openalex: 1
 star_source_best: github_api
-github_stars: 45
+github_stars: 54
 star_sources:
-  github_api: 45
-metrics_updated: '2026-12-11'
+  github_api: 54
+metrics_updated: '2026-12-16'

@@ -26,10 +26,10 @@ desc: Shows on a swap-based state-tracking task that weight-tied recurrent Trans
   model.
 links:
   arxiv: https://arxiv.org/abs/2611.29171
-citation_source_best: semantic_scholar
-citations: 0
+citation_source_best: openalex
+citations: 1
 citation_sources:
   semantic_scholar: 0
   opencitations: 0
-  openalex: 0
-metrics_updated: '2026-11-25'
+  openalex: 1
+metrics_updated: '2026-12-16'

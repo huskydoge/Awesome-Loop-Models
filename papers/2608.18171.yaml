@@ -25,10 +25,10 @@ desc: Evaluates native and retrofitted looped language models on compositional t
 links:
   arxiv: https://arxiv.org/abs/2608.18171
   alphaxiv: https://www.alphaxiv.org/abs/2608.18171
-citations: 5
+citations: 6
 citation_sources:
   semantic_scholar: 5
-  openalex: 5
+  openalex: 6
   opencitations: 0
-citation_source_best: semantic_scholar
-metrics_updated: '2026-12-10'
+citation_source_best: openalex
+metrics_updated: '2026-12-16'

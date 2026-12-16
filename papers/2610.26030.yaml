@@ -32,10 +32,10 @@ desc: Fits an effective-parameter scaling law over nearly 600 looped-Transformer
   model with 27% fewer parameters at 8% more compute.
 links:
   arxiv: https://arxiv.org/abs/2610.26030
-citation_source_best: semantic_scholar
-citations: 6
+citation_source_best: openalex
+citations: 7
 citation_sources:
   semantic_scholar: 6
   opencitations: 0
-  openalex: 6
-metrics_updated: '2026-12-02'
+  openalex: 7
+metrics_updated: '2026-12-16'

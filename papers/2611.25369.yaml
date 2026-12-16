@@ -25,10 +25,10 @@ desc: Introduces FoldCache, which keeps an exact prefill but lets groups of recu
   fits up to 1.7x larger batches (2.6x with FoldCache-Lite).
 links:
   arxiv: https://arxiv.org/abs/2611.25369
-citation_source_best: semantic_scholar
-citations: 0
+citation_source_best: openalex
+citations: 1
 citation_sources:
   semantic_scholar: 0
-  openalex: 0
+  openalex: 1
   opencitations: 0
-metrics_updated: '2026-11-23'
+metrics_updated: '2026-12-16'

@@ -7,7 +7,7 @@ authors:
 - Youngjin Kwon
 year: 2026
 published_date: '2026-12-13'
-added_date: "2026-12-15"
+added_date: '2026-12-15'
 venue: arXiv
 survey_section:
 - systems/batching-parallel
@@ -19,6 +19,16 @@ claims:
 - compute-efficiency
 comparison: []
 survey_core: false
-desc: Introduces LoopServe, a serving system that schedules looped language models at loop-step granularity with shared step state and two-dimensional KV paging, reaching 1.69x geometric-mean capacity over fixed-depth vLLM under per-request depth across four model families.
+desc: Introduces LoopServe, a serving system that schedules looped language models
+  at loop-step granularity with shared step state and two-dimensional KV paging, reaching
+  1.69x geometric-mean capacity over fixed-depth vLLM under per-request depth across
+  four model families.
 links:
   arxiv: https://arxiv.org/abs/2612.20507
+citation_source_best: semantic_scholar
+citations: 0
+citation_sources:
+  semantic_scholar: 0
+  openalex: 0
+  opencitations: 0
+metrics_updated: '2026-12-16'

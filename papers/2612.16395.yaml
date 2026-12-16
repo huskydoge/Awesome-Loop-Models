@@ -3,7 +3,7 @@ authors:
 - Jiaheng Chen
 year: 2026
 published_date: '2026-12-10'
-added_date: "2026-12-13"
+added_date: '2026-12-13'
 venue: arXiv
 survey_section:
 - applications/language-speech-multimodal
@@ -16,7 +16,17 @@ claims: []
 comparison:
 - unclear
 survey_core: false
-desc: Shows that frozen looped language models can exchange recurrent states between instances by injecting one instance's loop state into another's shared block, with no training; on Ouro-2.6B this recovers 95-99.8% of full-text communication accuracy on RACE and MCTest, unlike conventional transformers.
+desc: Shows that frozen looped language models can exchange recurrent states between
+  instances by injecting one instance's loop state into another's shared block, with
+  no training; on Ouro-2.6B this recovers 95-99.8% of full-text communication accuracy
+  on RACE and MCTest, unlike conventional transformers.
 links:
   arxiv: https://arxiv.org/abs/2612.16395
   github: https://github.com/llisnotavailable/Thinking-is-Talking
+citation_source_best: semantic_scholar
+citations: 0
+citation_sources:
+  semantic_scholar: 0
+  openalex: 0
+  opencitations: 0
+metrics_updated: '2026-12-16'

@@ -27,10 +27,10 @@ desc: Introduces LoopLook, which re-applies a middle-to-late window of a pretrai
   from 55.9 to 64.5 at 5.1-6.5% extra time to first token.
 links:
   arxiv: https://arxiv.org/abs/2610.30824
-citation_source_best: semantic_scholar
-citations: 0
+citation_source_best: openalex
+citations: 1
 citation_sources:
   semantic_scholar: 0
-  openalex: 0
+  openalex: 1
   opencitations: 0
-metrics_updated: '2026-10-26'
+metrics_updated: '2026-12-16'

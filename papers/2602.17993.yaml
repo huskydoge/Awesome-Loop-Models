@@ -25,9 +25,9 @@ desc: Introduces Turbo Connection, which routes learned low-rank residual links 
 links:
   arxiv: https://arxiv.org/abs/2602.17993
 citation_source_best: semantic_scholar
-citations: 4
+citations: 5
 citation_sources:
-  semantic_scholar: 4
-  openalex: 4
+  semantic_scholar: 5
+  openalex: 5
   opencitations: 0
-metrics_updated: '2026-12-02'
+metrics_updated: '2026-12-16'

@@ -38,13 +38,13 @@ desc: Adds gated core-state updates and a cross-stage residual to prelude-core-c
 links:
   arxiv: https://arxiv.org/abs/2611.34276
   github: https://github.com/lxi01766/Scaling-Looped-MoE-Language-Models-under-Matched-Budgets-Information-Flow-and-Parameter-Allocation
-citation_source_best: semantic_scholar
-citations: 0
+citation_source_best: openalex
+citations: 2
 citation_sources:
-  semantic_scholar: 0
-  openalex: 0
+  semantic_scholar: 1
+  openalex: 2
   opencitations: 0
-metrics_updated: '2026-12-03'
+metrics_updated: '2026-12-16'
 star_source_best: github_api
 github_stars: 2
 star_sources:

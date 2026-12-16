@@ -14,7 +14,7 @@ authors:
 - Yu Cheng
 year: 2026
 published_date: '2026-12-14'
-added_date: "2026-12-15"
+added_date: '2026-12-15'
 venue: arXiv
 survey_section:
 - architecture/residual-init
@@ -28,6 +28,15 @@ claims:
 - stability
 comparison: []
 survey_core: false
-desc: Introduces DeltaLoop, which normalizes, partly de-correlates and gates each shared attention block's residual write across passes, curbing the norm spikes of depth-routed loops and matching a standard looped model trained with 1.51x the compute.
+desc: Introduces DeltaLoop, which normalizes, partly de-correlates and gates each
+  shared attention block's residual write across passes, curbing the norm spikes of
+  depth-routed loops and matching a standard looped model trained with 1.51x the compute.
 links:
   arxiv: https://arxiv.org/abs/2612.22671
+citation_source_best: semantic_scholar
+citations: 0
+citation_sources:
+  semantic_scholar: 0
+  openalex: 0
+  opencitations: 0
+metrics_updated: '2026-12-16'

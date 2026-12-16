@@ -28,13 +28,13 @@ links:
   arxiv: https://arxiv.org/abs/2610.24135
   github: https://github.com/magnus-sesodia/insidetheloop
 citation_source_best: openalex
-citations: 2
+citations: 5
 citation_sources:
   semantic_scholar: 1
   opencitations: 0
-  openalex: 2
+  openalex: 5
 star_source_best: github_api
-github_stars: 0
+github_stars: 1
 star_sources:
-  github_api: 0
-metrics_updated: '2026-12-02'
+  github_api: 1
+metrics_updated: '2026-12-16'

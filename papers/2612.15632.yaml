@@ -1,4 +1,4 @@
-title: 'When Do Two Hops Suffice? Learning Reusable Composition in Looped Transformers'
+title: When Do Two Hops Suffice? Learning Reusable Composition in Looped Transformers
 authors:
 - Ru Wang
 - Gouki Minegishi
@@ -7,7 +7,7 @@ authors:
 - Yutaka Matsuo
 year: 2026
 published_date: '2026-12-09'
-added_date: "2026-12-13"
+added_date: '2026-12-13'
 venue: arXiv
 survey_section:
 - capabilities/generalization
@@ -22,7 +22,17 @@ comparison:
 - iso-param
 - iso-depth
 survey_core: false
-desc: Traces the collapse of looped transformers trained on at most two-hop answers to hidden-state drift across loops and adds Waiting-State Consistency, a label-free objective on synthetic states, which keeps multi-hop composition near 100% accurate out to 2048 hops.
+desc: Traces the collapse of looped transformers trained on at most two-hop answers
+  to hidden-state drift across loops and adds Waiting-State Consistency, a label-free
+  objective on synthetic states, which keeps multi-hop composition near 100% accurate
+  out to 2048 hops.
 links:
   arxiv: https://arxiv.org/abs/2612.15632
   project: https://physicsru.github.io/two-hops-suffice/
+citation_source_best: semantic_scholar
+citations: 0
+citation_sources:
+  semantic_scholar: 0
+  openalex: 0
+  opencitations: 0
+metrics_updated: '2026-12-16'

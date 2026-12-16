@@ -28,10 +28,10 @@ desc: Introduces AdaPonderLM, a self-supervised recurrent language model with to
   compute budget.
 links:
   arxiv: https://arxiv.org/abs/2603.01914
-citations: 17
+citations: 18
 citation_sources:
   semantic_scholar: 17
-  openalex: 17
+  openalex: 18
   opencitations: 0
-citation_source_best: semantic_scholar
-metrics_updated: '2026-12-10'
+citation_source_best: openalex
+metrics_updated: '2026-12-16'

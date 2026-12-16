@@ -25,13 +25,13 @@ desc: Introduces i-DEQ, an inertial deep-equilibrium image-restoration model tha
 links:
   arxiv: https://arxiv.org/abs/2605.19705
   github: https://github.com/antoninclerc/i-DEQ
-citations: 3
+citations: 4
 citation_sources:
   semantic_scholar: 3
-  openalex: 3
+  openalex: 4
   opencitations: 0
-citation_source_best: semantic_scholar
-metrics_updated: '2026-12-10'
+citation_source_best: openalex
+metrics_updated: '2026-12-16'
 star_source_best: github_api
 github_stars: 2
 star_sources:

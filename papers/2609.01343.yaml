@@ -32,10 +32,10 @@ desc: Introduces a compute-matched sparse MoE Transformer that applies the same 
 links:
   arxiv: https://arxiv.org/abs/2609.01343
   alphaxiv: https://www.alphaxiv.org/abs/2609.01343
-citations: 45
+citations: 46
 citation_sources:
-  semantic_scholar: 45
-  openalex: 40
+  semantic_scholar: 46
+  openalex: 42
   opencitations: 0
 citation_source_best: semantic_scholar
-metrics_updated: '2026-12-10'
+metrics_updated: '2026-12-16'

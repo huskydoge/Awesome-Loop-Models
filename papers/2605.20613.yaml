@@ -34,14 +34,14 @@ links:
   project: https://sapientinc.github.io/HRM-Text/
   github: https://github.com/sapientinc/HRM-Text
   hf: https://huggingface.co/sapientinc/HRM-Text-1B
-github_stars: 2426
+github_stars: 2449
 star_sources:
-  github_api: 2426
+  github_api: 2449
 star_source_best: github_api
-metrics_updated: '2026-12-10'
-citations: 19
+metrics_updated: '2026-12-16'
+citations: 21
 citation_sources:
-  semantic_scholar: 19
-  openalex: 19
+  semantic_scholar: 20
+  openalex: 21
   opencitations: 0
-citation_source_best: semantic_scholar
+citation_source_best: openalex

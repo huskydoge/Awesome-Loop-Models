@@ -1,9 +1,10 @@
-title: 'Rethinking Depth in Looped Transformers: Mechanisms, Capabilities, and Computational Trade-offs'
+title: 'Rethinking Depth in Looped Transformers: Mechanisms, Capabilities, and Computational
+  Trade-offs'
 authors:
 - Yulin Li
 year: 2026
 published_date: '2026-12-14'
-added_date: "2026-12-15"
+added_date: '2026-12-15'
 venue: arXiv
 survey_section:
 - understanding/why
@@ -18,7 +19,21 @@ claims:
 - failure-mode
 comparison: []
 survey_core: false
-desc: Reviews looped Transformers from early weight sharing to embodied control, separating training depth, extra inference passes and budget reallocation as sources of gain, and re-analyzes published results to show that stable predictions are poor stopping signals.
+desc: Reviews looped Transformers from early weight sharing to embodied control, separating
+  training depth, extra inference passes and budget reallocation as sources of gain,
+  and re-analyzes published results to show that stable predictions are poor stopping
+  signals.
 links:
   arxiv: https://arxiv.org/abs/2612.21644
   github: https://github.com/Mrkkew/Awesome-Loop-Transformers
+citation_source_best: semantic_scholar
+citations: 0
+citation_sources:
+  semantic_scholar: 0
+  openalex: 0
+  opencitations: 0
+star_source_best: github_api
+github_stars: 52
+star_sources:
+  github_api: 52
+metrics_updated: '2026-12-16'

@@ -4,7 +4,7 @@ authors:
 - Yousef Nijim
 year: 2026
 published_date: '2026-12-11'
-added_date: "2026-12-15"
+added_date: '2026-12-15'
 venue: arXiv
 survey_section:
 - understanding/interpretability
@@ -14,7 +14,21 @@ depth_control: fixed
 claims: []
 comparison: []
 survey_core: false
-desc: Swaps the carried prediction and latent states of Tiny Recursive Models between inputs at outer-step boundaries, showing that fits with identical answer timing can depend on those states very differently, while after the answer appears the prediction state alone decides the output.
+desc: Swaps the carried prediction and latent states of Tiny Recursive Models between
+  inputs at outer-step boundaries, showing that fits with identical answer timing
+  can depend on those states very differently, while after the answer appears the
+  prediction state alone decides the output.
 links:
   arxiv: https://arxiv.org/abs/2612.19236
   github: https://github.com/usafhulk/trm-outer-step-swaps
+citation_source_best: semantic_scholar
+citations: 0
+citation_sources:
+  semantic_scholar: 0
+  openalex: 0
+  opencitations: 0
+star_source_best: github_api
+github_stars: 0
+star_sources:
+  github_api: 0
+metrics_updated: '2026-12-16'

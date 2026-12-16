@@ -23,10 +23,10 @@ desc: Introduces PackLoop, an exact self-speculative decoder for looped LMs that
   1.25×, up to 1.76×).
 links:
   arxiv: https://arxiv.org/abs/2611.30205
-citation_source_best: semantic_scholar
-citations: 1
+citation_source_best: openalex
+citations: 3
 citation_sources:
-  semantic_scholar: 1
+  semantic_scholar: 2
   opencitations: 0
-  openalex: 1
-metrics_updated: '2026-12-08'
+  openalex: 3
+metrics_updated: '2026-12-16'

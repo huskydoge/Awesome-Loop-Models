@@ -6,7 +6,7 @@ authors:
 - Junqing Ma
 year: 2026
 published_date: '2026-12-10'
-added_date: "2026-12-13"
+added_date: '2026-12-13'
 venue: arXiv
 survey_section:
 - systems/quantization-edge
@@ -22,6 +22,16 @@ claims:
 comparison:
 - iso-param
 survey_core: false
-desc: Distills a dense Qwen3.5-4B into a looped model whose passes reuse one shared ternary core plus per-pass 16-bit low-rank corrections initialized from quantization error, then trains only the loop with RL; the 1.42 GB model beats a 1.30 GB unlooped ternary model by 3.8 AIME points and RL adds 6.5 more.
+desc: Distills a dense Qwen3.5-4B into a looped model whose passes reuse one shared
+  ternary core plus per-pass 16-bit low-rank corrections initialized from quantization
+  error, then trains only the loop with RL; the 1.42 GB model beats a 1.30 GB unlooped
+  ternary model by 3.8 AIME points and RL adds 6.5 more.
 links:
   arxiv: https://arxiv.org/abs/2612.15928
+citation_source_best: semantic_scholar
+citations: 0
+citation_sources:
+  semantic_scholar: 0
+  openalex: 0
+  opencitations: 0
+metrics_updated: '2026-12-16'

@@ -5,7 +5,7 @@ authors:
 - Linyi Li
 year: 2026
 published_date: '2026-12-11'
-added_date: "2026-12-15"
+added_date: '2026-12-15'
 venue: arXiv
 survey_section:
 - training/supervision-optimization
@@ -17,6 +17,15 @@ claims:
 - test-time-scaling
 comparison: []
 survey_core: false
-desc: Introduces AS-TRM, which adapts the training targets of each Tiny Recursive Model thinking step to its current prediction, raising Sudoku-Extreme accuracy from 69.7% to 77.6% and reaching target accuracies in up to 1.79x fewer training steps.
+desc: Introduces AS-TRM, which adapts the training targets of each Tiny Recursive
+  Model thinking step to its current prediction, raising Sudoku-Extreme accuracy from
+  69.7% to 77.6% and reaching target accuracies in up to 1.79x fewer training steps.
 links:
   arxiv: https://arxiv.org/abs/2612.19383
+citation_source_best: semantic_scholar
+citations: 0
+citation_sources:
+  semantic_scholar: 0
+  openalex: 0
+  opencitations: 0
+metrics_updated: '2026-12-16'

@@ -5,7 +5,7 @@ authors:
 - Anmol Sharma
 year: 2026
 published_date: '2026-12-13'
-added_date: "2026-12-15"
+added_date: '2026-12-15'
 venue: arXiv
 survey_section:
 - systems/quantization-edge
@@ -19,7 +19,20 @@ claims:
 comparison:
 - unclear
 survey_core: false
-desc: Compares removing whole loops with skipping layers inside loops at equal saved computation in Ouro and Huginn, finding that a 25% cut costs 0.1-1.4 points by loop removal but 14-42 points by layer pruning in almost all cases.
+desc: Compares removing whole loops with skipping layers inside loops at equal saved
+  computation in Ouro and Huginn, finding that a 25% cut costs 0.1-1.4 points by loop
+  removal but 14-42 points by layer pruning in almost all cases.
 links:
   arxiv: https://arxiv.org/abs/2612.20448
   github: https://github.com/wandb/looped_language_models
+citation_source_best: semantic_scholar
+citations: 0
+citation_sources:
+  semantic_scholar: 0
+  openalex: 0
+  opencitations: 0
+star_source_best: github_api
+github_stars: 2
+star_sources:
+  github_api: 2
+metrics_updated: '2026-12-16'

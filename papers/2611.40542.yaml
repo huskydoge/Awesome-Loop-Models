@@ -26,10 +26,10 @@ desc: Introduces VLoop, which loops question tokens and latent slots through the
 links:
   arxiv: https://arxiv.org/abs/2611.40542
   project: https://vision.cs.utexas.edu/projects/vloop
-citation_source_best: semantic_scholar
-citations: 0
+citation_source_best: openalex
+citations: 1
 citation_sources:
   semantic_scholar: 0
   opencitations: 0
-  openalex: 0
-metrics_updated: '2026-12-02'
+  openalex: 1
+metrics_updated: '2026-12-16'
