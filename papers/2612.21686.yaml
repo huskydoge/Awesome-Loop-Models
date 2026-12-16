@@ -1,0 +1,25 @@
+title: 'Pencil-DEQ: Learning Equilibrium Equations for Neural Operators'
+authors:
+- Yongseok Kwon
+- Jeongwhan Choi
+- Jaehyeon Park
+- Woojin Cho
+- Kookjin Lee
+- Noseong Park
+year: 2026
+published_date: '2026-12-14'
+added_date: "2026-12-15"
+venue: arXiv
+survey_section:
+- foundations/implicit
+- applications/graphs-science
+loop_topology: implicit-fixed-point
+sharing: full
+depth_control: convergence
+claims: []
+comparison:
+- unclear
+survey_core: false
+desc: Introduces Pencil-DEQ, which makes the outer equilibrium equation of a Fourier neural operator DEQ learnable through three channel maps, lowering mean error versus FNO-DEQ by 1.1-22.9% on four steady-state PDE benchmarks with 0.26% more parameters on Navier-Stokes.
+links:
+  arxiv: https://arxiv.org/abs/2612.21686

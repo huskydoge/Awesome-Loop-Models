@@ -1,0 +1,26 @@
+title: 'Light the Corners: Slot-Memories Control Information Highways over Loops'
+authors:
+- Shan Zhang
+- Stephen Gould
+- Anton van den Hengel
+year: 2026
+published_date: '2026-12-12'
+added_date: "2026-12-15"
+venue: arXiv
+survey_section:
+- architecture/state-memory
+- architecture/residual-init
+- training/retrofitting
+- applications/embodied-other
+loop_topology: prelude-core-coda
+sharing: full
+depth_control: fixed
+claims:
+- stability
+comparison:
+- unclear
+survey_core: false
+desc: Introduces Spinner, which adds GRU-updated memory slots and learned residual gates to looped middle layers, raising OGB-Cube planning success from 70.5% to 74.8% in a world model and improving frozen Qwen3 models on QA where plain looping hurts.
+links:
+  arxiv: https://arxiv.org/abs/2612.19736
+  project: https://metacognitionai.github.io/Spinner/

@@ -1,0 +1,25 @@
+title: 'PoFormer: Recurrent Pointer Addressing for Length Generalization'
+authors:
+- Entang Wang
+- Tianze Chang
+- Michael Hahn
+year: 2026
+published_date: '2026-12-12'
+added_date: "2026-12-15"
+venue: arXiv
+survey_section:
+- architecture/state-memory
+- capabilities/generalization
+- capabilities/expressivity
+loop_topology: whole-stack
+sharing: full
+depth_control: unspecified
+claims:
+- length-generalization
+- expressivity
+comparison:
+- unclear
+survey_core: false
+desc: Introduces PoFormer, a looped Transformer that carries an explicit pointer state through selected attention heads alongside its hidden state, improving out-of-distribution length generalization on algorithmic tasks over standard and looped baselines and provably simulating P-RASP programs.
+links:
+  arxiv: https://arxiv.org/abs/2612.19518

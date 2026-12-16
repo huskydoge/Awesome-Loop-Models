@@ -1,0 +1,21 @@
+title: Coherent Parallel Drafting for Speculative Decoding in Looped Language Models
+authors:
+- Tianyi Zhao
+- Chen Chen
+year: 2026
+published_date: '2026-12-11'
+added_date: "2026-12-15"
+venue: arXiv
+survey_section:
+- systems/batching-parallel
+loop_topology: prelude-core-coda
+sharing: full
+depth_control: fixed
+claims:
+- compute-efficiency
+comparison: []
+survey_core: false
+desc: Introduces Coherent Parallel Drafting, which fixes each draft position's sampling noise across refinement rounds of a looped drafter, lifting geometric-mean speedup under stochastic sampling from 3.58x to 4.84x (DAS-Wave) and 3.73x to 5.29x (Floodgates) while staying lossless.
+links:
+  arxiv: https://arxiv.org/abs/2612.19421
+  github: https://github.com/Aliciaa-svg/coherent_parallel_drafting

@@ -1,0 +1,19 @@
+title: The Dynamics of Channel Dominance in Looped Transformers
+authors:
+- Tianyi Wang
+- Shengjie Xu
+year: 2026
+published_date: '2026-12-14'
+added_date: "2026-12-15"
+venue: arXiv
+survey_section:
+- understanding/interpretability
+loop_topology: unspecified
+sharing: full
+depth_control: fixed
+claims: []
+comparison: []
+survey_core: false
+desc: Tracks which hidden channel holds the peak activation across loops of six looped checkpoints and shows by intervention that peak magnitude, channel rank and future loss can separate, with two MLP writes deciding all 72 channel takeovers in Parcae.
+links:
+  arxiv: https://arxiv.org/abs/2612.21667

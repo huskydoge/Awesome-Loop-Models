@@ -1,0 +1,33 @@
+title: 'DeltaLoop: Controlling Residual Writes in Looped Transformers'
+authors:
+- Yunkai Chai
+- Jiasong Han
+- Tong Zhu
+- Dehong Zheng
+- Xuyang Hu
+- Zhe Xu
+- Zefeng He
+- Xiaoyang Chen
+- Xinyu Zhang
+- Yafu Li
+- Yun Luo
+- Yu Cheng
+year: 2026
+published_date: '2026-12-14'
+added_date: "2026-12-15"
+venue: arXiv
+survey_section:
+- architecture/residual-init
+- scaling/compute-optimal
+- understanding/failure-modes
+loop_topology: prelude-core-coda
+sharing: full
+depth_control: fixed
+claims:
+- compute-efficiency
+- stability
+comparison: []
+survey_core: false
+desc: Introduces DeltaLoop, which normalizes, partly de-correlates and gates each shared attention block's residual write across passes, curbing the norm spikes of depth-routed loops and matching a standard looped model trained with 1.51x the compute.
+links:
+  arxiv: https://arxiv.org/abs/2612.22671

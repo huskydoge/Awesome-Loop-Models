@@ -1,0 +1,22 @@
+title: Adaptive Supervision Helps Tiny Recursive Models Learn Better
+authors:
+- Zhe Wang
+- Siqi Liu
+- Linyi Li
+year: 2026
+published_date: '2026-12-11'
+added_date: "2026-12-15"
+venue: arXiv
+survey_section:
+- training/supervision-optimization
+- scaling/test-time
+loop_topology: hierarchical
+sharing: full
+depth_control: adaptive-halting
+claims:
+- test-time-scaling
+comparison: []
+survey_core: false
+desc: Introduces AS-TRM, which adapts the training targets of each Tiny Recursive Model thinking step to its current prediction, raising Sudoku-Extreme accuracy from 69.7% to 77.6% and reaching target accuracies in up to 1.79x fewer training steps.
+links:
+  arxiv: https://arxiv.org/abs/2612.19383

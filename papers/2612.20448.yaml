@@ -1,0 +1,25 @@
+title: The Cost of Pruning Looped Language Models
+authors:
+- Aakash Kumar Nain
+- Ayush Thakur
+- Anmol Sharma
+year: 2026
+published_date: '2026-12-13'
+added_date: "2026-12-15"
+venue: arXiv
+survey_section:
+- systems/quantization-edge
+- understanding/failure-modes
+loop_topology: unspecified
+sharing: full
+depth_control: fixed
+claims:
+- compute-efficiency
+- failure-mode
+comparison:
+- unclear
+survey_core: false
+desc: Compares removing whole loops with skipping layers inside loops at equal saved computation in Ouro and Huginn, finding that a 25% cut costs 0.1-1.4 points by loop removal but 14-42 points by layer pruning in almost all cases.
+links:
+  arxiv: https://arxiv.org/abs/2612.20448
+  github: https://github.com/wandb/looped_language_models

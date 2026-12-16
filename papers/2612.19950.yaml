@@ -1,0 +1,20 @@
+title: Autonomous Self-Optimization of a Variable-Loop Transformer
+authors:
+- Canyon Grey Dell'Omo
+year: 2026
+published_date: '2026-12-12'
+added_date: "2026-12-15"
+venue: arXiv
+survey_section:
+- training/post-training
+loop_topology: prelude-core-coda
+sharing: full
+depth_control: sampled-train
+claims:
+- compute-efficiency
+comparison: []
+survey_core: false
+desc: Trains a 26B variable-loop MoE Transformer on tasks it writes and checks itself at higher loop counts, raising one-pass drill accuracy from 240 to 337 of 520 and three-pass LeetCode accuracy from 41.2% to 45.0%, with no further gain from a second round.
+links:
+  arxiv: https://arxiv.org/abs/2612.19950
+  github: https://github.com/canyon-tractian/varloop-self-practice
