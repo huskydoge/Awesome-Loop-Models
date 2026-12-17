@@ -773,7 +773,75 @@
         grid-template-columns: 1fr;
       }
     }
+
+    /* Keyboard focus: a 2px outline (survives forced colours) on every control. */
+    :focus-visible {
+      outline: 2px solid color-mix(in srgb, var(--accent) 85%, transparent);
+      outline-offset: 2px;
+    }
+
+    .field-input:focus-visible,
+    .field-select:focus-visible,
+    .field-textarea:focus-visible {
+      outline: 2px solid color-mix(in srgb, var(--accent) 85%, transparent);
+      outline-offset: 1px;
+      box-shadow: none;
+    }
+
+    .btn:active,
+    .hero-link:active {
+      transform: scale(0.97);
+    }
+
+    /* Touch: 44px targets, and 16px form text so iOS does not zoom the page on focus. */
+    @media (pointer: coarse) {
+      .site-nav a,
+      .site-brand-link,
+      .hero-link,
+      .btn,
+      .datebox-btn,
+      .field-input,
+      .field-select {
+        min-height: 44px;
+      }
+
+      .field-input,
+      .field-select,
+      .field-textarea {
+        font-size: max(16px, 1em);
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *,
+      *::before,
+      *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
   </style>
+  <script>
+    /* Follow the theme chosen on the reading desk (same storage key). The dark palette above lives in a
+       prefers-color-scheme block, so a stored choice re-targets that block before first paint; with no
+       stored choice the block is left alone and the OS preference applies. */
+    (function() {
+      var choice = null;
+      try { choice = localStorage.getItem('loop-models-theme'); } catch (_) { /* Storage may be denied; keep the OS preference. */ }
+      if (choice !== 'dark' && choice !== 'light') return;
+      document.documentElement.dataset.theme = choice;
+      Array.prototype.forEach.call(document.styleSheets, function(sheet) {
+        var rules;
+        try { rules = sheet.cssRules; } catch (_) { return; }
+        Array.prototype.forEach.call(rules, function(rule) {
+          if (rule.media && /prefers-color-scheme:\s*dark/.test(rule.media.mediaText)) {
+            rule.media.mediaText = choice === 'dark' ? 'all' : 'not all';
+          }
+        });
+      });
+    })();
+  </script>
 </head>
 <body>
   <header class="site-header">
