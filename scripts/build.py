@@ -683,6 +683,23 @@ def normalize_briefing_candidates(raw_candidates: object, source: str) -> list[d
     return candidates
 
 
+# Briefings are for readers: notes tracking whose work a paper cites do not belong in them.
+CITATION_NOTE_RE = re.compile(
+    r"\*\*\s*cit(?:es?|ing)\b[^*\n]*\bwork\b[^*\n]*\*\*"
+    r"|\bcit(?:es?|ing)\s+(?:\w+\s+){1,3}?\w+['\u2019]s?\s+(?:own\s+)?work\b"
+    r"|\bcit(?:es?|ing)\s+\w+['\u2019]s?\s+(?:own\s+)?work\b",
+    re.IGNORECASE,
+)
+
+
+def reject_citation_notes(text: str, source: str) -> None:
+    """Fail the build when a briefing tracks which papers cite someone's work."""
+    match = CITATION_NOTE_RE.search(text)
+    if match:
+        note = " ".join(match.group(0).split())
+        raise ValueError(f"{source}: briefings must not contain citation-tracking notes: {note!r}")
+
+
 def load_briefings() -> list[dict]:
     """Load daily Markdown briefings stored as briefings/YYYY/MM/YYYY-MM-DD.md."""
     if not BRIEFINGS_DIR.exists():
@@ -696,7 +713,9 @@ def load_briefings() -> list[dict]:
             source_path = markdown_file.relative_to(REPO_ROOT).as_posix()
         except ValueError:
             source_path = markdown_file.relative_to(BRIEFINGS_DIR.parent).as_posix()
-        metadata, body = split_markdown_frontmatter(markdown_file.read_text(encoding="utf-8"), source_path)
+        text = markdown_file.read_text(encoding="utf-8")
+        reject_citation_notes(text, source_path)
+        metadata, body = split_markdown_frontmatter(text, source_path)
         briefing_date = normalize_briefing_date(metadata.get("date") or markdown_file.stem, source_path)
         expected_relative_path = f"briefings/{briefing_date[:4]}/{briefing_date[5:7]}/{briefing_date}.md"
         if source_path != expected_relative_path:
