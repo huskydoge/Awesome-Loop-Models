@@ -50,5 +50,5 @@ star_source_best: github_api
 citation_sources:
   semantic_scholar: 262
   opencitations: 0
-  openalex: 257
+  openalex: 261
 citation_source_best: semantic_scholar
