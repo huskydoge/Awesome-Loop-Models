@@ -4,6 +4,8 @@ const readingDeskWide = window.matchMedia('(min-width: 1120px)');
 let readingDeskSelectedId = '';
 let readingDeskSplit = 47.5;
 let readingDeskDetailCollapsed = false;
+// Paper whose row opened the narrow-screen modal; its row gets focus back when the modal closes.
+let readingDeskModalOpener = '';
 const READING_DESK_COLLAPSE_WIDTH = 220;
 
 /** Resolve a saved preference, including invalid or missing storage values. */
@@ -25,8 +27,29 @@ function applyReadingDeskTheme(preference) {
 
 /** Toggle the two themes even when browser storage is unavailable. */
 function toggleReadingDeskTheme() {
-  applyReadingDeskTheme(readingDeskTheme === 'dark' ? 'light' : 'dark');
-  try { localStorage.setItem('loop-models-theme', readingDeskTheme); } catch (_) { /* Switching still works without persistence. */ }
+  const next = readingDeskTheme === 'dark' ? 'light' : 'dark';
+  const root = document.documentElement;
+  // Per-control colour transitions would make the switch uneven, so they pause while the theme changes.
+  const apply = function() {
+    if (root.classList) root.classList.add('theme-switching');
+    applyReadingDeskTheme(next);
+  };
+  const done = function() { if (root.classList) root.classList.remove('theme-switching'); };
+  // The transition applies the theme a frame later; a second click must already see the new target.
+  readingDeskTheme = next;
+  const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (typeof document.startViewTransition === 'function' && !reduceMotion) {
+    // One even cross-fade of the whole page where View Transitions exist.
+    const transition = document.startViewTransition(apply);
+    // A second click skips the running transition; its theme is still applied, so the rejection is expected.
+    if (transition.ready) transition.ready.catch(function() {});
+    transition.finished.then(done, done);
+  } else {
+    apply();
+    if (typeof requestAnimationFrame === 'function') requestAnimationFrame(function() { requestAnimationFrame(done); });
+    else done();
+  }
+  try { localStorage.setItem('loop-models-theme', next); } catch (_) { /* Switching still works without persistence. */ }
 }
 
 try { readingDeskTheme = localStorage.getItem('loop-models-theme') || 'light'; } catch (_) { /* Private browsing may deny storage. */ }
@@ -77,6 +100,8 @@ function renderReadingDeskSurveyHtml(paper) {
   return sectionsHtml + '<dl class="desk-axis-list">' + axesHtml + '</dl>';
 }
 
+let readingDeskRenderedId = '';
+
 /** Reuse catalog renderers so section placements, scope notes and every source stay available. */
 function renderReadingDeskDetail(paper) {
   const content = document.getElementById('paper-detail-content');
@@ -87,6 +112,8 @@ function renderReadingDeskDetail(paper) {
   const primaryUrl = getPrimaryPaperUrl(paper);
   const thumbnailUrl = getReadingDeskThumbnailUrl(paper);
   const metricsHtml = renderMetricsHtml(paper);
+  // The pane is one persistent scroller, so a different paper must start at its top.
+  if (readingDeskRenderedId !== paper.id) { content.scrollTop = 0; readingDeskRenderedId = paper.id; }
   content.innerHTML = '<header class="desk-detail-header"><div class="desk-detail-kicker">' + (paper.entry_type === 'blog' ? 'From the blogs' : 'From the collection') + '</div>'
     + (thumbnailUrl || metricsHtml ? '<div class="desk-detail-visual">' : '')
     + (thumbnailUrl ? '<a class="desk-card-preview desk-detail-preview" href="' + escapeHtml(primaryUrl || thumbnailUrl)
@@ -145,17 +172,30 @@ function syncReadingDeskPanel() {
   const showColumn = wideList && !collapsed;
   layout.classList.toggle('desk-detail-collapsed', collapsed);
   document.getElementById('desk-show-details').hidden = !collapsed;
-  if (showColumn && !dialog.open) dialog.show();
+  // The open property skips the dialog focusing steps that show() runs; a side column must not take focus.
+  if (showColumn && !dialog.open) dialog.open = true;
   if (!showColumn && dialog.open) dialog.close();
   document.getElementById('desk-divider').hidden = !showColumn;
   if (showColumn) setReadingDeskSplit(readingDeskSplit);
   syncReadingDeskButtons();
 }
 
-/** Desktop closing widens the unchanged cards; mobile retains native dialog focus return. */
+/** Move focus back to the list row whose details were showing; false when that row is not rendered. */
+function focusReadingDeskSelectedRow() {
+  const button = Array.prototype.find.call(document.querySelectorAll('.desk-paper-select'), function(candidate) {
+    return candidate.dataset.paperId === readingDeskSelectedId;
+  });
+  if (!button) return false;
+  button.focus({ preventScroll: true });
+  return true;
+}
+
+/** Desktop closing widens the unchanged cards; both layouts return focus to the row that opened the details. */
 function closeReadingDeskDetail() {
-  if (readingDeskWide.matches) setReadingDeskDetailCollapsed(true);
-  else document.getElementById('paper-detail').close();
+  if (readingDeskWide.matches) {
+    setReadingDeskDetailCollapsed(true);
+    focusReadingDeskSelectedRow();
+  } else document.getElementById('paper-detail').close();
 }
 
 /** Clicking the visible selection toggles it closed; other papers replace the detail. */
@@ -167,7 +207,10 @@ function selectReadingDeskPaper(paper) {
   }
   readingDeskSelectedId = paper.id;
   renderReadingDeskDetail(paper);
-  if (!readingDeskWide.matches) dialog.showModal();
+  if (!readingDeskWide.matches) {
+    readingDeskModalOpener = paper.id;
+    dialog.showModal();
+  }
   else if (readingDeskDetailCollapsed) setReadingDeskDetailCollapsed(false);
   syncReadingDeskButtons();
 }
@@ -290,7 +333,10 @@ function initReadingDeskResize() {
 /** Bind once; native buttons supply keyboard activation and the dialog handles Escape. */
 function initReadingDesk() {
   applyReadingDeskTheme(readingDeskTheme);
+  const deskLayout = document.querySelector('.layout');
   document.addEventListener('scroll', function() {
+    // Influence explanations are fixed-positioned only in Table view; List scrolling stays free of queries.
+    if (!deskLayout.classList.contains('table-view-active')) return;
     document.querySelectorAll('.paper-table-number .metric-influence:hover, .paper-table-number .metric-influence:focus-visible')
       .forEach(positionInfluenceExplanation);
   }, true);
@@ -310,7 +356,12 @@ function initReadingDesk() {
     if (!paper) return;
     selectReadingDeskPaper(paper);
   });
-  document.getElementById('paper-detail').addEventListener('close', syncReadingDeskButtons);
+  document.getElementById('paper-detail').addEventListener('close', function() {
+    syncReadingDeskButtons();
+    // A tap on the row itself focuses nothing, so native focus return has no target on phones.
+    if (readingDeskModalOpener && readingDeskModalOpener === readingDeskSelectedId) focusReadingDeskSelectedRow();
+    readingDeskModalOpener = '';
+  });
   readingDeskWide.addEventListener('change', function() {
     document.getElementById('paper-detail').close();
     syncReadingDeskPanel();

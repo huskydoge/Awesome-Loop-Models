@@ -3,8 +3,9 @@
   width: 100%;
   max-width: 1280px;
   margin: 0 auto;
-  padding: 34px;
+  padding: 32px var(--pane-x, 24px);
   color: var(--text);
+  container: graph / inline-size;
 }
 
 .graph-header {
@@ -18,15 +19,15 @@
 
 .graph-header h2 {
   margin: 4px 0 6px;
-  font-size: 28px;
+  font-size: var(--text-2xl, 28px);
   line-height: 1.15;
 }
 
 .graph-scope {
-  max-width: 62ch;
+  max-width: var(--measure, 34em);
   margin: 0;
   color: var(--text-muted);
-  font-size: 14px;
+  font-size: var(--text-md, 15px);
   line-height: 1.5;
 }
 
@@ -55,7 +56,7 @@
   background: var(--surface, var(--bg));
   color: var(--text);
   font: inherit;
-  font-size: 14px;
+  font-size: var(--text-md, 15px);
   font-weight: 400;
 }
 
@@ -106,6 +107,7 @@
   left: 0;
   right: 0;
   max-height: min(360px, 60vh);
+  max-height: min(360px, 60dvh);
   margin: 0;
   padding: 6px;
   overflow-y: auto;
@@ -141,7 +143,7 @@
 .graph-combobox-option.is-current .graph-combobox-title { color: var(--accent); }
 
 .graph-combobox-title {
-  font-size: 13.5px;
+  font-size: var(--text-sm, 13px);
   font-weight: 600;
   line-height: 1.35;
   color: var(--text);
@@ -188,6 +190,7 @@
   width: 100%;
   height: auto;
   max-height: 72vh;
+  max-height: 72dvh;
 }
 
 .graph-edge {
@@ -275,6 +278,7 @@
   gap: 12px;
   min-width: 0;
   max-height: calc(72vh + 44px);
+  max-height: calc(72dvh + 44px);
   overflow: auto;
 }
 
@@ -293,8 +297,8 @@
   color: var(--accent);
 }
 
-.graph-selected h3 { margin: 6px 0; font-size: 16px; line-height: 1.3; }
-.graph-selected-meta { margin: 0 0 8px; font-size: 12.5px; line-height: 1.45; color: var(--text-muted); }
+.graph-selected h3 { margin: 6px 0; font-size: var(--text-md, 15px); font-weight: 600; line-height: 1.3; }
+.graph-selected-meta { margin: 0 0 8px; font-size: var(--text-xs, 12px); line-height: 1.5; color: var(--text-muted); }
 .graph-selected-desc { margin: 0 0 10px; font-size: 13px; line-height: 1.5; }
 .graph-selected-actions { display: flex; flex-wrap: wrap; gap: 8px; }
 
@@ -320,8 +324,8 @@
 
 .graph-list-title {
   margin: 4px 0 0;
-  font-size: 12px;
-  font-weight: 700;
+  font-size: var(--text-2xs, 11px);
+  font-weight: 600;
   letter-spacing: 0.08em;
   text-transform: uppercase;
   color: var(--text-muted);
@@ -347,7 +351,7 @@
 
 .graph-list-item:hover { background: color-mix(in srgb, var(--text) 5%, transparent); }
 .graph-list-item.is-selected { background: color-mix(in srgb, var(--accent) 13%, transparent); }
-.graph-list-name { font-size: 13.5px; font-weight: 600; line-height: 1.3; }
+.graph-list-name { font-size: var(--text-sm, 13px); font-weight: 600; line-height: 1.3; }
 .graph-list-meta { font-size: 12px; color: var(--text-muted); }
 
 .desk-graph-link {
@@ -368,8 +372,28 @@
 .desk-graph-link:hover { border-color: var(--accent); color: var(--accent); }
 
 @media (max-width: 900px) {
-  .graph-panel { padding: 18px 16px 32px; }
+  .graph-panel { padding: 24px var(--pane-x, 16px) 32px; }
   .graph-body { grid-template-columns: minmax(0, 1fr); }
   .graph-side { max-height: none; overflow: visible; }
-  .graph-header h2 { font-size: 23px; }
+}
+
+/* The panel sits beside a resizable rail, so its own width decides the layout, not the viewport. */
+@container graph (max-width: 860px) {
+  .graph-body { grid-template-columns: minmax(0, 1fr); }
+  .graph-side { max-height: none; overflow: visible; }
+  /* viewBox units: the drawing is scaled down here, so labels are drawn larger to stay legible. */
+  .graph-label { font-size: 15px; transform: translateY(3px); }
+}
+@container graph (max-width: 520px) {
+  /* Phone widths: name only the origin and the paper in focus; the list below names the rest. */
+  .graph-label { display: none; font-size: 26px; stroke-width: 6px; transform: translateY(12px); }
+  .graph-node:is(.is-origin, .is-selected, :hover, :focus-visible) .graph-label { display: block; }
+}
+@media (pointer: coarse) {
+  .graph-action, .desk-graph-link, .graph-control input, .graph-control select { min-height: 44px; }
+  .graph-control input, .graph-control select { font-size: max(16px, 1em); }
+  .graph-list-item { min-height: 44px; justify-content: center; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .graph-edge, .graph-node circle, .graph-control .graph-combobox input { transition: none; }
 }

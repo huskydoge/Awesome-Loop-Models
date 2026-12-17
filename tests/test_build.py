@@ -1700,7 +1700,8 @@ setTimeout(function() {
         self.assertIn('class="facet-filter-shell filter-sidebar-facet-shell"', html)
         sidebar_start = html.index('id="filter-sidebar-panel"')
         sidebar = html[sidebar_start:html.index("</aside>", sidebar_start)]
-        self.assertIn('<select id="section-filter" onchange="setSectionFilter(this.value)">', sidebar)
+        # The visible label is hidden at phone width, so the select carries its own accessible name.
+        self.assertIn('<select id="section-filter" onchange="setSectionFilter(this.value)" aria-label="Section">', sidebar)
         self.assertIn('id="facet-filter-groups"', sidebar)
         self.assertIn("function setFilterSidebarOpen(isOpen) {", html)
         self.assertIn("function updateFilterSidebarSummary() {", html)
@@ -1817,16 +1818,22 @@ setTimeout(function() {
         self.assertIn('<div class="daily-status-row">', html)
 
         # The Briefing tab sits right after Papers and controls its own panel.
-        tabs_start = html.index('<div class="top-level-tabs" role="tablist"')
-        tabs = html[tabs_start:html.index("</div>\n", tabs_start)]
+        tabs_start = html.index('<div class="top-level-tablist" role="tablist"')
+        tabs_end = html.index("</div>\n", tabs_start)
+        tabs = html[tabs_start:tabs_end]
         tab_ids = re.findall(r'id="(\w+)-tab" role="tab"', tabs)
         self.assertEqual(tab_ids, ["papers", "briefing", "stats", "graph", "blogs"])
-        # The Atlas entry is a plain link out of the site, not a tab with a panel.
-        self.assertIn(
+        # The Atlas entry is a plain link out of the site, not a tab with a panel: it follows the
+        # tablist as a sibling inside the same .top-level-tabs row, so a tablist owns only tabs.
+        atlas_link = (
             '<a class="top-level-tab top-level-link" id="atlas-link" '
-            'href="https://huskydoge.github.io/looped-model-atlas/">Atlas',
-            tabs,
+            'href="https://huskydoge.github.io/looped-model-atlas/">Atlas'
         )
+        self.assertNotIn(atlas_link, tabs)
+        wrapper_start = html.index('<div class="top-level-tabs">')
+        self.assertLess(wrapper_start, tabs_start)
+        self.assertIn(atlas_link, html[tabs_end:html.index("</div>\n", tabs_end + 1)])
+        self.assertIn(".top-level-tablist { display: contents; }", html)
         self.assertIn(
             '<button type="button" class="top-level-tab" id="briefing-tab" role="tab" aria-controls="briefing-panel" '
             'aria-selected="false" tabindex="-1"><span class="briefing-tab-label">Briefing</span>',
@@ -2030,7 +2037,7 @@ process.stdout.write(JSON.stringify({
             '<button type="button" class="top-level-tab" id="graph-tab" role="tab" aria-controls="graph-panel" aria-selected="false" tabindex="-1">Graph</button>',
             '<section class="top-level-panel graph-panel" id="graph-panel" role="tabpanel" aria-labelledby="graph-tab" tabindex="0" hidden></section>',
             '<script src="assets/paper-graph.js?v=2"></script>',
-            '<link rel="stylesheet" href="assets/paper-graph.css?v=2" />',
+            '<link rel="stylesheet" href="assets/paper-graph.css?v=3" />',
             "if (hash === '#graph') return 'graph';",
         ):
             self.assertIn(snippet, html)
@@ -2120,11 +2127,12 @@ process.stdout.write(JSON.stringify({
         self.assertNotIn('id="sidebar-nav"', sidebar)
         self.assertIn('id="section-filter"', tools)
         self.assertNotIn('id="mobile-directory"', html)
-        self.assertIn('<div class="top-level-tabs" role="tablist"', sidebar)
+        self.assertIn('<div class="top-level-tabs">', sidebar)
+        self.assertIn('<div class="top-level-tablist" role="tablist"', sidebar)
         self.assertIn('<div class="header-actions">', sidebar)
         self.assertIn('aria-orientation="vertical"', sidebar)
         brand_index = sidebar.index('<div class="site-brand">')
-        tabs_index = sidebar.index('<div class="top-level-tabs" role="tablist"')
+        tabs_index = sidebar.index('<div class="top-level-tabs">')
         actions_index = sidebar.index('<div class="header-actions">')
         self.assertLess(brand_index, tabs_index)
         self.assertLess(tabs_index, actions_index)
@@ -3817,7 +3825,9 @@ process.stdout.write(JSON.stringify({{
         self.assertNotIn("Sources & discussion", detail)
         self.assertIn("escapeHtml(paper.desc", detail)
         self.assertNotIn(".slice(", detail)
-        self.assertIn("dialog.show();", desk)
+        # The desktop column opens through the open property: show() would move focus into it.
+        self.assertIn("dialog.open = true;", desk)
+        self.assertNotIn("dialog.show();", desk)
         self.assertIn("dialog.showModal();", desk)
         self.assertIn(".reading-desk #papers-panel .paper-card", style)
         self.assertNotIn("desk-full-card", style)
@@ -5553,6 +5563,193 @@ renderAxisPicker('claims');
         self.assertNotIn("issue body", contributing.lower())
         self.assertNotIn("issue template", contributing.lower())
         self.assertNotIn("GitHub's web editor", contributing)
+
+
+class ReadingDeskBehaviourTests(unittest.TestCase):
+    """Render skipping, early catalog requests, loading states and focus handling."""
+
+    def test_do_search_skips_a_render_whose_inputs_are_unchanged(self):
+        """Tab switches and history events re-request the list; only a changed input may rebuild it."""
+        html = INDEX_HTML_PATH.read_text(encoding="utf-8")
+        signature_start = html.index("function getListRenderSignature(query) {")
+        signature_source = html[signature_start:html.index("function renderAllGrids(q) {", signature_start)]
+        search_start = html.index("function doSearch(query) {")
+        search_source = html[search_start:html.index("/** Synchronizes the free-text query", search_start)]
+        renderer_start = html.index("function renderAllGrids(q) {")
+        renderer = html[renderer_start:html.index("// ── Daily briefing page", renderer_start)]
+        # The renderer records what it drew, and forgets it first so a failed render is never trusted.
+        self.assertLess(renderer.index("LAST_LIST_RENDER_SIGNATURE = null;"), renderer.index("getFilteredPapers("))
+        self.assertTrue(renderer.rstrip().endswith("LAST_LIST_RENDER_SIGNATURE = getListRenderSignature(query);\n}"))
+
+        script = f"""
+let LAST_LIST_RENDER_SIGNATURE = null;
+let ACTIVE_TOP_LEVEL_TAB = 'papers', CURRENT_VIEW = 'list', CURRENT_SORT = 'date';
+let SORT_DIRECTIONS = {{ date: 'desc' }}, ACTIVE_SECTION_FILTER = '', ACTIVE_FACET_FILTERS = {{}};
+let ACCEPTED_ONLY = false, HIGH_INFLUENCE_ONLY = false, NEWLY_ARRIVED_ONLY = false, HAS_CODE_ONLY = false, HAS_COMMENTS_ONLY = false;
+let ALL_PAPERS = [1, 2], ALL_BLOGS = [1];
+let dateFilter = {{ start: null, end: null }};
+function getPublicationDateFilter() {{ return dateFilter; }}
+const main = {{ scrollTop: 300 }};
+const window = {{ innerWidth: 1440 }};
+const document = {{ getElementById: function() {{ return main; }} }};
+const renders = [];
+function renderAllGrids(query) {{ renders.push(query); LAST_LIST_RENDER_SIGNATURE = getListRenderSignature(query); }}
+{signature_source}
+{search_source}
+const log = [];
+function step(label, change) {{
+  if (change) change();
+  main.scrollTop = 300;
+  const before = renders.length;
+  doSearch(' Loop ');
+  log.push([label, renders.length - before, main.scrollTop]);
+}}
+step('first');
+step('repeat');
+step('stats tab keeps the papers scope', function() {{ ACTIVE_TOP_LEVEL_TAB = 'stats'; }});
+step('blogs', function() {{ ACTIVE_TOP_LEVEL_TAB = 'blogs'; }});
+step('papers', function() {{ ACTIVE_TOP_LEVEL_TAB = 'papers'; }});
+step('view', function() {{ CURRENT_VIEW = 'table'; }});
+step('sort', function() {{ CURRENT_SORT = 'citations'; }});
+step('direction', function() {{ SORT_DIRECTIONS.citations = 'asc'; }});
+step('section', function() {{ ACTIVE_SECTION_FILTER = '4'; }});
+step('facet', function() {{ ACTIVE_FACET_FILTERS = {{ claims: new Set(['stability']) }}; }});
+step('facet value', function() {{ ACTIVE_FACET_FILTERS.claims.add('efficiency'); }});
+step('date', function() {{ dateFilter = {{ start: '2024-01-01', end: null }}; }});
+step('accepted', function() {{ ACCEPTED_ONLY = true; }});
+step('influence', function() {{ HIGH_INFLUENCE_ONLY = true; }});
+step('new', function() {{ NEWLY_ARRIVED_ONLY = true; }});
+step('code', function() {{ HAS_CODE_ONLY = true; }});
+step('comments', function() {{ HAS_COMMENTS_ONLY = true; }});
+step('catalog size', function() {{ ALL_PAPERS = [1, 2, 3]; }});
+step('repeat again');
+step('direct render forgets the signature', function() {{ LAST_LIST_RENDER_SIGNATURE = null; }});
+process.stdout.write(JSON.stringify({{ log: log, queries: Array.from(new Set(renders)) }}));
+"""
+        result = json.loads(subprocess.check_output(["node", "-e", script], text=True))
+        skipped = {"repeat", "stats tab keeps the papers scope", "repeat again"}
+        for label, rendered, scroll_top in result["log"]:
+            with self.subTest(step=label):
+                if label in skipped:
+                    # No rebuild, and the reading position is left alone.
+                    self.assertEqual((rendered, scroll_top), (0, 300))
+                else:
+                    self.assertEqual((rendered, scroll_top), (1, 0))
+        self.assertEqual(result["queries"], ["loop"])
+
+    def test_tab_switches_remember_the_list_reading_position(self):
+        html = INDEX_HTML_PATH.read_text(encoding="utf-8")
+        setter_start = html.index("function setTopLevelTab(tab, options) {")
+        setter = html[setter_start:html.index("function handleTopLevelTabKeydown(event) {", setter_start)]
+        self.assertLess(setter.index("rememberListScrollPosition(previousTab);"), setter.index("applyTopLevelTab();"))
+        self.assertLess(setter.index("doSearch(document.getElementById('search').value || '');"), setter.index("restoreListScrollPosition();"))
+        restore_start = html.index("function restoreListScrollPosition() {")
+        restore = html[restore_start:html.index("\n}\n", restore_start)]
+        # A position is restored only onto the same rendered list.
+        self.assertIn("saved.signature === LAST_LIST_RENDER_SIGNATURE", restore)
+        self.assertIn("window.scrollTo(0, saved.top);", restore)
+
+    def test_catalog_requests_start_before_the_page_body_and_are_reused_once(self):
+        html = INDEX_HTML_PATH.read_text(encoding="utf-8")
+        body_start = html.index('<body class="reading-desk">')
+        early_start = html.index("<script>", body_start)
+        early = html[early_start:html.index("</script>", early_start)]
+        self.assertLess(early_start, html.index('<div class="layout">'))
+        self.assertIn("fetch('papers.json')", early)
+        # Same chunk URL scheme as fetchPaperChunk, so the page takes over the early responses.
+        self.assertIn("chunk.path + (chunk.version ? '?v=' + encodeURIComponent(chunk.version) : '')", early)
+        self.assertEqual(html.count("chunk.path + (chunk.version ? '?v=' + encodeURIComponent(chunk.version) : '')"), 2)
+        self.assertIn(r"/^catalog\/papers-\d{3}\.json$/.test(chunk.path)", early)
+        self.assertIn("window.EARLY_CATALOG_REQUESTS = { manifest: manifest, chunks: chunkRequests };", early)
+        take_start = html.index("function takeEarlyCatalogRequest(chunkUrl) {")
+        take = html[take_start:html.index("function fetchPaperChunk(chunk) {", take_start)]
+        self.assertIn("early.manifest = null;", take)
+        self.assertIn("delete early.chunks[chunkUrl];", take)
+        self.assertIn("return (takeEarlyCatalogRequest(url) || fetch(url))", html)
+        self.assertIn("return fetchCatalogManifest()", html)
+
+    def test_catalog_loading_and_error_states_offer_a_way_forward(self):
+        html = INDEX_HTML_PATH.read_text(encoding="utf-8")
+        skeleton = '<div class="desk-skeleton" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></div>'
+        self.assertIn('<div id="sections-container" aria-busy="true">' + skeleton, html)
+        self.assertEqual(html.count(skeleton), 2)
+        style = html[html.index("/* behavior-agent:"):html.index("  </style>", html.index("/* behavior-agent:"))]
+        motion_start = style.index("@media (prefers-reduced-motion: no-preference)")
+        self.assertIn("animation: desk-skeleton-pulse", style[motion_start:style.index("@keyframes desk-skeleton-pulse")])
+        self.assertEqual(style.count("animation: desk-skeleton-pulse"), 1)
+        build_start = html.index("function buildDOM(data) {")
+        build_source = html[build_start:html.index("// ── Search", build_start)]
+        self.assertIn("container.removeAttribute('aria-busy');", build_source)
+        # Text typed before the listeners exist is carried into the URL before filters are restored.
+        self.assertLess(
+            build_source.index("if (pendingQuery) syncSearchQueryToUrl(pendingQuery);"),
+            build_source.index("restoreFiltersFromUrl();"),
+        )
+        catch_start = html.index(".catch(function(err) {")
+        catch_source = html[catch_start:html.index("\n  });", catch_start)]
+        self.assertIn('role="alert"', catch_source)
+        self.assertIn('id="catalog-retry">Retry</button>', catch_source)
+        self.assertIn("addEventListener('click', retryCatalogLoad);", catch_source)
+        retry_start = html.index("function retryCatalogLoad() {")
+        retry = html[retry_start:html.index("function startCatalogLoad() {", retry_start)]
+        self.assertIn("if (CATALOG_BUILD_STARTED) {\n    window.location.reload();", retry)
+        self.assertIn("startCatalogLoad();", retry)
+
+    def test_detail_column_and_filters_leave_focus_where_the_reader_put_it(self):
+        html = INDEX_HTML_PATH.read_text(encoding="utf-8")
+        desk = READING_DESK_JS_PATH.read_text(encoding="utf-8")
+        close_button = html[html.index('class="desk-detail-close"'):]
+        self.assertNotIn("autofocus", close_button[:close_button.index(">")])
+        close_start = desk.index("function closeReadingDeskDetail() {")
+        close_source = desk[close_start:desk.index("\n}\n", close_start)]
+        self.assertLess(close_source.index("setReadingDeskDetailCollapsed(true);"), close_source.index("focusReadingDeskSelectedRow();"))
+        self.assertIn("readingDeskModalOpener = paper.id;", desk)
+        controls_start = html.index("function initFacetFilterControls() {")
+        controls = html[controls_start:html.index("function shouldHandleFacetLinkClick(event) {", controls_start)]
+        self.assertLess(controls.index("toggleFacetFilter(group, value);"), controls.index("if (rerendered) rerendered.focus();"))
+        # List scrolling never pays for the Table view's influence explanations.
+        listener = desk[desk.index("document.addEventListener('scroll', function() {"):]
+        self.assertLess(
+            listener.index("if (!deskLayout.classList.contains('table-view-active')) return;"),
+            listener.index("document.querySelectorAll("),
+        )
+
+    def test_skip_link_and_named_controls_exist(self):
+        html = INDEX_HTML_PATH.read_text(encoding="utf-8")
+        body = html[html.index('<body class="reading-desk">'):]
+        self.assertTrue(body.startswith('<body class="reading-desk">\n<a class="skip-link" id="skip-link" href="#papers-panel">Skip to papers</a>'))
+        self.assertIn("skipLink.textContent = 'Skip to ' + ACTIVE_TOP_LEVEL_TAB;", html)
+        self.assertIn(".skip-link:focus { transform: none; }", html)
+
+    def test_theme_switch_cross_fades_only_when_motion_is_welcome(self):
+        desk = READING_DESK_JS_PATH.read_text(encoding="utf-8")
+        toggle_start = desk.index("function toggleReadingDeskTheme() {")
+        toggle = desk[toggle_start:desk.index("\n}\n", toggle_start)]
+        self.assertIn("window.matchMedia('(prefers-reduced-motion: reduce)').matches", toggle)
+        self.assertIn("typeof document.startViewTransition === 'function' && !reduceMotion", toggle)
+        self.assertIn("localStorage.setItem('loop-models-theme', next);", toggle)
+
+    def test_submit_page_follows_the_reading_desk_theme(self):
+        html = SUBMIT_PAGE_PATH.read_text(encoding="utf-8")
+        head = html[:html.index("</head>")]
+        script = head[head.index("<script>", head.index("</style>")):]
+        self.assertIn("localStorage.getItem('loop-models-theme')", script)
+        # No stored choice leaves the prefers-color-scheme block, and so the OS preference, in charge.
+        self.assertIn("if (choice !== 'dark' && choice !== 'light') return;", script)
+        self.assertIn("rule.media.mediaText = choice === 'dark' ? 'all' : 'not all';", script)
+        self.assertEqual(html.count("@media (prefers-color-scheme: dark)"), 1)
+
+    def test_submission_metadata_is_written_compactly(self):
+        papers = [{"source_path": "papers/a.yaml", **survey_fields()}]
+        blogs = [{"source_path": "blogs/b.yaml", "survey_section": ["understanding/why"]}]
+        with TemporaryDirectory() as tmpdir:
+            output_path = Path(tmpdir) / "submission-meta.json"
+            with patch.object(build, "SUBMISSION_META_OUT", output_path):
+                build.build_submission_metadata(papers, blogs)
+            raw = output_path.read_text(encoding="utf-8")
+        self.assertEqual(raw, json.dumps(build.render_submission_metadata(papers, blogs), ensure_ascii=False, separators=(",", ":")))
+        repo_raw = (REPO_ROOT / "submission-meta.json").read_text(encoding="utf-8")
+        self.assertEqual(repo_raw, json.dumps(json.loads(repo_raw), ensure_ascii=False, separators=(",", ":")))
 
 
 if __name__ == "__main__":

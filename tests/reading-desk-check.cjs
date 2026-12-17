@@ -402,6 +402,11 @@ assert.match(css, /\.reading-desk \.paper-detail \{ width: calc\(100vw - 24px\);
 assert.match(css, /\.reading-desk \.paper-detail \{[^}]*overflow: hidden;/);
 assert.match(css, /#paper-detail-content \{[^}]*display: flex;[^}]*flex-direction: column;[^}]*min-height: 0;/);
 assert.match(css, /\.desk-detail-body \{[^}]*min-height: 0;[^}]*overflow-y: auto;/);
+// The 2026-12 polish block overrides the two rules above: the pane itself is the one scroll container and only the kicker stays pinned.
+const polishCss = css.slice(css.indexOf('Polish (2026-12)'), css.indexOf('/* polish-agent: end */'));
+assert.match(polishCss, /#paper-detail-content \{[^}]*display: block;[^}]*overflow-y: auto;/);
+assert.match(polishCss, /\.desk-detail-kicker \{[^}]*position: sticky;[^}]*top: 0;/);
+assert.match(polishCss, /\.briefing-page \{ max-width: var\(--measure\); \}/);
 rendering.renderReadingDeskDetail(null);
 assert.match(detailContent.innerHTML, /class="desk-detail-header"/);
 assert.match(detailContent.innerHTML, /class="desk-detail-body"/);
