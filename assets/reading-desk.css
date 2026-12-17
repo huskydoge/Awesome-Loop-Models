@@ -6,7 +6,7 @@
   --surface2: #f4f4f0;
   --text: #242724;
   --text-muted: #62665f;
-  --text-dim: #72776f;
+  --text-dim: #686d65;
   --border: #dde1da;
   --accent: #32665c;
   --accent2: #32665c;
@@ -37,6 +37,33 @@
   --scrollbar-thumb: #3e4749;
   --scrollbar-thumb-hover: #657173;
 }
+/* Design tokens (2026-12). Sizes are rem so browser text zoom still applies. */
+:root {
+  /* Type: 8 steps. --text-2xs is for uppercase labels only; --text-xs is the floor for mixed-case text. */
+  --text-2xs: 0.6875rem;                                    /* 11 */
+  --text-xs: 0.75rem;                                       /* 12 */
+  --text-sm: 0.8125rem;                                     /* 13  controls, meta, dates */
+  --text-md: 0.9375rem;                                     /* 15  UI body, row titles, detail copy */
+  --text-lg: clamp(1rem, 0.969rem + 0.124vw, 1.0625rem);    /* 16 → 17  long-form reading */
+  --text-xl: 1.25rem;                                       /* 20  section headings */
+  --text-2xl: clamp(1.5rem, 1.378rem + 0.496vw, 1.75rem);   /* 24 → 28  page and pane titles */
+  --text-3xl: clamp(1.875rem, 1.571rem + 1.239vw, 2.5rem);  /* 30 → 40  article title, hero number */
+  --lh-tight: 1.15; --lh-snug: 1.3; --lh-normal: 1.5; --lh-relaxed: 1.65;
+  --fw-regular: 400; --fw-medium: 500; --fw-semibold: 600; --fw-bold: 700;
+  --track-tight: -0.02em; --track-snug: -0.01em; --track-caps: 0.08em;
+  /* Spacing: 4px base. */
+  --space-1: 4px; --space-2: 8px; --space-3: 12px; --space-4: 16px; --space-5: 20px;
+  --space-6: 24px; --space-8: 32px; --space-10: 40px; --space-12: 48px;
+  /* One inline edge for every pane, and a reading measure in em of the text it caps. */
+  --pane-x: 24px;
+  --measure: 34em;
+  /* Motion: colour feedback, popovers and content, dialogs. */
+  --dur-1: 120ms; --dur-2: 180ms; --dur-3: 220ms;
+  --ease-standard: cubic-bezier(.2, 0, 0, 1);
+  --ease-emphasized: cubic-bezier(.2, .7, .2, 1);
+  --focus-ring: color-mix(in srgb, var(--accent) 85%, transparent);
+}
+/* --pane-x steps to 16px on phones and 32px on wide screens; see the Polish block near the end. */
 .reading-desk, html:has(.reading-desk), body.reading-desk.stats-mode, body.reading-desk.briefing-mode {
   height: 100%; min-height: 0; overflow: hidden;
 }
@@ -424,8 +451,11 @@ body.reading-desk .search-wrap { margin: 0; width: 100%; max-width: none; }
    One sans family everywhere, 8px radii, quiet borders, one accent. */
 :root { --radius: 8px; --radius-sm: 6px; --ring: 0 0 0 3px color-mix(in srgb, var(--accent) 22%, transparent); --shadow-pop: 0 18px 48px #0000002b, 0 2px 6px #00000014; }
 .reading-desk { -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; font-feature-settings: "cv11", "ss01"; }
-.reading-desk :is(h1, h2, h3, h4) { font-family: var(--font-display); letter-spacing: -.015em; }
-.reading-desk :focus-visible { outline: none; box-shadow: var(--ring); border-radius: var(--radius-sm); }
+.reading-desk :is(h1, h2, h3, h4) { font-family: var(--font-display); }
+/* Zero specificity: a default tracking that never overrides a heading's own declared value. */
+:where(.reading-desk) :where(h1, h2, h3, h4) { letter-spacing: var(--track-snug); }
+/* Outline, not box-shadow: it survives forced colours, keeps each control's own radius and is not lost to a control's shadow. */
+.reading-desk :focus-visible { outline: 2px solid var(--focus-ring); outline-offset: 2px; }
 
 /* Sidebar */
 .reading-desk .sidebar, .reading-desk.stats-mode .sidebar, .reading-desk.briefing-mode .sidebar, .reading-desk .table-view-active .sidebar { padding: 22px 14px 16px; }
@@ -511,4 +541,598 @@ html[data-theme="dark"] .paper-row-thumb { background: var(--surface2) linear-gr
   .reading-desk .research-prompt-launch { flex: 1 1 auto; width: auto; }
   .reading-desk .research-prompt-launch-language { display: none; }
   .reading-desk .header-actions a:first-of-type { margin-right: 0; }
+}
+
+/* ───────────────────────── Polish (2026-12) ─────────────────────────
+   Maps the refresh onto the tokens at the top of this file: one type scale, one pane edge, a capped
+   measure, visible focus and selection, touch targets and quiet motion. Later rules win, so this block
+   stays last in the shared part of the file. */
+
+@media (max-width: 768px) { :root { --pane-x: 16px; } }
+@media (min-width: 1600px) { :root { --pane-x: 32px; } }
+
+/* Type scale. Labels: uppercase 11px/600 with one tracking. Mixed-case text never drops below 12px. */
+.reading-desk { line-height: var(--lh-normal); }
+.reading-desk :is(.survey-part-label, .paper-row-header, .desk-detail-kicker, .survey-nav-title, .survey-nav-part, .daily-watch-countdown-label,
+  .briefing-page-eyebrow, .briefing-page-highlights h3, .stats-eyebrow, .stats-section-index, .stats-snapshot-block span, .stats-metric-label, .stats-period-facts dt,
+  .facet-filter-group-title, .papers-table th, .paper-table-detail-label, .research-prompt-launch-language,
+  .research-prompt-kicker, .research-field-label, .research-preview-label, .research-source-state) {
+  font-size: var(--text-2xs); font-weight: var(--fw-semibold); line-height: 1.4; letter-spacing: var(--track-caps); text-transform: uppercase;
+}
+.reading-desk :is(.desk-must-read, .survey-core-badge, .catalog-fit-badge, .filter-sidebar-toggle-meta, .search-count, .survey-nav-count, .survey-nav-section-count, .survey-nav-section-number,
+  .daily-watch-countdown-meta, .desk-footnote, .top-level-link-arrow, .sort-label, .date-filter-label, .date-sep, .facet-filter-chip-label, .facet-filter-chip-count,
+  .filter-sidebar-subtitle, .paper-table-detail-pill, .table-sort-direction-btn, .research-source, .research-copy-status, .research-language-button),
+.reading-desk #papers-panel :is(.resource-group-title, .resource-group-count, .paper-venue),
+.reading-desk #papers-panel[data-card-density="compact"] :is(.paper-chip, .metric-badge, .paper-chip-overflow) { font-size: var(--text-xs); }
+.reading-desk :is(.research-prompt-launch, .research-prompt-launch-label, .header-actions a, .desk-show-details, .desk-open-paper, .desk-axis-list, .desk-detail-meta,
+  .survey-section-title, .survey-section-number, .survey-nav-section-link, .paper-row-date, .facet-filter-hint, .section-filter-note, .facet-filter-toggle,
+  .briefing-page-meta, .briefing-page-footer, .stats-snapshot-block time, .stats-status, .stats-distribution-label, .stats-distribution-value, .stats-period-summary,
+  .papers-table, .paper-table-meta-cell, .research-question, .research-prompt-preview, .research-copy-button),
+.reading-desk .filter-sidebar-toggle-row .filter-sidebar-toggle,
+.reading-desk .filter-sidebar-controls :is(.sort-btn, .date-clear-btn, .date-input),
+.reading-desk #papers-panel .paper-row .paper-meta, .reading-desk .paper-table-links .link-btn { font-size: var(--text-sm); }
+.reading-desk :is(.survey-part-title, .survey-nav-link, .desk-detail-authors, .briefing-page-status, .stats-empty-block, .filter-sidebar-close, .research-prompt-close),
+.reading-desk .sidebar .site-brand h1, .reading-desk .sidebar .top-level-tab, .reading-desk .search-field input, .reading-desk #section-filter,
+.reading-desk #papers-panel .paper-row .paper-title, .reading-desk .desk-detail-section :is(h3, p),
+.reading-desk .desk-discussion :is(.community-comment-item, .desk-discussion-empty),
+.reading-desk :is(.stats-chart-heading, .stats-card-header) p, .reading-desk #no-results p { font-size: var(--text-md); }
+.reading-desk :is(.briefing-page, .briefing-page-summary, .stats-scope, .daily-watch-countdown-value),
+.reading-desk .briefing-page-body :is(h4, h5, h6) { font-size: var(--text-lg); }
+.reading-desk :is(.survey-chapter-number, .survey-chapter-title, .filter-sidebar-title, .survey-nav-close, .stats-period-facts dd),
+.reading-desk :is(.stats-chart-heading, .stats-card-header) h3, .reading-desk .briefing-page-body h3, .reading-desk .desk-detail-close { font-size: var(--text-xl); }
+/* Sibling page titles share one size; article and dashboard headlines share the next. */
+.reading-desk :is(.desk-page-heading h2, .graph-header h2, .briefing-page-body h2, .stats-metric-value, .research-prompt-title) { font-size: var(--text-2xl); line-height: var(--lh-tight); letter-spacing: var(--track-tight); }
+.reading-desk :is(.briefing-page-title, .stats-dashboard-header h2, .stats-metric-hero .stats-metric-value) { font-size: var(--text-3xl); line-height: var(--lh-tight); letter-spacing: var(--track-tight); }
+.reading-desk .stats-period-facts dd small { font-size: var(--text-sm); }
+.reading-desk .briefing-page-body code { font-size: .875em; }
+/* The detail title follows its own pane, which the divider resizes, not the viewport. */
+#paper-detail-title { font-size: var(--text-2xl); font-size: clamp(1.5rem, 4.4cqi, 1.75rem); line-height: 1.2; letter-spacing: var(--track-tight); }
+/* Weights stay on 400/500/600/700 so static system faces render what is declared. */
+.reading-desk :is(.daily-watch-countdown-value, .desk-detail-section h3, .survey-part-title, .research-language-button) { font-weight: var(--fw-semibold); }
+.reading-desk :is(.research-copy-button, .table-sort-direction-btn) { font-weight: var(--fw-bold); }
+.reading-desk :is(.paper-row-header, .survey-part-label) { font-weight: var(--fw-semibold); }
+.reading-desk :is(.briefing-page, .desk-detail-section p) { line-height: var(--lh-relaxed); }
+.reading-desk .filter-sidebar-title { text-transform: none; letter-spacing: var(--track-snug); line-height: var(--lh-snug); color: var(--text); }
+.reading-desk .research-prompt-launch-label { line-height: var(--lh-snug); }
+
+/* One inline edge per pane: the toolbar, list headings, row thumbnails and the table all start on --pane-x. */
+.reading-desk .catalog-toolbar-shell { padding: 0 var(--pane-x); }
+.reading-desk .header-inner { max-width: none; margin: 0; }
+body.reading-desk .search-wrap { max-width: 40rem; }
+.reading-desk .papers-only-tools, .reading-desk:not(.stats-mode):not(.briefing-mode) .papers-only-tools { gap: var(--space-3) var(--space-5); padding: var(--space-6) 0 var(--space-4); align-items: center; }
+.survey-part-header, .survey-chapter-header, .survey-section-header { padding-left: var(--pane-x); padding-right: var(--pane-x); }
+.reading-desk .survey-part-header { padding-top: var(--space-6); }
+.reading-desk #papers-panel .resource-group-header { padding-left: var(--pane-x); padding-right: var(--pane-x); }
+.reading-desk #papers-panel .paper-card.paper-row { padding: var(--space-3); margin: 2px calc(var(--pane-x) - var(--space-3)); }
+.paper-row-header { padding: var(--space-3) var(--pane-x) var(--space-1); }
+.reading-desk .table-view-shell { padding: var(--space-4) var(--pane-x); }
+.reading-desk.stats-mode .stats-panel, .reading-desk.stats-mode .graph-panel, .reading-desk.briefing-mode .briefing-panel { padding: var(--space-8) var(--pane-x); }
+@media (max-width: 768px) {
+  .reading-desk.stats-mode .stats-panel, .reading-desk.stats-mode .graph-panel, .reading-desk.briefing-mode .briefing-panel { padding: var(--space-6) var(--pane-x) var(--space-8); }
+}
+
+/* Reading measure: about 70 characters for running text, whatever the pane or screen width. */
+.briefing-page { max-width: var(--measure); }
+.reading-desk :is(.stats-scope, .stats-period-summary, .facet-filter-hint, .section-filter-note, .desk-detail-authors, .desk-detail-section p, .desk-discussion .community-comments-list) { max-width: var(--measure); }
+.briefing-page-header { padding-bottom: var(--space-6); margin-bottom: var(--space-6); }
+.briefing-page-highlights { margin-bottom: var(--space-8); padding: var(--space-5) var(--space-6); }
+.briefing-page-body h2 { padding-top: var(--space-5); }
+.briefing-page-body :is(p, ul, ol, blockquote, pre) { margin-bottom: var(--space-4); }
+
+/* Detail pane: one scroll container. Only the kicker bar stays pinned (the close button sits on it),
+   so the title, thumbnail and "Open paper" can never be cut off by a short viewport.
+   The scroller is no longer recreated on each render, so renderReadingDeskDetail() has to reset
+   #paper-detail-content.scrollTop when the selected paper changes. */
+.reading-desk .paper-detail { --desk-detail-padding: calc(var(--pane-x) + 8px); --desk-detail-top: var(--space-8); }
+#paper-detail-content {
+  display: block; overflow-x: hidden; overflow-y: auto; overscroll-behavior: contain; scrollbar-width: thin; scrollbar-gutter: stable;
+  /* The end padding grows on very wide panes so the content column stops at 46rem. */
+  padding: 0 max(var(--desk-detail-padding), calc(100% - 46rem - var(--desk-detail-padding))) var(--desk-detail-padding) var(--desk-detail-padding);
+  container: desk-detail / inline-size;
+}
+.desk-detail-header { display: contents; max-height: none; overflow: visible; }
+.desk-detail-body { overflow: visible; padding: 0; scrollbar-gutter: auto; }
+.desk-detail-kicker {
+  position: sticky; top: 0; z-index: 2; margin: 0 0 var(--space-3); padding: 18px 44px 10px 0; background: var(--surface);
+  /* Full-bleed background without negative margins: paint outwards, then clip to the bar's own height. */
+  box-shadow: 0 0 0 100vmax var(--surface); clip-path: inset(0 -100vmax);
+}
+.desk-detail-close { z-index: 3; }
+#paper-detail-title { margin: 0 0 var(--space-3); }
+.desk-detail-authors { margin: 0 0 var(--space-3); line-height: var(--lh-normal); }
+.desk-primary-actions { gap: var(--space-2); margin: var(--space-6) 0; }
+.desk-detail-section { padding: var(--space-6) 0; }
+.desk-detail-section h3 { margin-bottom: var(--space-3); }
+.desk-detail-visual { margin: 0 0 var(--space-4) var(--space-5); }
+.desk-detail-header > #paper-detail-title:first-child { margin-top: var(--desk-detail-top); padding-right: 36px; }
+
+/* Toolbar: the controls row answers to the list pane's width (the divider resizes it), never wraps,
+   and drops secondary labels as it narrows. The row is the container only on the desktop layout:
+   older engines trap position: fixed inside a container, and the phone Contents sheet is fixed. */
+.reading-desk .filter-sidebar-toggle-row { position: relative; flex-wrap: nowrap; gap: var(--space-2); justify-content: flex-start; }
+.reading-desk .filter-sidebar-toggle-row > * { flex: 0 0 auto; }
+.reading-desk .desk-sort, .reading-desk .desk-view { white-space: nowrap; }
+.reading-desk #search { border-radius: var(--radius); text-overflow: ellipsis; }
+@media (min-width: 769px) {
+  .reading-desk .filter-sidebar-toggle-row { container: desk-tools / inline-size; }
+  @container desk-tools (max-width: 520px) {
+    .reading-desk .filter-sidebar-toggle-meta { display: none; }
+  }
+  @container desk-tools (max-width: 430px) {
+    .reading-desk .toc-toggle { width: 34px; padding: 0; justify-content: center; }
+    .reading-desk .toc-toggle span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+    .reading-desk .desk-sort { font-size: 0; gap: 0; }
+    .reading-desk .desk-sort select { max-width: 9.5em; }
+  }
+}
+@media (max-width: 768px) {
+  .reading-desk .filter-sidebar-toggle-row { gap: var(--space-2); }
+  .reading-desk .desk-sort select { max-width: 9.5em; }
+}
+@media (max-width: 480px) {
+  .reading-desk .desk-sort { font-size: 0; gap: 0; }
+}
+@media (min-width: 481px) and (max-width: 768px) {
+  .reading-desk .papers-only-tools, .reading-desk:not(.stats-mode):not(.briefing-mode) .papers-only-tools { grid-template-columns: auto minmax(0, 1fr); }
+}
+
+/* Contents popover: anchored to the controls row and never wider than it, so it cannot widen or
+   scroll the list pane, and never taller than the space under the toolbar. */
+@media (min-width: 769px) {
+  .reading-desk .toc-float { position: static; }
+  .reading-desk .survey-nav { left: 0; z-index: 40; width: min(400px, 100%); max-height: min(680px, calc(100vh - 190px)); max-height: min(680px, calc(100dvh - 190px)); }
+}
+@media (max-width: 768px) {
+  .survey-nav { max-height: 75vh; max-height: 75dvh; padding-bottom: max(10px, env(safe-area-inset-bottom)); }
+}
+
+/* Filters panel: above the pane divider while open, and opening it no longer removes the controls
+   row or the watch card, so nothing behind it shifts. */
+body.reading-desk.filter-sidebar-open .catalog-toolbar-shell { z-index: 110; }
+body.reading-desk.filter-sidebar-open .filter-sidebar-toggle-row { display: flex; visibility: hidden; }
+body.reading-desk.filter-sidebar-open .daily-status-row { display: flex; }
+.reading-desk .filter-sidebar { scrollbar-width: thin; overscroll-behavior: contain; padding: var(--space-5); }
+.reading-desk .filter-sidebar-controls { gap: var(--space-4); align-items: stretch; }
+.reading-desk .filter-sidebar-controls > div { justify-content: flex-start; }
+.reading-desk .filter-sidebar-close:hover { background: var(--card-hover); color: var(--text); }
+
+/* Table view: text sized like its neighbours, numbers right-aligned, badges that do not break mid-word,
+   and (on the desktop layout) one scroller for both axes so the column headers stay in view. */
+.reading-desk .papers-table { min-width: 1040px; line-height: var(--lh-normal); }
+.reading-desk .papers-table :is(th, td) { padding: 10px var(--space-3); }
+.reading-desk .papers-table th { color: var(--text-muted); }
+.reading-desk .papers-table :is(th, td):nth-child(n+7) { text-align: right; }
+.reading-desk .papers-table th:nth-child(n+7) .table-sort-header { justify-content: flex-end; }
+.reading-desk .paper-table-number .metric-influence { width: fit-content; margin-left: auto; }
+.reading-desk #papers-panel .papers-table .paper-venue { display: inline-block; margin-top: 0; padding: 2px 8px; white-space: normal; overflow-wrap: break-word; }
+.reading-desk .papers-table :is(.paper-section-badge, .paper-chip) { overflow-wrap: break-word; }
+.reading-desk .table-view-shell { border: 0; border-radius: 0; background: transparent; }
+.reading-desk .papers-table :is(th, td):first-child { padding-left: 0; }
+.reading-desk .papers-table :is(th, td):last-child { padding-right: 0; }
+.reading-desk .paper-table-meta-cell { min-width: 176px; }
+.reading-desk #papers-panel[data-card-density="compact"] .papers-table :is(.paper-chip, .metric-badge) { padding: 2px 8px; line-height: var(--lh-snug); }
+.reading-desk .paper-table-links-cell { min-width: 196px; }
+.reading-desk .paper-table-title-cell { min-width: 280px; }
+.reading-desk .table-sort-direction-btn[data-direction="none"] { opacity: 1; }
+.reading-desk .table-sort-direction-btn:hover, .reading-desk .paper-table-row.is-expanded { background: var(--card-hover); }
+.reading-desk .table-sort-btn, .reading-desk .table-sort-direction-btn { min-width: 24px; min-height: 24px; }
+.reading-desk .top-level-link-arrow { opacity: 1; color: var(--text-dim); }
+@media (min-width: 769px) {
+  .reading-desk .layout.table-view-active main { display: flex; flex-direction: column; overflow: hidden; }
+  .reading-desk .layout.table-view-active #papers-panel:not([hidden]) { display: flex; flex-direction: column; flex: 1 1 auto; min-height: 0; }
+  .reading-desk .layout.table-view-active .table-view-shell:not([hidden]) { display: flex; flex-direction: column; flex: 1 1 auto; min-height: 0; padding-bottom: 0; }
+  .reading-desk .layout.table-view-active .table-view-scroll { flex: 1 1 auto; min-height: 0; overflow: auto; overscroll-behavior: contain; scrollbar-width: thin; }
+  .reading-desk .layout.table-view-active .papers-table th { position: sticky; top: 0; z-index: 2; box-shadow: 0 1px 0 var(--border); }
+}
+
+/* Stats: the summary rail follows the panel's width (the rail beside it is resizable). */
+.reading-desk .stats-panel { container: stats / inline-size; }
+.reading-desk .stats-metric-value { white-space: nowrap; }
+@container stats (max-width: 1000px) {
+  .stats-metric-rail { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .stats-metric:nth-child(odd) { border-left: 0; }
+  .stats-metric:nth-child(n + 3) { border-top: 1px solid var(--stats-card-border); }
+}
+@container stats (max-width: 420px) {
+  .reading-desk .stats-metric, .reading-desk .stats-metric:first-child { padding: var(--space-4) var(--space-3); }
+  .reading-desk .stats-metric-value:not(.stats-metric-hero .stats-metric-value) { font-size: var(--text-xl); }
+}
+
+/* Short viewports (Windows at 125–150 % scaling, small laptop windows): the watch card yields so the
+   rail's actions and the theme toggle stay in view. */
+@media (min-width: 769px) and (max-height: 640px) {
+  .reading-desk .sidebar, .reading-desk.stats-mode .sidebar, .reading-desk.briefing-mode .sidebar, .reading-desk .table-view-active .sidebar { padding-top: var(--space-3); padding-bottom: var(--space-2); }
+  .reading-desk .site-brand { margin-bottom: var(--space-3); }
+  .reading-desk .sidebar .top-level-tabs { margin-bottom: var(--space-2); }
+  .reading-desk .sidebar .top-level-tab { min-height: 34px; padding-block: 6px; }
+  .reading-desk .desk-watch { display: none; }
+  .reading-desk .desk-sidebar-bottom { position: sticky; bottom: calc(-1 * var(--space-2)); padding-bottom: var(--space-2); background: var(--surface2); }
+  .reading-desk .papers-only-tools, .reading-desk:not(.stats-mode):not(.briefing-mode) .papers-only-tools { padding: var(--space-3) 0; gap: var(--space-2) var(--space-4); }
+}
+
+/* Safe areas (notch, home indicator) with viewport-fit=cover; every inset is 0 elsewhere. */
+@supports (padding: max(0px, env(safe-area-inset-left))) {
+  @media (min-width: 769px) {
+    .reading-desk .sidebar, .reading-desk.stats-mode .sidebar, .reading-desk.briefing-mode .sidebar, .reading-desk .table-view-active .sidebar { padding-left: max(14px, env(safe-area-inset-left)); padding-bottom: max(16px, env(safe-area-inset-bottom)); }
+    .reading-desk main { padding-bottom: env(safe-area-inset-bottom); }
+    .reading-desk .layout.desk-detail-collapsed main, .reading-desk.stats-mode main, .reading-desk.briefing-mode main, .reading-desk .layout.table-view-active main { padding-right: env(safe-area-inset-right); }
+    .reading-desk .paper-detail { padding-right: env(safe-area-inset-right); padding-bottom: env(safe-area-inset-bottom); }
+  }
+  @media (max-width: 768px) {
+    .reading-desk .layout { padding-left: env(safe-area-inset-left); padding-right: env(safe-area-inset-right); }
+    .reading-desk footer { padding-bottom: max(16px, env(safe-area-inset-bottom)); }
+    .reading-desk .paper-detail { padding-bottom: env(safe-area-inset-bottom); }
+  }
+}
+
+/* Dynamic viewport height where a full-height box could sit under mobile browser chrome; engines
+   without dvh keep the 100vh values declared in index.html. */
+.research-prompt-dialog, .research-prompt-frame { max-height: min(780px, calc(100dvh - 30px)); }
+@media (max-width: 720px) { .research-prompt-dialog, .research-prompt-frame { max-height: calc(100dvh - 18px); } }
+
+/* Focus: one 2px outline everywhere (the default rule is in the refresh block above). These are the
+   controls whose own rules removed the outline or drew a low-contrast shadow instead. */
+.reading-desk #search:focus-visible { outline: 2px solid var(--focus-ring); outline-offset: 1px; border-color: var(--accent); box-shadow: none; }
+.reading-desk .search-field:focus-within { box-shadow: none; }
+.reading-desk :is(.date-input, .research-question, #section-filter):focus-visible { outline: 2px solid var(--focus-ring); outline-offset: 1px; box-shadow: none; }
+.reading-desk .paper-table-row:focus-visible { outline: 2px solid var(--focus-ring); outline-offset: -2px; box-shadow: none; }
+.reading-desk .paper-table-disclosure:focus-visible { outline-color: var(--focus-ring); }
+.reading-desk .desk-detail-close:focus-visible { outline: 2px solid var(--focus-ring); outline-offset: 2px; box-shadow: none; }
+.research-prompt-dialog :focus-visible { outline-color: #77dfa6; }
+
+/* Selection: a 3px accent bar on the row's leading edge, so the selected paper does not depend on a
+   1.1:1 background tint. Forced colours get a system-colour outline. */
+.reading-desk #papers-panel .paper-card.paper-row::before {
+  content: ''; position: absolute; left: 0; top: 10px; bottom: 10px; width: 3px; border-radius: 2px; background: var(--accent);
+  opacity: 0; transform: scaleY(.4); transition: opacity var(--dur-1) var(--ease-standard), transform var(--dur-2) var(--ease-emphasized);
+}
+.reading-desk #papers-panel .paper-card.paper-row.is-selected::before { opacity: 1; transform: none; }
+.reading-desk .graph-list-item.is-selected { box-shadow: inset 3px 0 var(--accent); }
+@media (forced-colors: active) {
+  .reading-desk #papers-panel .paper-card.paper-row.is-selected, .reading-desk .graph-list-item.is-selected { outline: 2px solid Highlight; outline-offset: -2px; }
+  .reading-desk .sidebar .top-level-tab.active { outline: 1px solid Highlight; }
+}
+
+/* Pressed feedback, and hover only where a pointer can hover (touch keeps no stuck hover fill). */
+.reading-desk { -webkit-tap-highlight-color: transparent; }
+.reading-desk #papers-panel .paper-card.paper-row { transition: background-color var(--dur-1) var(--ease-standard); }
+.reading-desk #papers-panel .paper-card.paper-row:active:not(:has(a:active, .link-btn:active)) { background: color-mix(in srgb, var(--accent) 9%, var(--card-hover)); }
+.reading-desk .paper-table-row:active { background: color-mix(in srgb, var(--accent) 9%, var(--card-hover)); }
+.reading-desk :is(.top-level-tab, .filter-sidebar-toggle, .toc-toggle, .desk-show-details, .link-btn, .desk-open-paper, .desk-graph-link, .graph-action, .sort-btn, .date-clear-btn,
+  .facet-filter-chip, .desk-detail-close, .survey-nav-close, .filter-sidebar-close, .desk-theme button, .research-prompt-launch, .header-actions a,
+  .stats-range-button, .stats-direction-tabs button, .research-copy-button, .research-language-button):active { transform: scale(.97); }
+.reading-desk .desk-open-paper:active, .reading-desk .graph-action-primary:active { filter: brightness(.94); }
+.reading-desk a.paper-chip:hover, .reading-desk .facet-filter-chip:hover { transform: none; }
+.reading-desk .link-btn:hover { opacity: 1; }
+@media (hover: none) {
+  .reading-desk #papers-panel .paper-card.paper-row:hover:not(.is-selected):not(:active) { background: transparent; }
+  .reading-desk .sidebar .top-level-tab:hover:not(.active) { background: transparent; color: var(--text-muted); }
+  .reading-desk :is(.filter-sidebar-toggle, .toc-toggle):hover { background: var(--surface); }
+  .reading-desk .paper-table-row:hover:not(:active):not(.is-expanded) { background: transparent; }
+}
+
+/* Touch: 44px targets and 16px form text (iOS zooms the page on focus below 16px). Keyed on the
+   pointer, so mouse layouts keep their density. Keep this the last size rule. */
+@media (pointer: coarse) {
+  .reading-desk .sidebar .top-level-tab, .reading-desk .research-prompt-launch, .reading-desk .header-actions a,
+  .reading-desk .filter-sidebar-toggle-row .filter-sidebar-toggle, .reading-desk .toc-toggle, .reading-desk .desk-sort select, .reading-desk .desk-view select, .reading-desk .desk-show-details,
+  .reading-desk .filter-sidebar-controls :is(.sort-btn, .date-clear-btn, .date-input), .reading-desk #section-filter, .reading-desk .facet-filter-chip,
+  .reading-desk .filter-sidebar-facet-shell .facet-filter-toggle, .reading-desk .paper-detail .link-btn, .reading-desk .desk-open-paper, .reading-desk .desk-graph-link,
+  .reading-desk .stats-range-button, .reading-desk .stats-direction-tabs button, .reading-desk .survey-nav-link, .reading-desk .survey-nav-section-link,
+  .reading-desk .research-copy-button, .reading-desk .research-language-button { min-height: 44px; }
+  .reading-desk .desk-theme button, .reading-desk .desk-detail-close, .reading-desk .survey-nav-close, .reading-desk .filter-sidebar-close, .reading-desk .research-prompt-close { width: 44px; height: 44px; }
+  .reading-desk .table-sort-btn, .reading-desk .table-sort-direction-btn { min-width: 44px; min-height: 44px; }
+  .reading-desk :is(.survey-nav-link, .survey-nav-section-link) { align-items: center; }
+  .reading-desk .filter-sidebar-controls :is(.sort-btn, .date-clear-btn), .reading-desk .facet-filter-chip { padding-inline: 14px; }
+  .reading-desk .paper-detail .paper-chip, .reading-desk .paper-section-badge { min-height: 36px; align-items: center; }
+  .reading-desk .filter-sidebar-close { flex: 0 0 44px; }
+  .reading-desk .desk-sort select { max-width: 10.5em; }
+  .reading-desk .toc-toggle { min-width: 44px; }
+  .reading-desk #search { min-height: 44px; }
+  .reading-desk .desk-detail-close { top: 6px; right: 8px; }
+  .reading-desk .desk-divider::before { inset: 0 -12px; }
+  .reading-desk :is(input:not([type="checkbox"], [type="radio"]), select, textarea),
+  .reading-desk #search, .reading-desk #section-filter, .reading-desk .desk-sort select, .reading-desk .desk-view select,
+  .reading-desk .filter-sidebar-controls .date-input { font-size: max(16px, 1em); }
+}
+@media (pointer: coarse) and (max-width: 480px) {
+  .reading-desk .toc-toggle { width: 44px; padding: 0; justify-content: center; }
+  .reading-desk .toc-toggle span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+  .reading-desk .desk-sort select { max-width: 8.5em; }
+}
+
+/* Motion. Entrances and exits use @starting-style and transition-behavior: allow-discrete; engines
+   without them (Safari 16, Firefox ESR) show and hide instantly, exactly as before. */
+/* Registered as non-inherited so dragging the divider restyles the grid, not every row under it. */
+@property --desk-list-fr { syntax: "*"; inherits: false; }
+@property --desk-detail-fr { syntax: "*"; inherits: false; }
+.reading-desk :is(.top-level-tab, .filter-sidebar-toggle, .toc-toggle, .link-btn, .sort-btn, .date-clear-btn, .desk-theme button, .desk-detail-close, .research-prompt-launch, .header-actions a) {
+  transition: color var(--dur-1) var(--ease-standard), background-color var(--dur-1) var(--ease-standard), border-color var(--dur-1) var(--ease-standard);
+}
+.reading-desk .filter-sidebar {
+  transition: opacity var(--dur-2) var(--ease-standard), transform var(--dur-2) var(--ease-emphasized), display var(--dur-2);
+  transition-behavior: allow-discrete; transform-origin: 10% 0;
+}
+.reading-desk .filter-sidebar[hidden] { opacity: 0; transform: translateY(-6px); pointer-events: none; }
+@starting-style { .reading-desk .filter-sidebar:not([hidden]) { opacity: 0; transform: translateY(-6px); } }
+.survey-nav {
+  transition: opacity var(--dur-2) var(--ease-standard), transform var(--dur-2) var(--ease-emphasized), display var(--dur-2);
+  transition-behavior: allow-discrete;
+}
+.toc-float:not(.is-open) .survey-nav { opacity: 0; transform: translateY(-4px); pointer-events: none; }
+@starting-style { .toc-float.is-open .survey-nav { opacity: 0; transform: translateY(-4px); } }
+@media (max-width: 768px) {
+  .toc-float:not(.is-open) .survey-nav { transform: translateY(8px); }
+  @starting-style { .toc-float.is-open .survey-nav { transform: translateY(8px); } }
+}
+/* Docked detail pane: entrance only (its grid column disappears on close, so there is nothing to fade in). */
+.reading-desk .paper-detail { transition: opacity var(--dur-2) var(--ease-standard), transform var(--dur-3) var(--ease-emphasized); }
+@starting-style { .reading-desk .paper-detail[open] { opacity: 0; transform: translateY(6px); } }
+@media (max-width: 1119px) {
+  /* Modal detail: fades and rises in, and fades out together with its backdrop. */
+  .reading-desk .paper-detail {
+    opacity: 0; transform: translateY(8px);
+    transition: opacity var(--dur-2) var(--ease-standard), transform var(--dur-3) var(--ease-emphasized), overlay var(--dur-2), display var(--dur-2);
+    transition-behavior: allow-discrete;
+  }
+  .reading-desk .paper-detail[open] { opacity: 1; transform: none; }
+  @starting-style { .reading-desk .paper-detail[open] { opacity: 0; transform: translateY(8px); } }
+  .paper-detail::backdrop { background: #10181700; transition: background-color var(--dur-2) var(--ease-standard), overlay var(--dur-2), display var(--dur-2); transition-behavior: allow-discrete; }
+  .paper-detail[open]::backdrop { background: #10181788; }
+  @starting-style { .paper-detail[open]::backdrop { background: #10181700; } }
+}
+/* Toolbar lifts off the list once it scrolls: driven by the scroll position, no listener. */
+@supports (animation-timeline: scroll()) {
+  @media (min-width: 769px) {
+    @keyframes desk-toolbar-shadow { to { box-shadow: 0 8px 18px -14px var(--desk-toolbar-shadow, #00000040); } }
+    .reading-desk .catalog-toolbar-shell { animation: desk-toolbar-shadow linear both; animation-timeline: scroll(nearest block); animation-range: 0 56px; }
+  }
+}
+html[data-theme="dark"] .reading-desk { --desk-toolbar-shadow: #000000b3; }
+@media (prefers-reduced-motion: reduce) {
+  .reading-desk *, .reading-desk *::before, .reading-desk *::after, .reading-desk ::backdrop {
+    animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; scroll-behavior: auto !important;
+  }
+  .reading-desk :is(.top-level-tab, .filter-sidebar-toggle, .toc-toggle, .link-btn, .desk-open-paper, .sort-btn, .facet-filter-chip, .desk-detail-close, .desk-theme button):active { transform: none; }
+}
+
+/* Dark theme: white page thumbnails are dimmed so they do not glare against the dark surface. */
+html[data-theme="dark"] :is(.paper-row-thumb img, .desk-card-preview img) { filter: brightness(.82) contrast(1.05); }
+html[data-theme="dark"] .desk-card-preview { background: #d9dcdc; border-color: var(--border); }
+html[data-theme="dark"] .paper-detail[open]::backdrop { background: #000000a6; }
+.reading-desk .stats-metric { border-radius: 0; }
+/* polish-agent: end */
+
+/* ===== phone-shell prototype: owned by the shell agent. Other rules go ABOVE this line. ===== */
+/* Trial shells picked by ?shell=a|b (html.shell-a / html.shell-b). Every rule below is scoped to those classes.
+   phone     (max-width: 559px), (max-width: 640px) and (min-height: 501px)   A: top bar + bottom tab bar   B: top bar + tab strip
+   landscape (min-width: 560px) and (max-width: 960px) and (max-height: 500px)  one 44px bar holding brand, tabs and actions
+   tablet    641-1119px otherwise                                              64px icon rail
+   >= 1120px is the current desktop layout in both shells. */
+
+/* ── Shared by every shell layout below 1120px ── */
+@media (max-width: 1119px) {
+  html:is(.shell-a, .shell-b) { --shell-bar: 48px; --shell-strip: 0px; --shell-row: 52px; --shell-tabbar: 56px; --shell-hover: color-mix(in srgb, var(--text) 5%, transparent); }
+  /* Bars share the list's inline edge (--pane-x, owned by the pane rules above). */
+  html:is(.shell-a, .shell-b) body.reading-desk { --shell-gutter: var(--pane-x, 16px); }
+  html:is(.shell-a, .shell-b) .reading-desk .desk-footnote,
+  html:is(.shell-a, .shell-b) .reading-desk .desk-sidebar-divider,
+  html:is(.shell-a, .shell-b) .reading-desk .header-actions > :is(.research-prompt-launch, a),
+  html:is(.shell-a, .shell-b) .reading-desk .sidebar > .desk-watch { display: none; }
+  html:is(.shell-a, .shell-b) .reading-desk .top-level-tablist { display: contents; }
+
+  /* Icon buttons: theme toggle and the overflow ("more") toggle */
+  html:is(.shell-a, .shell-b) .reading-desk .desk-theme { margin: 0; }
+  html:is(.shell-a, .shell-b) .reading-desk .desk-theme button,
+  html:is(.shell-a, .shell-b) .reading-desk .shell-more { display: inline-grid; place-items: center; flex: 0 0 44px; width: 44px; height: 44px; padding: 0; border: 0; border-radius: var(--radius); background: transparent; color: var(--text-muted); cursor: pointer; -webkit-tap-highlight-color: transparent; }
+  html:is(.shell-a, .shell-b) .reading-desk .desk-theme button svg,
+  html:is(.shell-a, .shell-b) .reading-desk .shell-more svg { width: 20px; height: 20px; }
+  html:is(.shell-a, .shell-b) .reading-desk .desk-theme button:hover { border: 0; background: transparent; color: var(--text-muted); }
+  html:is(.shell-a, .shell-b) .reading-desk .shell-more[aria-expanded="true"] { background: color-mix(in srgb, var(--text) 7%, transparent); color: var(--text); }
+
+  /* Overflow menu: Research prompt, GitHub, Submit, Atlas and the countdown card */
+  html:is(.shell-a, .shell-b) .shell-menu { position: fixed; z-index: 70; top: calc(var(--shell-bar) + env(safe-area-inset-top, 0px) + 6px); right: 8px; width: 272px; max-width: calc(100vw - 16px); max-height: calc(100dvh - var(--shell-bar) - 24px); overflow-y: auto; padding: 6px; border: 1px solid var(--border); border-radius: 12px; background: var(--surface); box-shadow: 0 12px 32px #0000001c, 0 1px 3px #0000000f; font-family: var(--font-body); }
+  html:is(.shell-a, .shell-b) .shell-menu[hidden] { display: none; }
+  html:is(.shell-a, .shell-b) .shell-menu-item { display: grid; grid-template-columns: 20px minmax(0, 1fr) auto; align-items: center; gap: 12px; width: 100%; min-height: 44px; padding: 0 10px; border: 0; border-radius: var(--radius); background: transparent; color: var(--text); font: 500 14.5px/1.2 var(--font-body); text-align: left; text-decoration: none; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+  html:is(.shell-a, .shell-b) .shell-menu-item svg { justify-self: center; width: 18px; height: 18px; color: var(--text-muted); }
+  html:is(.shell-a, .shell-b) .shell-menu-item small { font-size: 11.5px; font-weight: 400; color: var(--text-dim); }
+  html:is(.shell-a, .shell-b) .shell-menu-item:active { background: var(--shell-hover); }
+  html:is(.shell-a, .shell-b) .shell-menu-watch { margin: 6px 0 0; padding: 12px 10px 8px; border-top: 1px solid var(--border); }
+  html:is(.shell-a, .shell-b) .shell-menu-watch:empty { display: none; }
+  html:is(.shell-a, .shell-b) .reading-desk .shell-menu .desk-watch { display: block; margin: 0; padding: 0; }
+  html:is(.shell-a, .shell-b) .reading-desk .shell-menu .daily-watch-countdown { padding: 0; border: 0; border-radius: 0; background: transparent; }
+
+  /* Back to top */
+  html:is(.shell-a, .shell-b) .shell-top { position: fixed; right: 16px; bottom: calc(12px + env(safe-area-inset-bottom, 0px)); z-index: 45; display: grid; place-items: center; width: 40px; height: 40px; padding: 0; border: 1px solid var(--border); border-radius: 10px; background: var(--surface); color: var(--text-muted); box-shadow: 0 4px 14px #00000012; opacity: 0; visibility: hidden; transform: translateY(6px); transition: opacity .18s, transform .18s, visibility 0s .18s; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+  html:is(.shell-a, .shell-b) .shell-top svg { width: 18px; height: 18px; }
+  html:is(.shell-a, .shell-b) .shell-top.is-visible { opacity: 1; visibility: visible; transform: none; transition-delay: 0s; }
+
+  /* One non-wrapping control row: search, Filters, Contents, Sort (View where there is room) */
+  html:is(.shell-a, .shell-b) .reading-desk .header-inner { max-width: none; }
+  html:is(.shell-a, .shell-b) .reading-desk .papers-only-tools,
+  html:is(.shell-a, .shell-b) .reading-desk:not(.stats-mode):not(.briefing-mode) .papers-only-tools { display: flex; flex-direction: row; flex-wrap: nowrap; align-items: center; gap: 8px; padding: 6px 0; }
+  html:is(.shell-a, .shell-b) .reading-desk .desk-page-heading { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+  html:is(.shell-a, .shell-b) body.reading-desk .search-wrap { flex: 1 1 0; width: auto; min-width: 0; }
+  html:is(.shell-a, .shell-b) .reading-desk #search { height: 40px; min-height: 40px; padding: 0 84px 0 38px; }
+  html:is(.shell-a, .shell-b) .reading-desk #search::placeholder { color: transparent; }
+  html:is(.shell-a, .shell-b) .reading-desk .search-field:has(#search:placeholder-shown)::after { content: 'Search'; position: absolute; left: 39px; top: 0; line-height: 40px; font-size: 14.5px; color: var(--text-dim); pointer-events: none; }
+  html:is(.shell-a, .shell-b) .reading-desk .filter-sidebar-toggle-row,
+  html:is(.shell-a, .shell-b) body.reading-desk.filter-sidebar-open .filter-sidebar-toggle-row { display: flex; flex: 0 0 auto; flex-wrap: nowrap; align-items: center; gap: 8px; width: auto; margin: 0; container-type: normal; }
+  html:is(.shell-a, .shell-b) .reading-desk .filter-sidebar-toggle-row .filter-sidebar-toggle,
+  html:is(.shell-a, .shell-b) .reading-desk .toc-toggle { height: 40px; min-height: 40px; box-shadow: none; }
+  html:is(.shell-a, .shell-b) .reading-desk .filter-sidebar-toggle-meta,
+  html:is(.shell-a, .shell-b) .reading-desk .desk-show-details { display: none; }
+  html:is(.shell-a, .shell-b) .reading-desk .desk-sort { margin-left: 4px; }
+  html:is(.shell-a, .shell-b) .reading-desk :is(.desk-sort, .desk-view) select { max-width: none; }
+  html:is(.shell-a, .shell-b) .reading-desk .filter-sidebar-toggle[aria-expanded="true"],
+  html:is(.shell-a, .shell-b) .reading-desk .toc-float.is-open .toc-toggle { border-color: color-mix(in srgb, var(--accent) 45%, var(--border)); background: var(--desk-selected); color: var(--accent); }
+
+  /* Overlays opened from the control row must sit above the shell bars. */
+  html:is(.shell-a, .shell-b) body.filter-sidebar-open .catalog-toolbar-shell,
+  html:is(.shell-a, .shell-b) .reading-desk .catalog-toolbar-shell:has(.toc-float.is-open) { z-index: 110; }
+}
+@media (max-width: 1119px) and (hover: hover) {
+  html:is(.shell-a, .shell-b) .reading-desk .desk-theme button:hover,
+  html:is(.shell-a, .shell-b) .reading-desk .shell-more:hover,
+  html:is(.shell-a, .shell-b) .shell-menu-item:hover { background: var(--shell-hover); color: var(--text); }
+  html:is(.shell-a, .shell-b) .shell-top:hover { color: var(--accent); border-color: color-mix(in srgb, var(--accent) 45%, var(--border)); }
+}
+@media (min-width: 1120px) {
+  html:is(.shell-a, .shell-b) :is(.shell-more, .shell-menu, .shell-top) { display: none; }
+}
+@media (max-width: 1119px) and (pointer: coarse) {
+  /* Match the 16px touch size of the real input. */
+  html:is(.shell-a, .shell-b) .reading-desk .search-field:has(#search:placeholder-shown)::after { font-size: 16px; }
+}
+@media (max-width: 768px) {
+  /* The document scrolls here; keep body out of the way so sticky bars track the viewport. */
+  html:is(.shell-a, .shell-b) body.reading-desk { overflow: visible; }
+}
+
+/* ── Phones (portrait and landscape): the sidebar becomes a compact top bar ── */
+@media (max-width: 640px), (max-width: 960px) and (max-height: 500px) {
+  html:is(.shell-a, .shell-b) { scroll-padding-top: calc(var(--shell-bar) + var(--shell-strip) + var(--shell-row) + 8px); }
+  html:is(.shell-a, .shell-b) .reading-desk #atlas-link { display: none; }
+  html:is(.shell-a, .shell-b) .reading-desk .sidebar { position: sticky; top: 0; z-index: 50; display: grid; grid-template-columns: minmax(0, 1fr) auto; grid-template-rows: var(--shell-bar); align-items: center; gap: 0; width: auto; height: auto; padding: env(safe-area-inset-top, 0px) 4px 0 var(--shell-gutter); border: 0; border-bottom: 1px solid var(--border); background: var(--surface2); overflow: visible; }
+  html:is(.shell-a, .shell-b) .reading-desk .site-brand { grid-column: 1; grid-row: 1; min-width: 0; margin: 0; }
+  html:is(.shell-a, .shell-b) .reading-desk .sidebar .site-brand h1 { gap: 9px; font-size: 15.5px; line-height: 1.2; white-space: nowrap; }
+  html:is(.shell-a, .shell-b) .reading-desk .site-brand-mark { flex: 0 0 24px; width: 24px; height: 24px; }
+  html:is(.shell-a, .shell-b) .reading-desk .site-brand-name { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  html:is(.shell-a, .shell-b) .reading-desk .desk-sidebar-bottom { display: contents; }
+  html:is(.shell-a, .shell-b) .reading-desk .header-actions { grid-row: 1; grid-column: -2; display: flex; flex-wrap: nowrap; align-items: center; gap: 0; width: auto; margin: 0; padding: 0; border: 0; }
+  html:is(.shell-a, .shell-b) .reading-desk .catalog-toolbar-shell { position: sticky; top: calc(var(--shell-bar) + var(--shell-strip) + env(safe-area-inset-top, 0px)); z-index: 20; padding: 0 var(--shell-gutter); transition: top .22s ease; }
+  /* B: the control row slides under the bar while scrolling down (class set by the phone-shell script). */
+  html.shell-b.shell-controls-away body:not(.filter-sidebar-open) .catalog-toolbar-shell:not(:focus-within):not(:has(.toc-float.is-open)) { top: calc(var(--shell-bar) + var(--shell-strip) + env(safe-area-inset-top, 0px) - var(--shell-row) - 2px); }
+}
+
+/* ── Phone portrait ── */
+@media (max-width: 559px), (max-width: 640px) and (min-height: 501px) {
+  html.shell-a { --shell-sticky: 100px; }
+  html.shell-b { --shell-bar: 44px; --shell-strip: 44px; --shell-sticky: 140px; }
+
+  /* A: fixed bottom tab bar */
+  html.shell-a body.reading-desk { padding-bottom: calc(var(--shell-tabbar) + env(safe-area-inset-bottom, 0px)); }
+  html.shell-a .reading-desk .top-level-tabs { position: fixed; left: 0; right: 0; bottom: 0; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 0; height: calc(var(--shell-tabbar) + env(safe-area-inset-bottom, 0px)); margin: 0; padding: 0 max(6px, env(safe-area-inset-right, 0px)) env(safe-area-inset-bottom, 0px) max(6px, env(safe-area-inset-left, 0px)); border-top: 1px solid var(--border); background: var(--surface2); }
+  html.shell-a .reading-desk .sidebar .top-level-tab { position: relative; isolation: isolate; flex-direction: column; align-items: center; justify-content: flex-start; gap: 5px; width: auto; min-width: 0; min-height: var(--shell-tabbar); padding: 8px 0 0; border: 0; border-radius: 0; background: transparent; box-shadow: none; font: 500 10.5px/1.15 var(--rail-font); letter-spacing: .01em; color: var(--text-muted); -webkit-tap-highlight-color: transparent; }
+  html.shell-a .reading-desk .sidebar .top-level-tab::before { flex: 0 0 22px; width: 22px; height: 22px; opacity: .8; }
+  html.shell-a .reading-desk .sidebar .top-level-tab.active { background: transparent; color: var(--text); font-weight: 600; }
+  html.shell-a .reading-desk .sidebar .top-level-tab.active::before { opacity: 1; }
+  html.shell-a .reading-desk .sidebar .top-level-tab.active::after { content: ''; position: absolute; z-index: -1; top: 5px; left: 50%; width: 48px; height: 28px; margin-left: -24px; border-radius: var(--radius); background: var(--desk-selected); }
+  html.shell-a .reading-desk .top-level-tab .briefing-tab-badge { position: absolute; top: 3px; left: calc(50% + 5px); display: block; margin: 0; }
+  html.shell-a .reading-desk .top-level-tab .briefing-tab-badge[hidden] { display: none; }
+  html.shell-a .reading-desk .top-level-tab .briefing-tab-count { display: block; min-width: 16px; height: 16px; padding: 0 4px; border-radius: 8px; background: var(--accent); color: var(--bg); font: 700 10px/16px var(--rail-font); box-shadow: 0 0 0 2px var(--surface2); }
+  html.shell-a .reading-desk .top-level-tab .briefing-tab-separator { display: none; }
+  html.shell-a .shell-top { bottom: calc(var(--shell-tabbar) + 12px + env(safe-area-inset-bottom, 0px)); }
+
+  /* B: tab strip directly under the top bar */
+  html.shell-b .reading-desk .sidebar { grid-template-rows: var(--shell-bar) var(--shell-strip); }
+  html.shell-b .reading-desk .top-level-tabs { grid-column: 1 / -1; grid-row: 2; justify-self: stretch; width: auto; max-width: none; display: flex; flex-direction: row; flex-wrap: nowrap; gap: 0; margin: 0 -4px 0 calc(-1 * var(--shell-gutter)); padding: 0 4px; overflow-x: auto; overscroll-behavior-x: contain; scrollbar-width: none; }
+  html.shell-b .reading-desk .top-level-tabs::-webkit-scrollbar { display: none; }
+  html.shell-b .reading-desk .sidebar .top-level-tab { position: relative; flex: 0 0 auto; justify-content: center; gap: 0; width: auto; min-height: var(--shell-strip); padding: 0 12px; border: 0; border-radius: 0; background: transparent; box-shadow: none; font: 500 14px/1 var(--rail-font); color: var(--text-muted); white-space: nowrap; -webkit-tap-highlight-color: transparent; }
+  html.shell-b .reading-desk .sidebar .top-level-tab::before { display: none; }
+  html.shell-b .reading-desk .sidebar .top-level-tab.active { background: transparent; color: var(--text); font-weight: 600; }
+  html.shell-b .reading-desk .sidebar .top-level-tab.active::after { content: ''; position: absolute; left: 12px; right: 12px; bottom: 0; height: 2px; border-radius: 2px 2px 0 0; background: var(--accent); }
+  html.shell-b .reading-desk .top-level-tab .briefing-tab-badge { margin-left: 6px; }
+  html.shell-b .reading-desk .top-level-tab .briefing-tab-count { font-size: 11px; line-height: 18px; }
+  html.shell-b .reading-desk .top-level-tab .briefing-tab-separator { display: none; }
+
+  /* Control row: icon buttons so search keeps a usable width */
+  html:is(.shell-a, .shell-b) .reading-desk #search { font-size: 16px; }
+  html:is(.shell-a, .shell-b) .reading-desk .search-field:has(#search:placeholder-shown)::after { font-size: 16px; }
+  html:is(.shell-a, .shell-b) .reading-desk .filter-sidebar-toggle-row .filter-sidebar-toggle,
+  html:is(.shell-a, .shell-b) .reading-desk .toc-toggle,
+  html:is(.shell-a, .shell-b) .reading-desk .desk-sort { position: relative; display: inline-grid; place-items: center; flex: 0 0 40px; width: 40px; min-width: 0; height: 40px; min-height: 40px; margin: 0; padding: 0; gap: 0; border: 1px solid var(--border); border-radius: 10px; background: var(--surface); color: var(--text-muted); font-size: 0; }
+  html:is(.shell-a, .shell-b) .reading-desk .filter-sidebar-toggle > span,
+  html:is(.shell-a, .shell-b) .reading-desk .toc-toggle > span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+  html:is(.shell-a, .shell-b) .reading-desk .toc-toggle svg { width: 18px; height: 18px; color: currentColor; }
+  /* 40px controls, 48px touch targets */
+  html:is(.shell-a, .shell-b) .reading-desk .filter-sidebar-toggle::after,
+  html:is(.shell-a, .shell-b) .reading-desk .toc-toggle::after { content: ''; position: absolute; inset: -4px; }
+  html:is(.shell-a, .shell-b) .reading-desk .filter-sidebar-toggle::before,
+  html:is(.shell-a, .shell-b) .reading-desk .desk-sort::before { content: ''; position: absolute; inset: 0; margin: auto; width: 18px; height: 18px; background: currentColor; -webkit-mask: var(--shell-icon) center / contain no-repeat; mask: var(--shell-icon) center / contain no-repeat; }
+  html:is(.shell-a, .shell-b) .reading-desk .filter-sidebar-toggle { --shell-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='none' stroke='black' stroke-width='1.7' stroke-linecap='round'%3E%3Cpath d='M3 6h7M15.5 6H17M3 14h1.5M10 14h7'/%3E%3Ccircle cx='12.75' cy='6' r='2.25'/%3E%3Ccircle cx='7.25' cy='14' r='2.25'/%3E%3C/svg%3E"); }
+  html:is(.shell-a, .shell-b) .reading-desk .desk-sort { --shell-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='none' stroke='black' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6.5 3.5v13M3.5 6.5l3-3 3 3M13.5 16.5v-13M10.5 13.5l3 3 3-3'/%3E%3C/svg%3E"); }
+  html:is(.shell-a, .shell-b) .reading-desk .desk-sort select { position: absolute; inset: -4px; width: calc(100% + 8px); height: calc(100% + 8px); max-width: none; min-height: 0; margin: 0; padding: 0; opacity: 0; font-size: 16px; cursor: pointer; }
+  html:is(.shell-a, .shell-b) .reading-desk .desk-sort:focus-within { box-shadow: var(--ring); }
+  html:is(.shell-a, .shell-b) .reading-desk .desk-view { display: none; }
+
+  /* List: tighter group headings so the first paper sits high on a phone */
+  html:is(.shell-a, .shell-b) .reading-desk .survey-part-header { padding-top: 14px; padding-bottom: 0; }
+  html:is(.shell-a, .shell-b) .reading-desk .survey-chapter-header { padding-top: 4px; padding-bottom: 2px; }
+  html:is(.shell-a, .shell-b) .reading-desk :is(.survey-chapter-number, .survey-chapter-title) { font-size: 18px; line-height: 1.25; }
+  html:is(.shell-a, .shell-b) .reading-desk .survey-section-header { padding-top: 8px; padding-bottom: 7px; }
+  html:is(.shell-a, .shell-b) .reading-desk footer { padding: 12px 64px 14px; }
+  html.shell-b .reading-desk footer { padding-bottom: max(14px, env(safe-area-inset-bottom, 0px)); }
+}
+
+/* ── Phone landscape: one bar with brand, tabs and actions ── */
+@media (min-width: 560px) and (max-width: 960px) and (max-height: 500px) {
+  html:is(.shell-a, .shell-b) { --shell-bar: 44px; --shell-row: 48px; --shell-sticky: 92px; }
+  html:is(.shell-a, .shell-b) .reading-desk .sidebar { grid-template-columns: auto minmax(0, 1fr) auto; column-gap: 14px; }
+  html:is(.shell-a, .shell-b) .reading-desk .top-level-tabs { grid-column: 2; grid-row: 1; display: flex; flex-direction: row; flex-wrap: nowrap; align-items: center; gap: 2px; min-width: 0; margin: 0; }
+  html:is(.shell-a, .shell-b) .reading-desk .sidebar .top-level-tab { flex: 0 0 auto; width: auto; height: 32px; min-height: 32px; padding: 0 10px; gap: 7px; border-radius: var(--radius); font-size: 13px; white-space: nowrap; }
+  html:is(.shell-a, .shell-b) .reading-desk .sidebar .top-level-tab::before { flex: 0 0 16px; width: 16px; height: 16px; }
+  html:is(.shell-a, .shell-b) .reading-desk .papers-only-tools,
+  html:is(.shell-a, .shell-b) .reading-desk:not(.stats-mode):not(.briefing-mode) .papers-only-tools { padding: 6px 0; }
+  html:is(.shell-a, .shell-b) .reading-desk #search,
+  html:is(.shell-a, .shell-b) .reading-desk .filter-sidebar-toggle-row .filter-sidebar-toggle,
+  html:is(.shell-a, .shell-b) .reading-desk .toc-toggle { height: 36px; min-height: 36px; }
+  html:is(.shell-a, .shell-b) .reading-desk .search-field:has(#search:placeholder-shown)::after { line-height: 36px; }
+  html:is(.shell-a, .shell-b) .reading-desk .top-level-tab .briefing-tab-separator { display: none; }
+  html:is(.shell-a, .shell-b) .reading-desk :is(.desk-sort, .desk-view) select { height: 36px; min-height: 36px; }
+  /* Short screen: the phone's 16px inline edge and tighter group headings */
+  html:is(.shell-a, .shell-b) body.reading-desk { --pane-x: 16px; }
+  html:is(.shell-a, .shell-b) .reading-desk .survey-part-header { padding-top: 12px; padding-bottom: 0; }
+  html:is(.shell-a, .shell-b) .reading-desk .survey-chapter-header { padding-top: 2px; padding-bottom: 0; }
+  html:is(.shell-a, .shell-b) .reading-desk .survey-section-header { padding-top: 6px; padding-bottom: 7px; }
+  html:is(.shell-a, .shell-b) .reading-desk .paper-row-header { padding-top: 10px; padding-bottom: 0; }
+}
+@media (min-width: 560px) and (max-width: 779px) and (max-height: 500px) {
+  html:is(.shell-a, .shell-b) .reading-desk .site-brand-name { position: absolute; width: 1px; height: 1px; clip-path: inset(50%); }
+}
+@media (min-width: 769px) and (max-width: 960px) and (max-height: 500px) {
+  html:is(.shell-a, .shell-b) .reading-desk .layout { grid-template-columns: minmax(0, 1fr); grid-template-rows: auto minmax(0, 1fr); }
+  html:is(.shell-a, .shell-b) .reading-desk .sidebar { grid-row: 1; padding-left: max(var(--shell-gutter), env(safe-area-inset-left, 0px)); padding-right: max(4px, env(safe-area-inset-right, 0px)); }
+  html:is(.shell-a, .shell-b) .reading-desk main { grid-row: 2; padding-left: env(safe-area-inset-left, 0px); padding-right: env(safe-area-inset-right, 0px); }
+  html:is(.shell-a, .shell-b) .reading-desk .catalog-toolbar-shell { top: 0; }
+  html.shell-b.shell-controls-away body:not(.filter-sidebar-open) .catalog-toolbar-shell:not(:focus-within):not(:has(.toc-float.is-open)) { top: calc(-1 * var(--shell-row) - 2px); }
+  html:is(.shell-a, .shell-b) .reading-desk .filter-sidebar { left: 16px; width: min(580px, calc(100vw - 32px)); }
+}
+
+/* ── Tablets (iPad mini and iPad portrait): 64px icon rail ── */
+@media (min-width: 641px) and (max-width: 1119px) and (min-height: 501px), (min-width: 961px) and (max-width: 1119px) {
+  html:is(.shell-a, .shell-b) { --shell-rail: 64px; }
+  html:is(.shell-a, .shell-b) .reading-desk .layout { --desk-rail: var(--shell-rail); }
+  html:is(.shell-a, .shell-b) .reading-desk .sidebar { display: flex; flex-direction: column; align-items: stretch; gap: 0; padding: 8px 6px 10px; border: 0; border-right: 1px solid var(--border); overflow: hidden auto; scrollbar-width: none; }
+  html:is(.shell-a, .shell-b) .reading-desk .sidebar::-webkit-scrollbar { display: none; }
+  html:is(.shell-a, .shell-b) .reading-desk .site-brand { margin: 0 0 6px; }
+  html:is(.shell-a, .shell-b) .reading-desk .sidebar .site-brand h1 { justify-content: center; height: 44px; }
+  html:is(.shell-a, .shell-b) .reading-desk .site-brand-mark { flex: 0 0 26px; width: 26px; height: 26px; }
+  html:is(.shell-a, .shell-b) .reading-desk .site-brand-name { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+  html:is(.shell-a, .shell-b) .reading-desk .top-level-tabs { flex-direction: column; flex-wrap: nowrap; gap: 4px; margin: 0; }
+  html:is(.shell-a, .shell-b) .reading-desk .sidebar .top-level-tab { flex-direction: column; align-items: center; justify-content: center; gap: 4px; width: 100%; min-height: 52px; padding: 8px 0 7px; border-radius: var(--radius); font: 500 10.5px/1.15 var(--rail-font); letter-spacing: .01em; text-align: center; }
+  html:is(.shell-a, .shell-b) .reading-desk .sidebar .top-level-tab.active { font-weight: 600; }
+  html:is(.shell-a, .shell-b) .reading-desk .sidebar .top-level-tab::before { flex: 0 0 20px; width: 20px; height: 20px; }
+  html:is(.shell-a, .shell-b) .reading-desk .top-level-tab .briefing-tab-badge { position: absolute; top: 3px; left: calc(50% + 5px); display: block; margin: 0; }
+  html:is(.shell-a, .shell-b) .reading-desk .top-level-tab .briefing-tab-badge[hidden] { display: none; }
+  html:is(.shell-a, .shell-b) .reading-desk .top-level-tab .briefing-tab-count { display: block; min-width: 16px; height: 16px; padding: 0 4px; border-radius: 8px; background: var(--accent); color: var(--bg); font: 700 10px/16px var(--rail-font); box-shadow: 0 0 0 2px var(--surface2); }
+  html:is(.shell-a, .shell-b) .reading-desk .top-level-tab .briefing-tab-separator { display: none; }
+  html:is(.shell-a, .shell-b) .reading-desk #briefing-tab { position: relative; }
+  html:is(.shell-a, .shell-b) .reading-desk .top-level-link-arrow { display: none; }
+  html:is(.shell-a, .shell-b) .reading-desk .desk-sidebar-bottom { display: flex; flex-direction: column; align-items: center; margin-top: auto; padding: 8px 0 0; border: 0; }
+  html:is(.shell-a, .shell-b) .reading-desk .header-actions { display: flex; flex-direction: column-reverse; flex-wrap: nowrap; align-items: center; gap: 2px; width: auto; margin: 0; padding: 0; border: 0; }
+  html:is(.shell-a, .shell-b) .shell-menu { top: auto; right: auto; left: calc(var(--shell-rail) + 8px); bottom: 10px; max-height: calc(100dvh - 20px); }
+  html:is(.shell-a, .shell-b) .shell-menu-item[data-shell-item="atlas"] { display: none; }
+
+  html:is(.shell-a, .shell-b) .reading-desk .papers-only-tools,
+  html:is(.shell-a, .shell-b) .reading-desk:not(.stats-mode):not(.briefing-mode) .papers-only-tools { padding: 8px 0; }
+}
+@media (min-width: 641px) and (max-width: 768px) and (min-height: 501px) {
+  html:is(.shell-a, .shell-b) { --shell-sticky: 60px; scroll-padding-top: 68px; }
+  html:is(.shell-a, .shell-b) .reading-desk .layout { padding-left: var(--shell-rail); }
+  html:is(.shell-a, .shell-b) .reading-desk .sidebar { position: fixed; z-index: 50; top: 0; bottom: 0; left: 0; width: var(--shell-rail); }
+  html:is(.shell-a, .shell-b) .reading-desk .catalog-toolbar-shell { position: sticky; top: 0; }
+  html:is(.shell-a, .shell-b) .reading-desk .filter-sidebar { left: calc(var(--shell-rail) + 12px); width: calc(100vw - var(--shell-rail) - 24px); }
+  html:is(.shell-a, .shell-b) .reading-desk .survey-nav { left: calc(var(--shell-rail) + 12px); }
+  html:is(.shell-a, .shell-b) .reading-desk footer { margin-left: var(--shell-rail); }
 }

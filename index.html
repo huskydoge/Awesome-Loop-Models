@@ -2,10 +2,13 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <title>Awesome Loop Models</title>
   <link rel="icon" type="image/png" href="assets/favicon.png" />
-  <script src="assets/reading-desk.js?v=7"></script>
+  <script src="assets/reading-desk.js?v=8"></script>
+  <script>/* phone-shell prototype: ?shell=a|b picks a trial phone/tablet shell before first paint; no param = current layout. */
+    (function () { var s = new URLSearchParams(location.search).get('shell'); if (s === 'a' || s === 'b') document.documentElement.classList.add('shell-' + s); })();
+  </script>
   <style>
     /* ── Light theme (default) ── */
     :root {
@@ -546,7 +549,7 @@
       color: var(--text-muted);
       font: inherit;
       font-size: 11px;
-      font-weight: 800;
+      font-weight: 700;
       letter-spacing: 0.11em;
       text-transform: uppercase;
       cursor: pointer;
@@ -1015,7 +1018,7 @@
       color: #f4f8ff;
       font: inherit;
       font-size: 11.5px;
-      font-weight: 760;
+      font-weight: 600;
       line-height: 1.2;
       cursor: pointer;
       box-shadow: inset 0 1px 0 rgba(255,255,255,0.1), 0 5px 14px rgba(15,23,42,0.1);
@@ -1049,7 +1052,7 @@
       border-left: 1px solid rgba(255,255,255,0.22);
       color: #77dfa6;
       font-size: 9px;
-      font-weight: 850;
+      font-weight: 700;
       letter-spacing: 0.08em;
       text-transform: uppercase;
     }
@@ -1123,7 +1126,7 @@
       margin-bottom: 4px;
       color: #77dfa6;
       font-size: 9.5px;
-      font-weight: 850;
+      font-weight: 700;
       letter-spacing: 0.16em;
       text-transform: uppercase;
     }
@@ -1183,7 +1186,7 @@
       margin-bottom: 8px;
       color: #91a2b7;
       font-size: 9.5px;
-      font-weight: 850;
+      font-weight: 700;
       letter-spacing: 0.13em;
       text-transform: uppercase;
     }
@@ -1206,7 +1209,7 @@
       color: #8393a7;
       font: inherit;
       font-size: 11px;
-      font-weight: 760;
+      font-weight: 600;
       cursor: pointer;
       transition: color 0.14s ease, background 0.14s ease, box-shadow 0.14s ease;
     }
@@ -1260,7 +1263,7 @@
     .research-source-state {
       color: #77dfa6;
       font-size: 8.5px;
-      font-weight: 850;
+      font-weight: 700;
       letter-spacing: 0.1em;
       text-transform: uppercase;
     }
@@ -1331,7 +1334,7 @@
       color: #07130d;
       font: inherit;
       font-size: 11.5px;
-      font-weight: 850;
+      font-weight: 700;
       cursor: pointer;
       box-shadow: 0 9px 24px rgba(119,223,166,0.15);
       transition: transform 0.14s ease, background 0.14s ease;
@@ -3075,7 +3078,7 @@
       color: var(--text-muted);
       font-family: var(--font-body);
       font-size: 12px;
-      font-weight: 650;
+      font-weight: 600;
       box-shadow: none;
     }
 
@@ -3177,7 +3180,7 @@
     .stats-section-index {
       color: var(--text-dim);
       font-size: 11px;
-      font-weight: 750;
+      font-weight: 600;
       letter-spacing: 0.08em;
       text-transform: uppercase;
     }
@@ -4173,11 +4176,84 @@
         box-shadow: 0 10px 28px rgba(0, 0, 0, 0.4);
       }
     }
+
+    /* behavior-agent: CSS needed by JS changes goes below this line, nothing else. */
+    /* The tablist wrapper holds only the tabs; the Atlas link is its sibling. Both keep laying out as items of .top-level-tabs. */
+    .top-level-tablist { display: contents; }
+    .skip-link {
+      position: fixed;
+      top: 8px;
+      left: 8px;
+      z-index: 400;
+      padding: 8px 12px;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      background: var(--surface);
+      color: var(--text);
+      font-size: 14px;
+      text-decoration: none;
+      transform: translateY(-200%);
+    }
+    .skip-link:focus { transform: none; }
+    /* Placeholder rows while the catalog loads: thumbnail, title line and meta line. */
+    .desk-skeleton { padding: 8px 0; }
+    .desk-skeleton i {
+      display: block;
+      height: 62px;
+      margin: 14px 48px;
+      background:
+        linear-gradient(var(--surface2), var(--surface2)) 0 0 / 48px 62px no-repeat,
+        linear-gradient(var(--surface2), var(--surface2)) 70px 12px / min(52%, 420px) 14px no-repeat,
+        linear-gradient(var(--surface2), var(--surface2)) 70px 38px / min(34%, 280px) 10px no-repeat;
+    }
+    @media (prefers-reduced-motion: no-preference) {
+      .desk-skeleton i { animation: desk-skeleton-pulse 1.2s ease-in-out infinite alternate; }
+    }
+    @keyframes desk-skeleton-pulse { from { opacity: .5; } to { opacity: 1; } }
+    @media (max-width: 768px) { .desk-skeleton i { margin: 12px 22px; } }
+    .desk-load-error { padding: 28px 48px; color: var(--text-muted); }
+    .desk-load-error p { margin: 0 0 12px; color: var(--accent5); }
+    @media (max-width: 768px) { .desk-load-error { padding: 20px 22px; } }
+    /* Off-screen list rows skip layout and paint. The sizes are estimates until a row has been rendered once;
+       scrollToSection() corrects chapter jumps after the scroll ends. */
+    .reading-desk #papers-panel .paper-card.paper-row { content-visibility: auto; contain-intrinsic-size: auto 78px; }
+    @media (max-width: 768px) {
+      .reading-desk #papers-panel .paper-card.paper-row { contain-intrinsic-size: auto 104px; }
+    }
+    /* Theme switch: per-control transitions pause so the page changes as one; View Transitions cross-fade it. */
+    .theme-switching, .theme-switching *, .theme-switching *::before, .theme-switching *::after { transition: none !important; }
+    /* The script starts no view transition when reduced motion is requested. */
+    ::view-transition-old(root), ::view-transition-new(root) { animation-duration: 200ms; animation-timing-function: ease; }
   </style>
-  <link rel="stylesheet" href="assets/reading-desk.css?v=11" />
-  <link rel="stylesheet" href="assets/paper-graph.css?v=2" />
+  <link rel="stylesheet" href="assets/reading-desk.css?v=12" />
+  <link rel="stylesheet" href="assets/paper-graph.css?v=3" />
 </head>
 <body class="reading-desk">
+<a class="skip-link" id="skip-link" href="#papers-panel">Skip to papers</a>
+<script>
+/* Start the catalog requests while the page is still parsing; loadCatalog() takes them over.
+   URLs match fetchPaperChunk(): the manifest is unversioned, chunks carry ?v=<content hash>. */
+(function() {
+  if (typeof fetch !== 'function') return;
+  var chunkRequests = {};
+  var manifest = fetch('papers.json')
+    .then(function(response) {
+      if (!response.ok) throw new Error('papers.json request failed with status ' + response.status);
+      return response.json();
+    })
+    .then(function(data) {
+      (Array.isArray(data.paper_chunks) ? data.paper_chunks : []).forEach(function(chunk) {
+        if (!chunk || typeof chunk.path !== 'string' || !/^catalog\/papers-\d{3}\.json$/.test(chunk.path)) return;
+        var url = chunk.path + (chunk.version ? '?v=' + encodeURIComponent(chunk.version) : '');
+        chunkRequests[url] = fetch(url);
+        chunkRequests[url].catch(function() { /* loadCatalog() reports the failure. */ });
+      });
+      return data;
+    });
+  manifest.catch(function() { /* loadCatalog() reports the failure. */ });
+  window.EARLY_CATALOG_REQUESTS = { manifest: manifest, chunks: chunkRequests };
+})();
+</script>
 
 <div class="layout">
   <aside class="sidebar" id="desk-sidebar" aria-label="Collection navigation">
@@ -4190,12 +4266,14 @@
         </h1>
       </div>
 
-      <div class="top-level-tabs" role="tablist" aria-label="Site sections" aria-orientation="vertical">
+      <div class="top-level-tabs">
+        <div class="top-level-tablist" role="tablist" aria-label="Site sections" aria-orientation="vertical">
         <button type="button" class="top-level-tab active" id="papers-tab" role="tab" aria-controls="papers-panel" aria-selected="true" tabindex="0">Papers</button>
         <button type="button" class="top-level-tab" id="briefing-tab" role="tab" aria-controls="briefing-panel" aria-selected="false" tabindex="-1"><span class="briefing-tab-label">Briefing</span><span class="briefing-tab-badge" id="briefing-tab-badge" hidden><span class="briefing-tab-separator" aria-hidden="true">·</span><span class="briefing-tab-count" id="briefing-tab-count"></span><span class="sr-only"> papers added today</span></span></button>
         <button type="button" class="top-level-tab" id="stats-tab" role="tab" aria-controls="stats-panel" aria-selected="false" tabindex="-1">Stats</button>
         <button type="button" class="top-level-tab" id="graph-tab" role="tab" aria-controls="graph-panel" aria-selected="false" tabindex="-1">Graph</button>
         <button type="button" class="top-level-tab" id="blogs-tab" role="tab" aria-controls="papers-panel" aria-selected="false" tabindex="-1">Blogs</button>
+        </div>
         <a class="top-level-tab top-level-link" id="atlas-link" href="https://huskydoge.github.io/looped-model-atlas/">Atlas<span class="top-level-link-arrow" aria-hidden="true">↗</span></a>
       </div>
 
@@ -4296,7 +4374,7 @@
         <div class="controls-bar filter-sidebar-controls">
           <div class="section-filter-bar">
             <label for="section-filter" class="sort-label">Section</label>
-            <select id="section-filter" onchange="setSectionFilter(this.value)">
+            <select id="section-filter" onchange="setSectionFilter(this.value)" aria-label="Section">
               <option value="">All sections</option>
             </select>
             <p class="section-filter-note">Matches primary and secondary placements; the list still files each paper under its primary section.</p>
@@ -4353,7 +4431,7 @@
     <div class="top-level-panel" id="papers-panel" role="tabpanel" aria-labelledby="papers-tab" tabindex="0" data-card-density="compact">
 
       <!-- Sections rendered dynamically by JS -->
-      <div id="sections-container"></div>
+      <div id="sections-container" aria-busy="true"><div class="desk-skeleton" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></div><p class="sr-only" role="status">Loading the collection…</p></div>
 
       <div class="table-view-shell" id="table-view-shell" hidden>
         <div class="table-view-scroll">
@@ -4497,7 +4575,7 @@
   </main>
   <div id="desk-divider" class="desk-divider" role="separator" tabindex="0" aria-label="Resize paper list and details" aria-description="Drag right to collapse details. End collapses; double-click resets the width." aria-orientation="vertical" aria-controls="main paper-detail" aria-valuemin="0" aria-valuemax="100" aria-valuenow="47.5" title="Drag right to collapse details; use arrow keys to resize" hidden></div>
   <dialog class="paper-detail" id="paper-detail" aria-labelledby="paper-detail-title">
-    <button type="button" class="desk-detail-close" aria-label="Close paper details" title="Close paper details" autofocus onclick="closeReadingDeskDetail()"><span aria-hidden="true">×</span></button>
+    <button type="button" class="desk-detail-close" aria-label="Close paper details" title="Close paper details" onclick="closeReadingDeskDetail()"><span aria-hidden="true">×</span></button>
     <div id="paper-detail-content"><header class="desk-detail-header"><h2 id="paper-detail-title">Your reading desk</h2></header><div class="desk-detail-body" tabindex="0" role="region" aria-label="Resource details"><p>Select a paper to read its summary and explore the sources.</p></div></div>
   </dialog>
 </div>
@@ -6127,6 +6205,12 @@ let STATS_MONTHLY_RELEASES = [];
 let STATS_TODAY_KEY = '';
 let STATS_DAY_ROLLOVER_TIMER = null;
 let CATALOG_GENERATED_AT = '';
+// Set once buildDOM has bound its listeners; a later Retry then reloads the page instead of binding twice.
+let CATALOG_BUILD_STARTED = false;
+// Signature of the inputs behind the list that is in the DOM; null until the first render.
+let LAST_LIST_RENDER_SIGNATURE = null;
+// Reading position of Papers and Blogs, restored when the same list is shown again.
+const TOP_LEVEL_TAB_SCROLL = {};
 let CURRENT_VIEW = 'list';
 let FILTER_SIDEBAR_OPEN = false;
 let EXPANDED_TABLE_ROWS = new Set();
@@ -6622,7 +6706,36 @@ function applyTopLevelTab() {
     search.setAttribute('aria-label', isBlogs ? 'Search blogs' : 'Search papers');
     search.placeholder = isBlogs ? 'Search blogs, authors, keywords…' : 'Search papers, authors, keywords…';
   }
+  const skipLink = document.getElementById('skip-link');
+  if (skipLink) skipLink.textContent = 'Skip to ' + ACTIVE_TOP_LEVEL_TAB;
   syncReadingDeskPanel();
+}
+
+/** Papers and Blogs are the two tabs that show the shared list. */
+function isListTopLevelTab(tab) {
+  return tab === 'papers' || tab === 'blogs';
+}
+
+/** Remember where the reader was in a list tab, together with the list that was shown. */
+function rememberListScrollPosition(tab) {
+  const main = document.getElementById('main');
+  if (!main || !CATALOG_DATA_READY || !isListTopLevelTab(tab) || LAST_LIST_RENDER_SIGNATURE === null) return;
+  const wide = window.innerWidth > 768;
+  TOP_LEVEL_TAB_SCROLL[tab] = { top: wide ? main.scrollTop : window.scrollY, wide: wide, signature: LAST_LIST_RENDER_SIGNATURE };
+}
+
+/** Return to the remembered position when the same list is shown; other tabs open at the top. */
+function restoreListScrollPosition() {
+  const main = document.getElementById('main');
+  if (!main) return;
+  const wide = window.innerWidth > 768;
+  const saved = isListTopLevelTab(ACTIVE_TOP_LEVEL_TAB) ? TOP_LEVEL_TAB_SCROLL[ACTIVE_TOP_LEVEL_TAB] : null;
+  if (saved && saved.wide === wide && saved.signature === LAST_LIST_RENDER_SIGNATURE) {
+    if (wide) main.scrollTop = saved.top;
+    else window.scrollTo(0, saved.top);
+  } else if (wide) {
+    main.scrollTop = 0;
+  }
 }
 
 /**
@@ -6634,7 +6747,9 @@ function setTopLevelTab(tab, options) {
   const settings = options || {};
   if (settings.userInitiated) HAS_USER_SELECTED_TOP_LEVEL_TAB = true;
   const previousTab = ACTIVE_TOP_LEVEL_TAB;
-  ACTIVE_TOP_LEVEL_TAB = normalizeTopLevelTab(tab);
+  const nextTab = normalizeTopLevelTab(tab);
+  if (nextTab !== previousTab) rememberListScrollPosition(previousTab);
+  ACTIVE_TOP_LEVEL_TAB = nextTab;
   applyTopLevelTab();
 
   if (ACTIVE_TOP_LEVEL_TAB === 'stats' && !HAS_RENDERED_STATS) {
@@ -6652,6 +6767,7 @@ function setTopLevelTab(tab, options) {
   if (CATALOG_DATA_READY && previousTab !== ACTIVE_TOP_LEVEL_TAB && ACTIVE_TOP_LEVEL_TAB !== 'stats' && ACTIVE_TOP_LEVEL_TAB !== 'briefing' && ACTIVE_TOP_LEVEL_TAB !== 'graph') {
     doSearch(document.getElementById('search').value || '');
   }
+  if (previousTab !== ACTIVE_TOP_LEVEL_TAB) restoreListScrollPosition();
 }
 
 /**
@@ -6743,6 +6859,16 @@ function initTopLevelTabInteractions() {
     });
     tab.addEventListener('keydown', handleTopLevelTabKeydown);
   });
+
+  // The skip link moves focus past the navigation to the visible panel without adding a hash route.
+  const skipLink = document.getElementById('skip-link');
+  if (skipLink) {
+    skipLink.addEventListener('click', function(event) {
+      event.preventDefault();
+      const panel = Array.prototype.find.call(document.querySelectorAll('.top-level-panel'), function(candidate) { return !candidate.hidden; });
+      if (panel) panel.focus();
+    });
+  }
 
   window.addEventListener('hashchange', function() {
     setTopLevelTab(getTopLevelTabFromHash(window.location.hash), { updateHash: false });
@@ -7438,8 +7564,24 @@ function syncSurveyNavCounts(filteredPapers) {
   });
 }
 
+/** Serialize every input renderAllGrids reads; equal signatures mean an identical list. */
+function getListRenderSignature(query) {
+  const dateFilter = getPublicationDateFilter();
+  return JSON.stringify([
+    ACTIVE_TOP_LEVEL_TAB === 'blogs' ? 'blogs' : 'papers', CURRENT_VIEW, CURRENT_SORT, SORT_DIRECTIONS,
+    query, ACTIVE_SECTION_FILTER,
+    Object.keys(ACTIVE_FACET_FILTERS).sort().map(function(group) {
+      return group + '=' + Array.from(ACTIVE_FACET_FILTERS[group] || []).sort().join(',');
+    }),
+    dateFilter.start, dateFilter.end,
+    ACCEPTED_ONLY, HIGH_INFLUENCE_ONLY, NEWLY_ARRIVED_ONLY, HAS_CODE_ONLY, HAS_COMMENTS_ONLY,
+    ALL_PAPERS.length, ALL_BLOGS.length, new Date().toISOString().slice(0, 10)
+  ]);
+}
+
 function renderAllGrids(q) {
   const query = (q || '').trim().toLowerCase();
+  LAST_LIST_RENDER_SIGNATURE = null;
   const publicationDateFilter = getPublicationDateFilter();
   updateSortButtons();
   const filteredPapers = sortPapers(getFilteredPapers(query, publicationDateFilter), CURRENT_SORT);
@@ -7456,6 +7598,9 @@ function renderAllGrids(q) {
   }
   const blogCount = document.getElementById('blogs-count');
   if (blogCount) blogCount.textContent = String(isBlogs ? filteredPapers.length : ALL_BLOGS.length);
+  // The Blogs group belongs to the Blogs tab; an empty one must not trail the Papers list.
+  const blogSection = document.getElementById('section-blogs');
+  if (blogSection) blogSection.hidden = !isBlogs;
 
   if (CURRENT_VIEW === 'table') {
     renderTableView(query, filteredPapers);
@@ -7485,6 +7630,7 @@ function renderAllGrids(q) {
   observeSurveyChapters();
   const researchDialog = document.getElementById('research-prompt-dialog');
   if (researchDialog && researchDialog.open) updateResearchPromptPreview();
+  LAST_LIST_RENDER_SIGNATURE = getListRenderSignature(query);
 }
 
 // ── Daily briefing page ──────────────────────────────────────────────────────
@@ -7884,10 +8030,24 @@ function initTocFloat() {
 function observeSurveyChapters() {
   if (typeof IntersectionObserver !== 'function') return;
   if (SURVEY_CHAPTER_OBSERVER) SURVEY_CHAPTER_OBSERVER.disconnect();
+  // Entries only report changes, so remember which chapters touch the band: a chapter that stays in
+  // it while a neighbour passes through (scrolling back, or a corrected jump) must end up highlighted.
+  const chaptersInBand = new Set();
   SURVEY_CHAPTER_OBSERVER = new IntersectionObserver(function(entries) {
     entries.forEach(function(entry) {
-      if (entry.isIntersecting) activateSurveyNavLink(entry.target.id);
+      if (entry.isIntersecting) chaptersInBand.add(entry.target);
+      else chaptersInBand.delete(entry.target);
     });
+    // At a chapter boundary two chapters touch the band; the later one is the chapter being entered.
+    let current = null;
+    chaptersInBand.forEach(function(chapter) {
+      if (!current || (current.compareDocumentPosition(chapter) & Node.DOCUMENT_POSITION_FOLLOWING)) current = chapter;
+    });
+    if (!current) return;
+    const activeLink = document.querySelector('.survey-nav-link.active');
+    const currentNumber = current.id.replace('chapter-', '');
+    // An unchanged chapter keeps its highlighted section link.
+    if (!activeLink || activeLink.dataset.chapter !== currentNumber) activateSurveyNavLink(current.id);
   }, { root: document.getElementById('main'), rootMargin: '-18% 0px -68% 0px' });
   document.querySelectorAll('.survey-chapter').forEach(function(chapter) {
     SURVEY_CHAPTER_OBSERVER.observe(chapter);
@@ -7915,7 +8075,9 @@ function buildDOM(data) {
   ALL_RESOURCES = ALL_PAPERS.concat(ALL_BLOGS);
   FACET_FILTER_GROUPS = buildFacetFilterGroups(ALL_PAPERS);
 
+  CATALOG_BUILD_STARTED = true;
   const container = document.getElementById("sections-container");
+  container.removeAttribute('aria-busy');
   container.innerHTML = '<div class="paper-row-header" aria-hidden="true"><span>Paper</span><span>Published</span><span>Added</span></div>'
     + '<div class="survey-list" id="papers-grid"></div>';
 
@@ -7934,6 +8096,9 @@ function buildDOM(data) {
   updateQuickFilterButtons();
   updateViewToggleButtons();
   applyViewMode();
+  // Text typed while the catalog was loading had no listener yet; carry it into the URL so it is kept.
+  const pendingQuery = document.getElementById('search').value;
+  if (pendingQuery) syncSearchQueryToUrl(pendingQuery);
   restoreFiltersFromUrl();
   restoreTopLevelTabAfterCatalogLoad();
   restoreSurveyHashPosition(window.location.hash);
@@ -7941,7 +8106,10 @@ function buildDOM(data) {
 
 // ── Search ────────────────────────────────────────────────────────────────────
 function doSearch(query) {
-  renderAllGrids(query.trim().toLowerCase());
+  const normalized = query.trim().toLowerCase();
+  // Tab switches and history events often ask for the list that is already in the DOM.
+  if (LAST_LIST_RENDER_SIGNATURE !== null && getListRenderSignature(normalized) === LAST_LIST_RENDER_SIGNATURE) return;
+  renderAllGrids(normalized);
   if (window.innerWidth > 768) document.getElementById('main').scrollTop = 0;
 }
 
@@ -8012,7 +8180,14 @@ function initFacetFilterControls() {
   groups.addEventListener('click', function(event) {
     const chip = event.target.closest('.facet-filter-chip[data-facet-group]');
     if (!chip) return;
-    toggleFacetFilter(chip.dataset.facetGroup, chip.dataset.facetValue);
+    const group = chip.dataset.facetGroup;
+    const value = chip.dataset.facetValue;
+    toggleFacetFilter(group, value);
+    // Toggling re-renders every chip; keep keyboard focus on the one that was toggled.
+    const rerendered = Array.prototype.find.call(groups.querySelectorAll('.facet-filter-chip[data-facet-group]'), function(candidate) {
+      return candidate.dataset.facetGroup === group && candidate.dataset.facetValue === value;
+    });
+    if (rerendered) rerendered.focus();
   });
 
   summary.addEventListener('click', function(event) {
@@ -8082,26 +8257,113 @@ function initTableInteractions() {
   });
 }
 
+let CANCEL_SCROLL_SETTLE = null;
+
+/**
+ * Keep a scroll on its target until it lands there. List rows use content-visibility, so rows that
+ * were never rendered have estimated heights; they get real ones as they scroll past, which leaves
+ * a long jump short of or beyond its heading. Once the scroll ends, measure again and correct.
+ * @param {Window|Element} scroller The page on phones, the list column otherwise.
+ * @param {function(): number} getTargetTop Returns the wanted scroll offset from live layout.
+ * @returns {void}
+ */
+function settleScrollOnTarget(scroller, getTargetTop) {
+  if (CANCEL_SCROLL_SETTLE) CANCEL_SCROLL_SETTLE();
+  const usesWindow = scroller === window;
+  const eventTarget = usesWindow ? document : scroller;
+  const interruptions = ['wheel', 'touchstart', 'pointerdown', 'keydown'];
+  let corrections = 0;
+  let confirmations = 0;
+  let checkQueued = false;
+  let stopped = false;
+  let idleTimer = null;
+  let giveUpTimer = null;
+
+  function stop() {
+    stopped = true;
+    clearTimeout(idleTimer);
+    clearTimeout(giveUpTimer);
+    eventTarget.removeEventListener('scrollend', queueCheck);
+    eventTarget.removeEventListener('scroll', waitForIdle);
+    interruptions.forEach(function(type) { window.removeEventListener(type, stop, true); });
+    if (CANCEL_SCROLL_SETTLE === stop) CANCEL_SCROLL_SETTLE = null;
+  }
+  function getDistance() {
+    const maxTop = usesWindow
+      ? document.documentElement.scrollHeight - window.innerHeight
+      : scroller.scrollHeight - scroller.clientHeight;
+    const wanted = Math.max(0, Math.min(getTargetTop(), maxTop));
+    return { wanted: wanted, off: wanted - (usesWindow ? window.scrollY : scroller.scrollTop) };
+  }
+  // Rows revealed by a scroll get their real heights on the following frames, so every look at the
+  // position waits two frames, and the scroll counts as landed only after two looks agree.
+  function queueCheck() {
+    if (stopped || checkQueued) return;
+    checkQueued = true;
+    window.requestAnimationFrame(function() { window.requestAnimationFrame(check); });
+  }
+  function check() {
+    checkQueued = false;
+    if (stopped) return;
+    const distance = getDistance();
+    if (Math.abs(distance.off) <= 1) {
+      confirmations += 1;
+      if (confirmations >= 2) {
+        stop();
+        return;
+      }
+    } else {
+      if (corrections >= 12) {
+        stop();
+        return;
+      }
+      corrections += 1;
+      confirmations = 0;
+      scroller.scrollTo({ top: distance.wanted, behavior: 'instant' });
+    }
+    queueCheck();
+  }
+  function waitForIdle() {
+    clearTimeout(idleTimer);
+    idleTimer = setTimeout(queueCheck, 140);
+  }
+
+  if (Math.abs(getDistance().off) <= 1) return;
+  CANCEL_SCROLL_SETTLE = stop;
+  // The reader taking over the scroll ends the correction.
+  interruptions.forEach(function(type) { window.addEventListener(type, stop, { capture: true, passive: true }); });
+  // scrollend where it exists; a pause in scroll events covers browsers without it.
+  eventTarget.addEventListener('scrollend', queueCheck);
+  eventTarget.addEventListener('scroll', waitForIdle, { passive: true });
+  giveUpTimer = setTimeout(stop, 10000);
+}
+
 function scrollToSection(sectionId) {
   const target = document.getElementById(sectionId);
   if (!target) return;
+  const behavior = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth';
 
   if (window.innerWidth <= 768) {
-    const offsetTop = target.getBoundingClientRect().top + window.scrollY - 12;
-    window.scrollTo({ top: offsetTop, behavior: "smooth" });
+    // phone-shell: --shell-sticky is the height of the trial shell's sticky bars (unset, so 0, in the current layout).
+    const shellSticky = parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--shell-sticky')) || 0;
+    const getPageTop = function() { return target.getBoundingClientRect().top + window.scrollY - 12 - shellSticky; };
+    settleScrollOnTarget(window, getPageTop);
+    window.scrollTo({ top: getPageTop(), behavior: behavior });
     return;
   }
 
   const scrollRoot = document.getElementById("main");
   if (!scrollRoot) return;
 
-  const offsetTop = target.getBoundingClientRect().top
-    - scrollRoot.getBoundingClientRect().top
-    + scrollRoot.scrollTop
-    - document.querySelector('.catalog-toolbar-shell').getBoundingClientRect().height
-    - 14;
-
-  scrollRoot.scrollTo({ top: offsetTop, behavior: "smooth" });
+  const getListTop = function() {
+    return target.getBoundingClientRect().top
+      - scrollRoot.getBoundingClientRect().top
+      + scrollRoot.scrollTop
+      - document.querySelector('.catalog-toolbar-shell').getBoundingClientRect().height
+      - 14;
+  };
+  settleScrollOnTarget(scrollRoot, getListTop);
+  scrollRoot.scrollTo({ top: getListTop(), behavior: behavior });
 }
 
 initReadingDesk();
@@ -8112,12 +8374,29 @@ initReadingDesk();
 // fetched in parallel before the catalog renders.
 const PAPER_CHUNK_PATH_PATTERN = /^catalog\/papers-\d{3}\.json$/;
 
+/**
+ * Hand over a request the inline script at the top of <body> already started.
+ * Each request is used once, so a Retry after a failure asks the network again.
+ */
+function takeEarlyCatalogRequest(chunkUrl) {
+  const early = window.EARLY_CATALOG_REQUESTS;
+  if (!early) return null;
+  if (!chunkUrl) {
+    const manifestRequest = early.manifest || null;
+    early.manifest = null;
+    return manifestRequest;
+  }
+  const chunkRequest = early.chunks[chunkUrl] || null;
+  delete early.chunks[chunkUrl];
+  return chunkRequest;
+}
+
 function fetchPaperChunk(chunk) {
   if (!chunk || typeof chunk.path !== 'string' || !PAPER_CHUNK_PATH_PATTERN.test(chunk.path)) {
     return Promise.reject(new Error("papers.json lists an invalid paper chunk"));
   }
   const url = chunk.path + (chunk.version ? '?v=' + encodeURIComponent(chunk.version) : '');
-  return fetch(url)
+  return (takeEarlyCatalogRequest(url) || fetch(url))
     .then(function(r) {
       if (!r.ok) throw new Error(chunk.path + " request failed with status " + r.status);
       return r.json();
@@ -8131,12 +8410,19 @@ function fetchPaperChunk(chunk) {
     });
 }
 
-function loadCatalog() {
+/** Resolve the parsed manifest, from the early request when one is waiting. */
+function fetchCatalogManifest() {
+  const early = takeEarlyCatalogRequest('');
+  if (early) return early;
   return fetch("papers.json")
     .then(function(r) {
       if (!r.ok) throw new Error("papers.json request failed with status " + r.status);
       return r.json();
-    })
+    });
+}
+
+function loadCatalog() {
+  return fetchCatalogManifest()
     .then(function(manifest) {
       const chunks = Array.isArray(manifest.paper_chunks) ? manifest.paper_chunks : [];
       return Promise.all(chunks.map(fetchPaperChunk)).then(function(parts) {
@@ -8146,18 +8432,150 @@ function loadCatalog() {
     });
 }
 
-loadCatalog()
+/** Placeholder rows shown until the catalog renders; index.html ships the same markup for the first load. */
+function showCatalogLoading() {
+  const container = document.getElementById('sections-container');
+  container.setAttribute('aria-busy', 'true');
+  container.innerHTML = '<div class="desk-skeleton" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></div>'
+    + '<p class="sr-only" role="status">Loading the collection…</p>';
+}
+
+/** Ask the network again after a failed load. Once buildDOM has bound its listeners, a fresh page is the safe retry. */
+function retryCatalogLoad() {
+  if (CATALOG_BUILD_STARTED) {
+    window.location.reload();
+    return;
+  }
+  CATALOG_DATA_ERROR = false;
+  showCatalogLoading();
+  startCatalogLoad();
+}
+
+/** Load and render the catalog; the error state's Retry button runs this again. */
+function startCatalogLoad() {
+  return loadCatalog()
   .then(function(data) { buildDOM(data); })
   .catch(function(err) {
     console.error("Failed to load papers.json:", err);
     CATALOG_DATA_ERROR = true;
     document.getElementById('paper-detail-content').innerHTML =
-      '<header class="desk-detail-header"><h2 id="paper-detail-title">Catalog unavailable</h2></header><div class="desk-detail-body" tabindex="0" role="region" aria-label="Resource details"><p>Please refresh to try loading the reading desk again.</p></div>';
+      '<header class="desk-detail-header"><h2 id="paper-detail-title">Catalog unavailable</h2></header><div class="desk-detail-body" tabindex="0" role="region" aria-label="Resource details"><p>Use Retry in the list to load the reading desk again.</p></div>';
     restoreTopLevelTabAfterCatalogLoad();
-    document.getElementById("sections-container").innerHTML =
-      "<p style=\"color:var(--accent5);padding:20px\">Failed to load resource data. Please refresh or check the console.</p>";
+    const container = document.getElementById("sections-container");
+    container.removeAttribute('aria-busy');
+    container.innerHTML = '<div class="desk-load-error" role="alert"><p>Failed to load resource data. Check your connection and try again.</p>'
+      + '<button type="button" class="sort-btn desk-load-retry" id="catalog-retry">Retry</button></div>';
+    document.getElementById('catalog-retry').addEventListener('click', retryCatalogLoad);
+  });
+}
+
+startCatalogLoad();
+
+</script>
+<script>
+/* phone-shell prototype: runs only with ?shell=a|b. Adds the overflow menu, back-to-top and (B) hide-on-scroll controls. */
+(function () {
+  var root = document.documentElement;
+  if (!root.classList.contains('shell-a') && !root.classList.contains('shell-b')) return;
+  var sidebar = document.getElementById('desk-sidebar');
+  var main = document.getElementById('main');
+  var actions = sidebar && sidebar.querySelector('.header-actions');
+  if (!sidebar || !main || !actions) return;
+  var icon = function (paths) {
+    return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + paths + '</svg>';
+  };
+
+  // Overflow menu: proxies for the rail actions, plus the live countdown card.
+  var more = document.createElement('button');
+  more.type = 'button';
+  more.id = 'shell-more';
+  more.className = 'shell-more';
+  more.setAttribute('aria-label', 'More');
+  more.setAttribute('aria-haspopup', 'true');
+  more.setAttribute('aria-controls', 'shell-menu');
+  more.setAttribute('aria-expanded', 'false');
+  more.innerHTML = '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="5" cy="12" r="1.6"/><circle cx="12" cy="12" r="1.6"/><circle cx="19" cy="12" r="1.6"/></svg>';
+  actions.appendChild(more);
+
+  var menu = document.createElement('div');
+  menu.id = 'shell-menu';
+  menu.className = 'shell-menu';
+  menu.hidden = true;
+  menu.innerHTML =
+    '<button type="button" class="shell-menu-item" data-shell-item="prompt">' + icon('<path d="M11 3.5l1.8 5.2 5.2 1.8-5.2 1.8-1.8 5.2-1.8-5.2L4 10.5l5.2-1.8z"/><path d="M18.5 15.5l.7 1.8 1.8.7-1.8.7-.7 1.8-.7-1.8-1.8-.7 1.8-.7z"/>') + '<span>Research prompt</span><small>EN / 中</small></button>' +
+    '<a class="shell-menu-item" data-shell-item="github" target="_blank" rel="noopener">' + icon('<path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.870a3.370 3.370 0 0 0-.94-2.610c3.140-.35 6.440-1.540 6.440-7A5.440 5.440 0 0 0 20 4.770 5.070 5.070 0 0 0 19.910 1S18.730.65 16 2.480a13.380 13.380 0 0 0-7 0C6.270.65 5.090 1 5.090 1A5.070 5.070 0 0 0 5 4.770a5.440 5.440 0 0 0-1.500 3.780c0 5.420 3.300 6.610 6.440 7A3.370 3.370 0 0 0 9 18.130V22"/>') + '<span>GitHub</span><small>↗</small></a>' +
+    '<a class="shell-menu-item" data-shell-item="submit" href="submit.html">' + icon('<path d="M12 5v14M5 12h14"/>') + '<span>Submit a paper</span></a>' +
+    '<a class="shell-menu-item" data-shell-item="atlas">' + icon('<path d="M3 6l6-3 6 3 6-3v15l-6 3-6-3-6 3z"/><path d="M9 3v15M15 6v15"/>') + '<span>Atlas</span><small>↗</small></a>' +
+    '<div class="shell-menu-watch"></div>';
+  sidebar.appendChild(menu);
+
+  function setMenu(open) {
+    if (open) {
+      ['github:header-github-link', 'atlas:atlas-link'].forEach(function (pair) {
+        var source = document.getElementById(pair.split(':')[1]);
+        if (source) menu.querySelector('[data-shell-item="' + pair.split(':')[0] + '"]').href = source.href;
+      });
+    }
+    menu.hidden = !open;
+    more.setAttribute('aria-expanded', String(open));
+  }
+  more.addEventListener('click', function (event) { event.stopPropagation(); setMenu(menu.hidden); });
+  menu.addEventListener('click', function (event) {
+    var item = event.target.closest('.shell-menu-item');
+    if (!item) return;
+    setMenu(false);
+    if (item.dataset.shellItem === 'prompt') document.getElementById('research-prompt-launch').click();
+  });
+  document.addEventListener('click', function (event) { if (!menu.hidden && !menu.contains(event.target)) setMenu(false); });
+  document.addEventListener('keydown', function (event) { if (event.key === 'Escape' && !menu.hidden) { setMenu(false); more.focus(); } });
+
+  // The countdown card lives in the menu below 1120px and returns to the rail above it.
+  var watch = sidebar.querySelector('.desk-watch');
+  var watchHome = sidebar.querySelector('.desk-sidebar-bottom');
+  var belowDesktop = window.matchMedia('(max-width: 1119px)');
+  function placeWatch() {
+    if (!watch) return;
+    if (belowDesktop.matches) menu.querySelector('.shell-menu-watch').appendChild(watch);
+    else sidebar.insertBefore(watch, watchHome);
+    if (!belowDesktop.matches) setMenu(false);
+  }
+  belowDesktop.addEventListener('change', placeWatch);
+  placeWatch();
+
+  // Tabs run horizontally on phones.
+  var tablist = sidebar.querySelector('[role="tablist"]');
+  var phone = window.matchMedia('(max-width: 640px), (max-width: 960px) and (max-height: 500px)');
+  function orientTabs() { if (tablist) tablist.setAttribute('aria-orientation', phone.matches ? 'horizontal' : 'vertical'); }
+  phone.addEventListener('change', orientTabs);
+  orientTabs();
+  // A tab press starts its page at the top when the document itself scrolls.
+  sidebar.addEventListener('click', function (event) {
+    if (event.target.closest('[role="tab"]') && window.scrollY > 0) window.scrollTo(0, 0);
   });
 
+  // Back to top, and (B) slide the control row away while scrolling down.
+  var toTop = document.createElement('button');
+  toTop.type = 'button';
+  toTop.className = 'shell-top';
+  toTop.setAttribute('aria-label', 'Back to top');
+  toTop.innerHTML = icon('<path d="M12 19V5M5.5 11.5L12 5l6.5 6.5"/>');
+  document.body.appendChild(toTop);
+  toTop.addEventListener('click', function () {
+    var jump = { top: 0, behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' };
+    window.scrollTo(jump);
+    main.scrollTo(jump);
+  });
+  var lastY = 0;
+  function onScroll(event) {
+    var y = event.currentTarget === window ? window.scrollY : main.scrollTop;
+    toTop.classList.toggle('is-visible', y > window.innerHeight);
+    if (Math.abs(y - lastY) < 6) return;
+    root.classList.toggle('shell-controls-away', y > lastY && y > 160);
+    lastY = y;
+  }
+  window.addEventListener('scroll', onScroll, { passive: true });
+  main.addEventListener('scroll', onScroll, { passive: true });
+})();
 </script>
 </body>
 </html>

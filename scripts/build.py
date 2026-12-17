@@ -994,7 +994,8 @@ def render_submission_metadata(papers: list[dict], blogs: list[dict]) -> dict:
 def build_submission_metadata(papers: list[dict], blogs: list[dict]) -> None:
     """Write submission-meta.json for the lightweight submission-page bootstrap."""
     payload = render_submission_metadata(papers, blogs)
-    SUBMISSION_META_OUT.write_text(json.dumps(payload, ensure_ascii=False, indent=2), encoding="utf-8")
+    # Compact like papers.json: the file is machine-read only and has a raw-byte budget.
+    SUBMISSION_META_OUT.write_text(json.dumps(payload, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
     print(f"✓ submission-meta.json — {len(payload['existing_paths'])} existing source paths")
 
 
