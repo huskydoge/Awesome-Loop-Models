@@ -6,9 +6,6 @@
   <title>Awesome Loop Models</title>
   <link rel="icon" type="image/png" href="assets/favicon.png" />
   <script src="assets/reading-desk.js?v=8"></script>
-  <script>/* phone-shell prototype: ?shell=a|b picks a trial phone/tablet shell before first paint; no param = current layout. */
-    (function () { var s = new URLSearchParams(location.search).get('shell'); if (s === 'a' || s === 'b') document.documentElement.classList.add('shell-' + s); })();
-  </script>
   <style>
     /* ── Light theme (default) ── */
     :root {
@@ -8344,7 +8341,7 @@ function scrollToSection(sectionId) {
   const behavior = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth';
 
   if (window.innerWidth <= 768) {
-    // phone-shell: --shell-sticky is the height of the trial shell's sticky bars (unset, so 0, in the current layout).
+    // --shell-sticky is the height of the compact shell's sticky bars (unset, so 0, on desktop).
     const shellSticky = parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--shell-sticky')) || 0;
     const getPageTop = function() { return target.getBoundingClientRect().top + window.scrollY - 12 - shellSticky; };
     settleScrollOnTarget(window, getPageTop);
@@ -8473,10 +8470,8 @@ startCatalogLoad();
 
 </script>
 <script>
-/* phone-shell prototype: runs only with ?shell=a|b. Adds the overflow menu, back-to-top and (B) hide-on-scroll controls. */
+/* Compact shell below 1120px: overflow menu, countdown placement and back-to-top. Styled in reading-desk.css. */
 (function () {
-  var root = document.documentElement;
-  if (!root.classList.contains('shell-a') && !root.classList.contains('shell-b')) return;
   var sidebar = document.getElementById('desk-sidebar');
   var main = document.getElementById('main');
   var actions = sidebar && sidebar.querySelector('.header-actions');
@@ -8553,7 +8548,7 @@ startCatalogLoad();
     if (event.target.closest('[role="tab"]') && window.scrollY > 0) window.scrollTo(0, 0);
   });
 
-  // Back to top, and (B) slide the control row away while scrolling down.
+  // Back to top.
   var toTop = document.createElement('button');
   toTop.type = 'button';
   toTop.className = 'shell-top';
@@ -8565,13 +8560,9 @@ startCatalogLoad();
     window.scrollTo(jump);
     main.scrollTo(jump);
   });
-  var lastY = 0;
   function onScroll(event) {
     var y = event.currentTarget === window ? window.scrollY : main.scrollTop;
     toTop.classList.toggle('is-visible', y > window.innerHeight);
-    if (Math.abs(y - lastY) < 6) return;
-    root.classList.toggle('shell-controls-away', y > lastY && y > 160);
-    lastY = y;
   }
   window.addEventListener('scroll', onScroll, { passive: true });
   main.addEventListener('scroll', onScroll, { passive: true });

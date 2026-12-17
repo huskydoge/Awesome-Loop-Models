@@ -903,236 +903,220 @@ html[data-theme="dark"] .paper-detail[open]::backdrop { background: #000000a6; }
 .reading-desk .stats-metric { border-radius: 0; }
 /* polish-agent: end */
 
-/* ===== phone-shell prototype: owned by the shell agent. Other rules go ABOVE this line. ===== */
-/* Trial shells picked by ?shell=a|b (html.shell-a / html.shell-b). Every rule below is scoped to those classes.
-   phone     (max-width: 559px), (max-width: 640px) and (min-height: 501px)   A: top bar + bottom tab bar   B: top bar + tab strip
+/* ===== Compact shell below 1120px (2026-12). Keep this block last. =====
+   Selectors start with html:root so they outrank the pane rules above.
+   phone     (max-width: 559px), (max-width: 640px) and (min-height: 501px)   48px top bar + fixed bottom tab bar
    landscape (min-width: 560px) and (max-width: 960px) and (max-height: 500px)  one 44px bar holding brand, tabs and actions
    tablet    641-1119px otherwise                                              64px icon rail
-   >= 1120px is the current desktop layout in both shells. */
+   >= 1120px is the desktop layout. */
 
 /* ── Shared by every shell layout below 1120px ── */
 @media (max-width: 1119px) {
-  html:is(.shell-a, .shell-b) { --shell-bar: 48px; --shell-strip: 0px; --shell-row: 52px; --shell-tabbar: 56px; --shell-hover: color-mix(in srgb, var(--text) 5%, transparent); }
+  html:root { --shell-bar: 48px; --shell-strip: 0px; --shell-row: 52px; --shell-tabbar: 56px; --shell-hover: color-mix(in srgb, var(--text) 5%, transparent); }
   /* Bars share the list's inline edge (--pane-x, owned by the pane rules above). */
-  html:is(.shell-a, .shell-b) body.reading-desk { --shell-gutter: var(--pane-x, 16px); }
-  html:is(.shell-a, .shell-b) .reading-desk .desk-footnote,
-  html:is(.shell-a, .shell-b) .reading-desk .desk-sidebar-divider,
-  html:is(.shell-a, .shell-b) .reading-desk .header-actions > :is(.research-prompt-launch, a),
-  html:is(.shell-a, .shell-b) .reading-desk .sidebar > .desk-watch { display: none; }
-  html:is(.shell-a, .shell-b) .reading-desk .top-level-tablist { display: contents; }
+  html:root body.reading-desk { --shell-gutter: var(--pane-x, 16px); }
+  html:root .reading-desk .desk-footnote,
+  html:root .reading-desk .desk-sidebar-divider,
+  html:root .reading-desk .header-actions > :is(.research-prompt-launch, a),
+  html:root .reading-desk .sidebar > .desk-watch { display: none; }
+  html:root .reading-desk .top-level-tablist { display: contents; }
 
   /* Icon buttons: theme toggle and the overflow ("more") toggle */
-  html:is(.shell-a, .shell-b) .reading-desk .desk-theme { margin: 0; }
-  html:is(.shell-a, .shell-b) .reading-desk .desk-theme button,
-  html:is(.shell-a, .shell-b) .reading-desk .shell-more { display: inline-grid; place-items: center; flex: 0 0 44px; width: 44px; height: 44px; padding: 0; border: 0; border-radius: var(--radius); background: transparent; color: var(--text-muted); cursor: pointer; -webkit-tap-highlight-color: transparent; }
-  html:is(.shell-a, .shell-b) .reading-desk .desk-theme button svg,
-  html:is(.shell-a, .shell-b) .reading-desk .shell-more svg { width: 20px; height: 20px; }
-  html:is(.shell-a, .shell-b) .reading-desk .desk-theme button:hover { border: 0; background: transparent; color: var(--text-muted); }
-  html:is(.shell-a, .shell-b) .reading-desk .shell-more[aria-expanded="true"] { background: color-mix(in srgb, var(--text) 7%, transparent); color: var(--text); }
+  html:root .reading-desk .desk-theme { margin: 0; }
+  html:root .reading-desk .desk-theme button,
+  html:root .reading-desk .shell-more { display: inline-grid; place-items: center; flex: 0 0 44px; width: 44px; height: 44px; padding: 0; border: 0; border-radius: var(--radius); background: transparent; color: var(--text-muted); cursor: pointer; -webkit-tap-highlight-color: transparent; }
+  html:root .reading-desk .desk-theme button svg,
+  html:root .reading-desk .shell-more svg { width: 20px; height: 20px; }
+  html:root .reading-desk .desk-theme button:hover { border: 0; background: transparent; color: var(--text-muted); }
+  html:root .reading-desk .shell-more[aria-expanded="true"] { background: color-mix(in srgb, var(--text) 7%, transparent); color: var(--text); }
 
   /* Overflow menu: Research prompt, GitHub, Submit, Atlas and the countdown card */
-  html:is(.shell-a, .shell-b) .shell-menu { position: fixed; z-index: 70; top: calc(var(--shell-bar) + env(safe-area-inset-top, 0px) + 6px); right: 8px; width: 272px; max-width: calc(100vw - 16px); max-height: calc(100dvh - var(--shell-bar) - 24px); overflow-y: auto; padding: 6px; border: 1px solid var(--border); border-radius: 12px; background: var(--surface); box-shadow: 0 12px 32px #0000001c, 0 1px 3px #0000000f; font-family: var(--font-body); }
-  html:is(.shell-a, .shell-b) .shell-menu[hidden] { display: none; }
-  html:is(.shell-a, .shell-b) .shell-menu-item { display: grid; grid-template-columns: 20px minmax(0, 1fr) auto; align-items: center; gap: 12px; width: 100%; min-height: 44px; padding: 0 10px; border: 0; border-radius: var(--radius); background: transparent; color: var(--text); font: 500 14.5px/1.2 var(--font-body); text-align: left; text-decoration: none; cursor: pointer; -webkit-tap-highlight-color: transparent; }
-  html:is(.shell-a, .shell-b) .shell-menu-item svg { justify-self: center; width: 18px; height: 18px; color: var(--text-muted); }
-  html:is(.shell-a, .shell-b) .shell-menu-item small { font-size: 11.5px; font-weight: 400; color: var(--text-dim); }
-  html:is(.shell-a, .shell-b) .shell-menu-item:active { background: var(--shell-hover); }
-  html:is(.shell-a, .shell-b) .shell-menu-watch { margin: 6px 0 0; padding: 12px 10px 8px; border-top: 1px solid var(--border); }
-  html:is(.shell-a, .shell-b) .shell-menu-watch:empty { display: none; }
-  html:is(.shell-a, .shell-b) .reading-desk .shell-menu .desk-watch { display: block; margin: 0; padding: 0; }
-  html:is(.shell-a, .shell-b) .reading-desk .shell-menu .daily-watch-countdown { padding: 0; border: 0; border-radius: 0; background: transparent; }
+  html:root .shell-menu { position: fixed; z-index: 70; top: calc(var(--shell-bar) + env(safe-area-inset-top, 0px) + 6px); right: 8px; width: 272px; max-width: calc(100vw - 16px); max-height: calc(100dvh - var(--shell-bar) - 24px); overflow-y: auto; padding: 6px; border: 1px solid var(--border); border-radius: 12px; background: var(--surface); box-shadow: 0 12px 32px #0000001c, 0 1px 3px #0000000f; font-family: var(--font-body); }
+  html:root .shell-menu[hidden] { display: none; }
+  html:root .shell-menu-item { display: grid; grid-template-columns: 20px minmax(0, 1fr) auto; align-items: center; gap: 12px; width: 100%; min-height: 44px; padding: 0 10px; border: 0; border-radius: var(--radius); background: transparent; color: var(--text); font: 500 14.5px/1.2 var(--font-body); text-align: left; text-decoration: none; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+  html:root .shell-menu-item svg { justify-self: center; width: 18px; height: 18px; color: var(--text-muted); }
+  html:root .shell-menu-item small { font-size: 11.5px; font-weight: 400; color: var(--text-dim); }
+  html:root .shell-menu-item:active { background: var(--shell-hover); }
+  html:root .shell-menu-watch { margin: 6px 0 0; padding: 12px 10px 8px; border-top: 1px solid var(--border); }
+  html:root .shell-menu-watch:empty { display: none; }
+  html:root .reading-desk .shell-menu .desk-watch { display: block; margin: 0; padding: 0; }
+  html:root .reading-desk .shell-menu .daily-watch-countdown { padding: 0; border: 0; border-radius: 0; background: transparent; }
 
   /* Back to top */
-  html:is(.shell-a, .shell-b) .shell-top { position: fixed; right: 16px; bottom: calc(12px + env(safe-area-inset-bottom, 0px)); z-index: 45; display: grid; place-items: center; width: 40px; height: 40px; padding: 0; border: 1px solid var(--border); border-radius: 10px; background: var(--surface); color: var(--text-muted); box-shadow: 0 4px 14px #00000012; opacity: 0; visibility: hidden; transform: translateY(6px); transition: opacity .18s, transform .18s, visibility 0s .18s; cursor: pointer; -webkit-tap-highlight-color: transparent; }
-  html:is(.shell-a, .shell-b) .shell-top svg { width: 18px; height: 18px; }
-  html:is(.shell-a, .shell-b) .shell-top.is-visible { opacity: 1; visibility: visible; transform: none; transition-delay: 0s; }
+  html:root .shell-top { position: fixed; right: 16px; bottom: calc(12px + env(safe-area-inset-bottom, 0px)); z-index: 45; display: grid; place-items: center; width: 40px; height: 40px; padding: 0; border: 1px solid var(--border); border-radius: 10px; background: var(--surface); color: var(--text-muted); box-shadow: 0 4px 14px #00000012; opacity: 0; visibility: hidden; transform: translateY(6px); transition: opacity .18s, transform .18s, visibility 0s .18s; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+  html:root .shell-top svg { width: 18px; height: 18px; }
+  html:root .shell-top.is-visible { opacity: 1; visibility: visible; transform: none; transition-delay: 0s; }
 
   /* One non-wrapping control row: search, Filters, Contents, Sort (View where there is room) */
-  html:is(.shell-a, .shell-b) .reading-desk .header-inner { max-width: none; }
-  html:is(.shell-a, .shell-b) .reading-desk .papers-only-tools,
-  html:is(.shell-a, .shell-b) .reading-desk:not(.stats-mode):not(.briefing-mode) .papers-only-tools { display: flex; flex-direction: row; flex-wrap: nowrap; align-items: center; gap: 8px; padding: 6px 0; }
-  html:is(.shell-a, .shell-b) .reading-desk .desk-page-heading { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
-  html:is(.shell-a, .shell-b) body.reading-desk .search-wrap { flex: 1 1 0; width: auto; min-width: 0; }
-  html:is(.shell-a, .shell-b) .reading-desk #search { height: 40px; min-height: 40px; padding: 0 84px 0 38px; }
-  html:is(.shell-a, .shell-b) .reading-desk #search::placeholder { color: transparent; }
-  html:is(.shell-a, .shell-b) .reading-desk .search-field:has(#search:placeholder-shown)::after { content: 'Search'; position: absolute; left: 39px; top: 0; line-height: 40px; font-size: 14.5px; color: var(--text-dim); pointer-events: none; }
-  html:is(.shell-a, .shell-b) .reading-desk .filter-sidebar-toggle-row,
-  html:is(.shell-a, .shell-b) body.reading-desk.filter-sidebar-open .filter-sidebar-toggle-row { display: flex; flex: 0 0 auto; flex-wrap: nowrap; align-items: center; gap: 8px; width: auto; margin: 0; container-type: normal; }
-  html:is(.shell-a, .shell-b) .reading-desk .filter-sidebar-toggle-row .filter-sidebar-toggle,
-  html:is(.shell-a, .shell-b) .reading-desk .toc-toggle { height: 40px; min-height: 40px; box-shadow: none; }
-  html:is(.shell-a, .shell-b) .reading-desk .filter-sidebar-toggle-meta,
-  html:is(.shell-a, .shell-b) .reading-desk .desk-show-details { display: none; }
-  html:is(.shell-a, .shell-b) .reading-desk .desk-sort { margin-left: 4px; }
-  html:is(.shell-a, .shell-b) .reading-desk :is(.desk-sort, .desk-view) select { max-width: none; }
-  html:is(.shell-a, .shell-b) .reading-desk .filter-sidebar-toggle[aria-expanded="true"],
-  html:is(.shell-a, .shell-b) .reading-desk .toc-float.is-open .toc-toggle { border-color: color-mix(in srgb, var(--accent) 45%, var(--border)); background: var(--desk-selected); color: var(--accent); }
+  html:root .reading-desk .header-inner { max-width: none; }
+  html:root .reading-desk .papers-only-tools,
+  html:root .reading-desk:not(.stats-mode):not(.briefing-mode) .papers-only-tools { display: flex; flex-direction: row; flex-wrap: nowrap; align-items: center; gap: 8px; padding: 6px 0; }
+  html:root .reading-desk .desk-page-heading { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+  html:root body.reading-desk .search-wrap { flex: 1 1 0; width: auto; min-width: 0; }
+  html:root .reading-desk #search { height: 40px; min-height: 40px; padding: 0 84px 0 38px; }
+  html:root .reading-desk #search::placeholder { color: transparent; }
+  html:root .reading-desk .search-field:has(#search:placeholder-shown)::after { content: 'Search'; position: absolute; left: 39px; top: 0; line-height: 40px; font-size: 14.5px; color: var(--text-dim); pointer-events: none; }
+  html:root .reading-desk .filter-sidebar-toggle-row,
+  html:root body.reading-desk.filter-sidebar-open .filter-sidebar-toggle-row { display: flex; flex: 0 0 auto; flex-wrap: nowrap; align-items: center; gap: 8px; width: auto; margin: 0; container-type: normal; }
+  html:root .reading-desk .filter-sidebar-toggle-row .filter-sidebar-toggle,
+  html:root .reading-desk .toc-toggle { height: 40px; min-height: 40px; box-shadow: none; }
+  html:root .reading-desk .filter-sidebar-toggle-meta,
+  html:root .reading-desk .desk-show-details { display: none; }
+  html:root .reading-desk .desk-sort { margin-left: 4px; }
+  html:root .reading-desk :is(.desk-sort, .desk-view) select { max-width: none; }
+  html:root .reading-desk .filter-sidebar-toggle[aria-expanded="true"],
+  html:root .reading-desk .toc-float.is-open .toc-toggle { border-color: color-mix(in srgb, var(--accent) 45%, var(--border)); background: var(--desk-selected); color: var(--accent); }
 
   /* Overlays opened from the control row must sit above the shell bars. */
-  html:is(.shell-a, .shell-b) body.filter-sidebar-open .catalog-toolbar-shell,
-  html:is(.shell-a, .shell-b) .reading-desk .catalog-toolbar-shell:has(.toc-float.is-open) { z-index: 110; }
+  html:root body.filter-sidebar-open .catalog-toolbar-shell,
+  html:root .reading-desk .catalog-toolbar-shell:has(.toc-float.is-open) { z-index: 110; }
 }
 @media (max-width: 1119px) and (hover: hover) {
-  html:is(.shell-a, .shell-b) .reading-desk .desk-theme button:hover,
-  html:is(.shell-a, .shell-b) .reading-desk .shell-more:hover,
-  html:is(.shell-a, .shell-b) .shell-menu-item:hover { background: var(--shell-hover); color: var(--text); }
-  html:is(.shell-a, .shell-b) .shell-top:hover { color: var(--accent); border-color: color-mix(in srgb, var(--accent) 45%, var(--border)); }
+  html:root .reading-desk .desk-theme button:hover,
+  html:root .reading-desk .shell-more:hover,
+  html:root .shell-menu-item:hover { background: var(--shell-hover); color: var(--text); }
+  html:root .shell-top:hover { color: var(--accent); border-color: color-mix(in srgb, var(--accent) 45%, var(--border)); }
 }
 @media (min-width: 1120px) {
-  html:is(.shell-a, .shell-b) :is(.shell-more, .shell-menu, .shell-top) { display: none; }
+  html:root :is(.shell-more, .shell-menu, .shell-top) { display: none; }
 }
 @media (max-width: 1119px) and (pointer: coarse) {
   /* Match the 16px touch size of the real input. */
-  html:is(.shell-a, .shell-b) .reading-desk .search-field:has(#search:placeholder-shown)::after { font-size: 16px; }
+  html:root .reading-desk .search-field:has(#search:placeholder-shown)::after { font-size: 16px; }
 }
 @media (max-width: 768px) {
   /* The document scrolls here; keep body out of the way so sticky bars track the viewport. */
-  html:is(.shell-a, .shell-b) body.reading-desk { overflow: visible; }
+  html:root body.reading-desk { overflow: visible; }
 }
 
 /* ── Phones (portrait and landscape): the sidebar becomes a compact top bar ── */
 @media (max-width: 640px), (max-width: 960px) and (max-height: 500px) {
-  html:is(.shell-a, .shell-b) { scroll-padding-top: calc(var(--shell-bar) + var(--shell-strip) + var(--shell-row) + 8px); }
-  html:is(.shell-a, .shell-b) .reading-desk #atlas-link { display: none; }
-  html:is(.shell-a, .shell-b) .reading-desk .sidebar { position: sticky; top: 0; z-index: 50; display: grid; grid-template-columns: minmax(0, 1fr) auto; grid-template-rows: var(--shell-bar); align-items: center; gap: 0; width: auto; height: auto; padding: env(safe-area-inset-top, 0px) 4px 0 var(--shell-gutter); border: 0; border-bottom: 1px solid var(--border); background: var(--surface2); overflow: visible; }
-  html:is(.shell-a, .shell-b) .reading-desk .site-brand { grid-column: 1; grid-row: 1; min-width: 0; margin: 0; }
-  html:is(.shell-a, .shell-b) .reading-desk .sidebar .site-brand h1 { gap: 9px; font-size: 15.5px; line-height: 1.2; white-space: nowrap; }
-  html:is(.shell-a, .shell-b) .reading-desk .site-brand-mark { flex: 0 0 24px; width: 24px; height: 24px; }
-  html:is(.shell-a, .shell-b) .reading-desk .site-brand-name { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-  html:is(.shell-a, .shell-b) .reading-desk .desk-sidebar-bottom { display: contents; }
-  html:is(.shell-a, .shell-b) .reading-desk .header-actions { grid-row: 1; grid-column: -2; display: flex; flex-wrap: nowrap; align-items: center; gap: 0; width: auto; margin: 0; padding: 0; border: 0; }
-  html:is(.shell-a, .shell-b) .reading-desk .catalog-toolbar-shell { position: sticky; top: calc(var(--shell-bar) + var(--shell-strip) + env(safe-area-inset-top, 0px)); z-index: 20; padding: 0 var(--shell-gutter); transition: top .22s ease; }
-  /* B: the control row slides under the bar while scrolling down (class set by the phone-shell script). */
-  html.shell-b.shell-controls-away body:not(.filter-sidebar-open) .catalog-toolbar-shell:not(:focus-within):not(:has(.toc-float.is-open)) { top: calc(var(--shell-bar) + var(--shell-strip) + env(safe-area-inset-top, 0px) - var(--shell-row) - 2px); }
+  html:root { scroll-padding-top: calc(var(--shell-bar) + var(--shell-strip) + var(--shell-row) + 8px); }
+  html:root .reading-desk #atlas-link { display: none; }
+  html:root .reading-desk .sidebar { position: sticky; top: 0; z-index: 50; display: grid; grid-template-columns: minmax(0, 1fr) auto; grid-template-rows: var(--shell-bar); align-items: center; gap: 0; width: auto; height: auto; padding: env(safe-area-inset-top, 0px) 4px 0 var(--shell-gutter); border: 0; border-bottom: 1px solid var(--border); background: var(--surface2); overflow: visible; }
+  html:root .reading-desk .site-brand { grid-column: 1; grid-row: 1; min-width: 0; margin: 0; }
+  html:root .reading-desk .sidebar .site-brand h1 { gap: 9px; font-size: 15.5px; line-height: 1.2; white-space: nowrap; }
+  html:root .reading-desk .site-brand-mark { flex: 0 0 24px; width: 24px; height: 24px; }
+  html:root .reading-desk .site-brand-name { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  html:root .reading-desk .desk-sidebar-bottom { display: contents; }
+  html:root .reading-desk .header-actions { grid-row: 1; grid-column: -2; display: flex; flex-wrap: nowrap; align-items: center; gap: 0; width: auto; margin: 0; padding: 0; border: 0; }
+  html:root .reading-desk .catalog-toolbar-shell { position: sticky; top: calc(var(--shell-bar) + var(--shell-strip) + env(safe-area-inset-top, 0px)); z-index: 20; padding: 0 var(--shell-gutter); transition: top .22s ease; }
 }
 
 /* ── Phone portrait ── */
 @media (max-width: 559px), (max-width: 640px) and (min-height: 501px) {
-  html.shell-a { --shell-sticky: 100px; }
-  html.shell-b { --shell-bar: 44px; --shell-strip: 44px; --shell-sticky: 140px; }
+  html:root { --shell-sticky: 100px; }
 
-  /* A: fixed bottom tab bar */
-  html.shell-a body.reading-desk { padding-bottom: calc(var(--shell-tabbar) + env(safe-area-inset-bottom, 0px)); }
-  html.shell-a .reading-desk .top-level-tabs { position: fixed; left: 0; right: 0; bottom: 0; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 0; height: calc(var(--shell-tabbar) + env(safe-area-inset-bottom, 0px)); margin: 0; padding: 0 max(6px, env(safe-area-inset-right, 0px)) env(safe-area-inset-bottom, 0px) max(6px, env(safe-area-inset-left, 0px)); border-top: 1px solid var(--border); background: var(--surface2); }
-  html.shell-a .reading-desk .sidebar .top-level-tab { position: relative; isolation: isolate; flex-direction: column; align-items: center; justify-content: flex-start; gap: 5px; width: auto; min-width: 0; min-height: var(--shell-tabbar); padding: 8px 0 0; border: 0; border-radius: 0; background: transparent; box-shadow: none; font: 500 10.5px/1.15 var(--rail-font); letter-spacing: .01em; color: var(--text-muted); -webkit-tap-highlight-color: transparent; }
-  html.shell-a .reading-desk .sidebar .top-level-tab::before { flex: 0 0 22px; width: 22px; height: 22px; opacity: .8; }
-  html.shell-a .reading-desk .sidebar .top-level-tab.active { background: transparent; color: var(--text); font-weight: 600; }
-  html.shell-a .reading-desk .sidebar .top-level-tab.active::before { opacity: 1; }
-  html.shell-a .reading-desk .sidebar .top-level-tab.active::after { content: ''; position: absolute; z-index: -1; top: 5px; left: 50%; width: 48px; height: 28px; margin-left: -24px; border-radius: var(--radius); background: var(--desk-selected); }
-  html.shell-a .reading-desk .top-level-tab .briefing-tab-badge { position: absolute; top: 3px; left: calc(50% + 5px); display: block; margin: 0; }
-  html.shell-a .reading-desk .top-level-tab .briefing-tab-badge[hidden] { display: none; }
-  html.shell-a .reading-desk .top-level-tab .briefing-tab-count { display: block; min-width: 16px; height: 16px; padding: 0 4px; border-radius: 8px; background: var(--accent); color: var(--bg); font: 700 10px/16px var(--rail-font); box-shadow: 0 0 0 2px var(--surface2); }
-  html.shell-a .reading-desk .top-level-tab .briefing-tab-separator { display: none; }
-  html.shell-a .shell-top { bottom: calc(var(--shell-tabbar) + 12px + env(safe-area-inset-bottom, 0px)); }
+  /* Fixed bottom tab bar */
+  html:root body.reading-desk { padding-bottom: calc(var(--shell-tabbar) + env(safe-area-inset-bottom, 0px)); }
+  html:root .reading-desk .top-level-tabs { position: fixed; left: 0; right: 0; bottom: 0; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 0; height: calc(var(--shell-tabbar) + env(safe-area-inset-bottom, 0px)); margin: 0; padding: 0 max(6px, env(safe-area-inset-right, 0px)) env(safe-area-inset-bottom, 0px) max(6px, env(safe-area-inset-left, 0px)); border-top: 1px solid var(--border); background: var(--surface2); }
+  html:root .reading-desk .sidebar .top-level-tab { position: relative; isolation: isolate; flex-direction: column; align-items: center; justify-content: flex-start; gap: 5px; width: auto; min-width: 0; min-height: var(--shell-tabbar); padding: 8px 0 0; border: 0; border-radius: 0; background: transparent; box-shadow: none; font: 500 10.5px/1.15 var(--rail-font); letter-spacing: .01em; color: var(--text-muted); -webkit-tap-highlight-color: transparent; }
+  html:root .reading-desk .sidebar .top-level-tab::before { flex: 0 0 22px; width: 22px; height: 22px; opacity: .8; }
+  html:root .reading-desk .sidebar .top-level-tab.active { background: transparent; color: var(--text); font-weight: 600; }
+  html:root .reading-desk .sidebar .top-level-tab.active::before { opacity: 1; }
+  html:root .reading-desk .sidebar .top-level-tab.active::after { content: ''; position: absolute; z-index: -1; top: 5px; left: 50%; width: 48px; height: 28px; margin-left: -24px; border-radius: var(--radius); background: var(--desk-selected); }
+  html:root .reading-desk .top-level-tab .briefing-tab-badge { position: absolute; top: 3px; left: calc(50% + 5px); display: block; margin: 0; }
+  html:root .reading-desk .top-level-tab .briefing-tab-badge[hidden] { display: none; }
+  html:root .reading-desk .top-level-tab .briefing-tab-count { display: block; min-width: 16px; height: 16px; padding: 0 4px; border-radius: 8px; background: var(--accent); color: var(--bg); font: 700 10px/16px var(--rail-font); box-shadow: 0 0 0 2px var(--surface2); }
+  html:root .reading-desk .top-level-tab .briefing-tab-separator { display: none; }
+  html:root .shell-top { bottom: calc(var(--shell-tabbar) + 12px + env(safe-area-inset-bottom, 0px)); }
 
-  /* B: tab strip directly under the top bar */
-  html.shell-b .reading-desk .sidebar { grid-template-rows: var(--shell-bar) var(--shell-strip); }
-  html.shell-b .reading-desk .top-level-tabs { grid-column: 1 / -1; grid-row: 2; justify-self: stretch; width: auto; max-width: none; display: flex; flex-direction: row; flex-wrap: nowrap; gap: 0; margin: 0 -4px 0 calc(-1 * var(--shell-gutter)); padding: 0 4px; overflow-x: auto; overscroll-behavior-x: contain; scrollbar-width: none; }
-  html.shell-b .reading-desk .top-level-tabs::-webkit-scrollbar { display: none; }
-  html.shell-b .reading-desk .sidebar .top-level-tab { position: relative; flex: 0 0 auto; justify-content: center; gap: 0; width: auto; min-height: var(--shell-strip); padding: 0 12px; border: 0; border-radius: 0; background: transparent; box-shadow: none; font: 500 14px/1 var(--rail-font); color: var(--text-muted); white-space: nowrap; -webkit-tap-highlight-color: transparent; }
-  html.shell-b .reading-desk .sidebar .top-level-tab::before { display: none; }
-  html.shell-b .reading-desk .sidebar .top-level-tab.active { background: transparent; color: var(--text); font-weight: 600; }
-  html.shell-b .reading-desk .sidebar .top-level-tab.active::after { content: ''; position: absolute; left: 12px; right: 12px; bottom: 0; height: 2px; border-radius: 2px 2px 0 0; background: var(--accent); }
-  html.shell-b .reading-desk .top-level-tab .briefing-tab-badge { margin-left: 6px; }
-  html.shell-b .reading-desk .top-level-tab .briefing-tab-count { font-size: 11px; line-height: 18px; }
-  html.shell-b .reading-desk .top-level-tab .briefing-tab-separator { display: none; }
 
   /* Control row: icon buttons so search keeps a usable width */
-  html:is(.shell-a, .shell-b) .reading-desk #search { font-size: 16px; }
-  html:is(.shell-a, .shell-b) .reading-desk .search-field:has(#search:placeholder-shown)::after { font-size: 16px; }
-  html:is(.shell-a, .shell-b) .reading-desk .filter-sidebar-toggle-row .filter-sidebar-toggle,
-  html:is(.shell-a, .shell-b) .reading-desk .toc-toggle,
-  html:is(.shell-a, .shell-b) .reading-desk .desk-sort { position: relative; display: inline-grid; place-items: center; flex: 0 0 40px; width: 40px; min-width: 0; height: 40px; min-height: 40px; margin: 0; padding: 0; gap: 0; border: 1px solid var(--border); border-radius: 10px; background: var(--surface); color: var(--text-muted); font-size: 0; }
-  html:is(.shell-a, .shell-b) .reading-desk .filter-sidebar-toggle > span,
-  html:is(.shell-a, .shell-b) .reading-desk .toc-toggle > span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
-  html:is(.shell-a, .shell-b) .reading-desk .toc-toggle svg { width: 18px; height: 18px; color: currentColor; }
+  html:root .reading-desk #search { font-size: 16px; }
+  html:root .reading-desk .search-field:has(#search:placeholder-shown)::after { font-size: 16px; }
+  html:root .reading-desk .filter-sidebar-toggle-row .filter-sidebar-toggle,
+  html:root .reading-desk .toc-toggle,
+  html:root .reading-desk .desk-sort { position: relative; display: inline-grid; place-items: center; flex: 0 0 40px; width: 40px; min-width: 0; height: 40px; min-height: 40px; margin: 0; padding: 0; gap: 0; border: 1px solid var(--border); border-radius: 10px; background: var(--surface); color: var(--text-muted); font-size: 0; }
+  html:root .reading-desk .filter-sidebar-toggle > span,
+  html:root .reading-desk .toc-toggle > span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+  html:root .reading-desk .toc-toggle svg { width: 18px; height: 18px; color: currentColor; }
   /* 40px controls, 48px touch targets */
-  html:is(.shell-a, .shell-b) .reading-desk .filter-sidebar-toggle::after,
-  html:is(.shell-a, .shell-b) .reading-desk .toc-toggle::after { content: ''; position: absolute; inset: -4px; }
-  html:is(.shell-a, .shell-b) .reading-desk .filter-sidebar-toggle::before,
-  html:is(.shell-a, .shell-b) .reading-desk .desk-sort::before { content: ''; position: absolute; inset: 0; margin: auto; width: 18px; height: 18px; background: currentColor; -webkit-mask: var(--shell-icon) center / contain no-repeat; mask: var(--shell-icon) center / contain no-repeat; }
-  html:is(.shell-a, .shell-b) .reading-desk .filter-sidebar-toggle { --shell-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='none' stroke='black' stroke-width='1.7' stroke-linecap='round'%3E%3Cpath d='M3 6h7M15.5 6H17M3 14h1.5M10 14h7'/%3E%3Ccircle cx='12.75' cy='6' r='2.25'/%3E%3Ccircle cx='7.25' cy='14' r='2.25'/%3E%3C/svg%3E"); }
-  html:is(.shell-a, .shell-b) .reading-desk .desk-sort { --shell-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='none' stroke='black' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6.5 3.5v13M3.5 6.5l3-3 3 3M13.5 16.5v-13M10.5 13.5l3 3 3-3'/%3E%3C/svg%3E"); }
-  html:is(.shell-a, .shell-b) .reading-desk .desk-sort select { position: absolute; inset: -4px; width: calc(100% + 8px); height: calc(100% + 8px); max-width: none; min-height: 0; margin: 0; padding: 0; opacity: 0; font-size: 16px; cursor: pointer; }
-  html:is(.shell-a, .shell-b) .reading-desk .desk-sort:focus-within { box-shadow: var(--ring); }
-  html:is(.shell-a, .shell-b) .reading-desk .desk-view { display: none; }
+  html:root .reading-desk .filter-sidebar-toggle::after,
+  html:root .reading-desk .toc-toggle::after { content: ''; position: absolute; inset: -4px; }
+  html:root .reading-desk .filter-sidebar-toggle::before,
+  html:root .reading-desk .desk-sort::before { content: ''; position: absolute; inset: 0; margin: auto; width: 18px; height: 18px; background: currentColor; -webkit-mask: var(--shell-icon) center / contain no-repeat; mask: var(--shell-icon) center / contain no-repeat; }
+  html:root .reading-desk .filter-sidebar-toggle { --shell-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='none' stroke='black' stroke-width='1.7' stroke-linecap='round'%3E%3Cpath d='M3 6h7M15.5 6H17M3 14h1.5M10 14h7'/%3E%3Ccircle cx='12.75' cy='6' r='2.25'/%3E%3Ccircle cx='7.25' cy='14' r='2.25'/%3E%3C/svg%3E"); }
+  html:root .reading-desk .desk-sort { --shell-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='none' stroke='black' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6.5 3.5v13M3.5 6.5l3-3 3 3M13.5 16.5v-13M10.5 13.5l3 3 3-3'/%3E%3C/svg%3E"); }
+  html:root .reading-desk .desk-sort select { position: absolute; inset: -4px; width: calc(100% + 8px); height: calc(100% + 8px); max-width: none; min-height: 0; margin: 0; padding: 0; opacity: 0; font-size: 16px; cursor: pointer; }
+  html:root .reading-desk .desk-sort:focus-within { box-shadow: var(--ring); }
+  html:root .reading-desk .desk-view { display: none; }
 
   /* List: tighter group headings so the first paper sits high on a phone */
-  html:is(.shell-a, .shell-b) .reading-desk .survey-part-header { padding-top: 14px; padding-bottom: 0; }
-  html:is(.shell-a, .shell-b) .reading-desk .survey-chapter-header { padding-top: 4px; padding-bottom: 2px; }
-  html:is(.shell-a, .shell-b) .reading-desk :is(.survey-chapter-number, .survey-chapter-title) { font-size: 18px; line-height: 1.25; }
-  html:is(.shell-a, .shell-b) .reading-desk .survey-section-header { padding-top: 8px; padding-bottom: 7px; }
-  html:is(.shell-a, .shell-b) .reading-desk footer { padding: 12px 64px 14px; }
-  html.shell-b .reading-desk footer { padding-bottom: max(14px, env(safe-area-inset-bottom, 0px)); }
+  html:root .reading-desk .survey-part-header { padding-top: 14px; padding-bottom: 0; }
+  html:root .reading-desk .survey-chapter-header { padding-top: 4px; padding-bottom: 2px; }
+  html:root .reading-desk :is(.survey-chapter-number, .survey-chapter-title) { font-size: 18px; line-height: 1.25; }
+  html:root .reading-desk .survey-section-header { padding-top: 8px; padding-bottom: 7px; }
+  html:root .reading-desk footer { padding: 12px 64px 14px; }
 }
 
 /* ── Phone landscape: one bar with brand, tabs and actions ── */
 @media (min-width: 560px) and (max-width: 960px) and (max-height: 500px) {
-  html:is(.shell-a, .shell-b) { --shell-bar: 44px; --shell-row: 48px; --shell-sticky: 92px; }
-  html:is(.shell-a, .shell-b) .reading-desk .sidebar { grid-template-columns: auto minmax(0, 1fr) auto; column-gap: 14px; }
-  html:is(.shell-a, .shell-b) .reading-desk .top-level-tabs { grid-column: 2; grid-row: 1; display: flex; flex-direction: row; flex-wrap: nowrap; align-items: center; gap: 2px; min-width: 0; margin: 0; }
-  html:is(.shell-a, .shell-b) .reading-desk .sidebar .top-level-tab { flex: 0 0 auto; width: auto; height: 32px; min-height: 32px; padding: 0 10px; gap: 7px; border-radius: var(--radius); font-size: 13px; white-space: nowrap; }
-  html:is(.shell-a, .shell-b) .reading-desk .sidebar .top-level-tab::before { flex: 0 0 16px; width: 16px; height: 16px; }
-  html:is(.shell-a, .shell-b) .reading-desk .papers-only-tools,
-  html:is(.shell-a, .shell-b) .reading-desk:not(.stats-mode):not(.briefing-mode) .papers-only-tools { padding: 6px 0; }
-  html:is(.shell-a, .shell-b) .reading-desk #search,
-  html:is(.shell-a, .shell-b) .reading-desk .filter-sidebar-toggle-row .filter-sidebar-toggle,
-  html:is(.shell-a, .shell-b) .reading-desk .toc-toggle { height: 36px; min-height: 36px; }
-  html:is(.shell-a, .shell-b) .reading-desk .search-field:has(#search:placeholder-shown)::after { line-height: 36px; }
-  html:is(.shell-a, .shell-b) .reading-desk .top-level-tab .briefing-tab-separator { display: none; }
-  html:is(.shell-a, .shell-b) .reading-desk :is(.desk-sort, .desk-view) select { height: 36px; min-height: 36px; }
+  html:root { --shell-bar: 44px; --shell-row: 48px; --shell-sticky: 92px; }
+  html:root .reading-desk .sidebar { grid-template-columns: auto minmax(0, 1fr) auto; column-gap: 14px; }
+  html:root .reading-desk .top-level-tabs { grid-column: 2; grid-row: 1; display: flex; flex-direction: row; flex-wrap: nowrap; align-items: center; gap: 2px; min-width: 0; margin: 0; }
+  html:root .reading-desk .sidebar .top-level-tab { flex: 0 0 auto; width: auto; height: 32px; min-height: 32px; padding: 0 10px; gap: 7px; border-radius: var(--radius); font-size: 13px; white-space: nowrap; }
+  html:root .reading-desk .sidebar .top-level-tab::before { flex: 0 0 16px; width: 16px; height: 16px; }
+  html:root .reading-desk .papers-only-tools,
+  html:root .reading-desk:not(.stats-mode):not(.briefing-mode) .papers-only-tools { padding: 6px 0; }
+  html:root .reading-desk #search,
+  html:root .reading-desk .filter-sidebar-toggle-row .filter-sidebar-toggle,
+  html:root .reading-desk .toc-toggle { height: 36px; min-height: 36px; }
+  html:root .reading-desk .search-field:has(#search:placeholder-shown)::after { line-height: 36px; }
+  html:root .reading-desk .top-level-tab .briefing-tab-separator { display: none; }
+  html:root .reading-desk :is(.desk-sort, .desk-view) select { height: 36px; min-height: 36px; }
   /* Short screen: the phone's 16px inline edge and tighter group headings */
-  html:is(.shell-a, .shell-b) body.reading-desk { --pane-x: 16px; }
-  html:is(.shell-a, .shell-b) .reading-desk .survey-part-header { padding-top: 12px; padding-bottom: 0; }
-  html:is(.shell-a, .shell-b) .reading-desk .survey-chapter-header { padding-top: 2px; padding-bottom: 0; }
-  html:is(.shell-a, .shell-b) .reading-desk .survey-section-header { padding-top: 6px; padding-bottom: 7px; }
-  html:is(.shell-a, .shell-b) .reading-desk .paper-row-header { padding-top: 10px; padding-bottom: 0; }
+  html:root body.reading-desk { --pane-x: 16px; }
+  html:root .reading-desk .survey-part-header { padding-top: 12px; padding-bottom: 0; }
+  html:root .reading-desk .survey-chapter-header { padding-top: 2px; padding-bottom: 0; }
+  html:root .reading-desk .survey-section-header { padding-top: 6px; padding-bottom: 7px; }
+  html:root .reading-desk .paper-row-header { padding-top: 10px; padding-bottom: 0; }
 }
 @media (min-width: 560px) and (max-width: 779px) and (max-height: 500px) {
-  html:is(.shell-a, .shell-b) .reading-desk .site-brand-name { position: absolute; width: 1px; height: 1px; clip-path: inset(50%); }
+  html:root .reading-desk .site-brand-name { position: absolute; width: 1px; height: 1px; clip-path: inset(50%); }
 }
 @media (min-width: 769px) and (max-width: 960px) and (max-height: 500px) {
-  html:is(.shell-a, .shell-b) .reading-desk .layout { grid-template-columns: minmax(0, 1fr); grid-template-rows: auto minmax(0, 1fr); }
-  html:is(.shell-a, .shell-b) .reading-desk .sidebar { grid-row: 1; padding-left: max(var(--shell-gutter), env(safe-area-inset-left, 0px)); padding-right: max(4px, env(safe-area-inset-right, 0px)); }
-  html:is(.shell-a, .shell-b) .reading-desk main { grid-row: 2; padding-left: env(safe-area-inset-left, 0px); padding-right: env(safe-area-inset-right, 0px); }
-  html:is(.shell-a, .shell-b) .reading-desk .catalog-toolbar-shell { top: 0; }
-  html.shell-b.shell-controls-away body:not(.filter-sidebar-open) .catalog-toolbar-shell:not(:focus-within):not(:has(.toc-float.is-open)) { top: calc(-1 * var(--shell-row) - 2px); }
-  html:is(.shell-a, .shell-b) .reading-desk .filter-sidebar { left: 16px; width: min(580px, calc(100vw - 32px)); }
+  html:root .reading-desk .layout { grid-template-columns: minmax(0, 1fr); grid-template-rows: auto minmax(0, 1fr); }
+  html:root .reading-desk .sidebar { grid-row: 1; padding-left: max(var(--shell-gutter), env(safe-area-inset-left, 0px)); padding-right: max(4px, env(safe-area-inset-right, 0px)); }
+  html:root .reading-desk main { grid-row: 2; padding-left: env(safe-area-inset-left, 0px); padding-right: env(safe-area-inset-right, 0px); }
+  html:root .reading-desk .catalog-toolbar-shell { top: 0; }
+  html:root .reading-desk .filter-sidebar { left: 16px; width: min(580px, calc(100vw - 32px)); }
 }
 
 /* ── Tablets (iPad mini and iPad portrait): 64px icon rail ── */
 @media (min-width: 641px) and (max-width: 1119px) and (min-height: 501px), (min-width: 961px) and (max-width: 1119px) {
-  html:is(.shell-a, .shell-b) { --shell-rail: 64px; }
-  html:is(.shell-a, .shell-b) .reading-desk .layout { --desk-rail: var(--shell-rail); }
-  html:is(.shell-a, .shell-b) .reading-desk .sidebar { display: flex; flex-direction: column; align-items: stretch; gap: 0; padding: 8px 6px 10px; border: 0; border-right: 1px solid var(--border); overflow: hidden auto; scrollbar-width: none; }
-  html:is(.shell-a, .shell-b) .reading-desk .sidebar::-webkit-scrollbar { display: none; }
-  html:is(.shell-a, .shell-b) .reading-desk .site-brand { margin: 0 0 6px; }
-  html:is(.shell-a, .shell-b) .reading-desk .sidebar .site-brand h1 { justify-content: center; height: 44px; }
-  html:is(.shell-a, .shell-b) .reading-desk .site-brand-mark { flex: 0 0 26px; width: 26px; height: 26px; }
-  html:is(.shell-a, .shell-b) .reading-desk .site-brand-name { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
-  html:is(.shell-a, .shell-b) .reading-desk .top-level-tabs { flex-direction: column; flex-wrap: nowrap; gap: 4px; margin: 0; }
-  html:is(.shell-a, .shell-b) .reading-desk .sidebar .top-level-tab { flex-direction: column; align-items: center; justify-content: center; gap: 4px; width: 100%; min-height: 52px; padding: 8px 0 7px; border-radius: var(--radius); font: 500 10.5px/1.15 var(--rail-font); letter-spacing: .01em; text-align: center; }
-  html:is(.shell-a, .shell-b) .reading-desk .sidebar .top-level-tab.active { font-weight: 600; }
-  html:is(.shell-a, .shell-b) .reading-desk .sidebar .top-level-tab::before { flex: 0 0 20px; width: 20px; height: 20px; }
-  html:is(.shell-a, .shell-b) .reading-desk .top-level-tab .briefing-tab-badge { position: absolute; top: 3px; left: calc(50% + 5px); display: block; margin: 0; }
-  html:is(.shell-a, .shell-b) .reading-desk .top-level-tab .briefing-tab-badge[hidden] { display: none; }
-  html:is(.shell-a, .shell-b) .reading-desk .top-level-tab .briefing-tab-count { display: block; min-width: 16px; height: 16px; padding: 0 4px; border-radius: 8px; background: var(--accent); color: var(--bg); font: 700 10px/16px var(--rail-font); box-shadow: 0 0 0 2px var(--surface2); }
-  html:is(.shell-a, .shell-b) .reading-desk .top-level-tab .briefing-tab-separator { display: none; }
-  html:is(.shell-a, .shell-b) .reading-desk #briefing-tab { position: relative; }
-  html:is(.shell-a, .shell-b) .reading-desk .top-level-link-arrow { display: none; }
-  html:is(.shell-a, .shell-b) .reading-desk .desk-sidebar-bottom { display: flex; flex-direction: column; align-items: center; margin-top: auto; padding: 8px 0 0; border: 0; }
-  html:is(.shell-a, .shell-b) .reading-desk .header-actions { display: flex; flex-direction: column-reverse; flex-wrap: nowrap; align-items: center; gap: 2px; width: auto; margin: 0; padding: 0; border: 0; }
-  html:is(.shell-a, .shell-b) .shell-menu { top: auto; right: auto; left: calc(var(--shell-rail) + 8px); bottom: 10px; max-height: calc(100dvh - 20px); }
-  html:is(.shell-a, .shell-b) .shell-menu-item[data-shell-item="atlas"] { display: none; }
+  html:root { --shell-rail: 64px; }
+  html:root .reading-desk .layout { --desk-rail: var(--shell-rail); }
+  html:root .reading-desk .sidebar { display: flex; flex-direction: column; align-items: stretch; gap: 0; padding: 8px 6px 10px; border: 0; border-right: 1px solid var(--border); overflow: hidden auto; scrollbar-width: none; }
+  html:root .reading-desk .sidebar::-webkit-scrollbar { display: none; }
+  html:root .reading-desk .site-brand { margin: 0 0 6px; }
+  html:root .reading-desk .sidebar .site-brand h1 { justify-content: center; height: 44px; }
+  html:root .reading-desk .site-brand-mark { flex: 0 0 26px; width: 26px; height: 26px; }
+  html:root .reading-desk .site-brand-name { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+  html:root .reading-desk .top-level-tabs { flex-direction: column; flex-wrap: nowrap; gap: 4px; margin: 0; }
+  html:root .reading-desk .sidebar .top-level-tab { flex-direction: column; align-items: center; justify-content: center; gap: 4px; width: 100%; min-height: 52px; padding: 8px 0 7px; border-radius: var(--radius); font: 500 10.5px/1.15 var(--rail-font); letter-spacing: .01em; text-align: center; }
+  html:root .reading-desk .sidebar .top-level-tab.active { font-weight: 600; }
+  html:root .reading-desk .sidebar .top-level-tab::before { flex: 0 0 20px; width: 20px; height: 20px; }
+  html:root .reading-desk .top-level-tab .briefing-tab-badge { position: absolute; top: 3px; left: calc(50% + 5px); display: block; margin: 0; }
+  html:root .reading-desk .top-level-tab .briefing-tab-badge[hidden] { display: none; }
+  html:root .reading-desk .top-level-tab .briefing-tab-count { display: block; min-width: 16px; height: 16px; padding: 0 4px; border-radius: 8px; background: var(--accent); color: var(--bg); font: 700 10px/16px var(--rail-font); box-shadow: 0 0 0 2px var(--surface2); }
+  html:root .reading-desk .top-level-tab .briefing-tab-separator { display: none; }
+  html:root .reading-desk #briefing-tab { position: relative; }
+  html:root .reading-desk .top-level-link-arrow { display: none; }
+  html:root .reading-desk .desk-sidebar-bottom { display: flex; flex-direction: column; align-items: center; margin-top: auto; padding: 8px 0 0; border: 0; }
+  html:root .reading-desk .header-actions { display: flex; flex-direction: column-reverse; flex-wrap: nowrap; align-items: center; gap: 2px; width: auto; margin: 0; padding: 0; border: 0; }
+  html:root .shell-menu { top: auto; right: auto; left: calc(var(--shell-rail) + 8px); bottom: 10px; max-height: calc(100dvh - 20px); }
+  html:root .shell-menu-item[data-shell-item="atlas"] { display: none; }
 
-  html:is(.shell-a, .shell-b) .reading-desk .papers-only-tools,
-  html:is(.shell-a, .shell-b) .reading-desk:not(.stats-mode):not(.briefing-mode) .papers-only-tools { padding: 8px 0; }
+  html:root .reading-desk .papers-only-tools,
+  html:root .reading-desk:not(.stats-mode):not(.briefing-mode) .papers-only-tools { padding: 8px 0; }
 }
 @media (min-width: 641px) and (max-width: 768px) and (min-height: 501px) {
-  html:is(.shell-a, .shell-b) { --shell-sticky: 60px; scroll-padding-top: 68px; }
-  html:is(.shell-a, .shell-b) .reading-desk .layout { padding-left: var(--shell-rail); }
-  html:is(.shell-a, .shell-b) .reading-desk .sidebar { position: fixed; z-index: 50; top: 0; bottom: 0; left: 0; width: var(--shell-rail); }
-  html:is(.shell-a, .shell-b) .reading-desk .catalog-toolbar-shell { position: sticky; top: 0; }
-  html:is(.shell-a, .shell-b) .reading-desk .filter-sidebar { left: calc(var(--shell-rail) + 12px); width: calc(100vw - var(--shell-rail) - 24px); }
-  html:is(.shell-a, .shell-b) .reading-desk .survey-nav { left: calc(var(--shell-rail) + 12px); }
-  html:is(.shell-a, .shell-b) .reading-desk footer { margin-left: var(--shell-rail); }
+  html:root { --shell-sticky: 60px; scroll-padding-top: 68px; }
+  html:root .reading-desk .layout { padding-left: var(--shell-rail); }
+  html:root .reading-desk .sidebar { position: fixed; z-index: 50; top: 0; bottom: 0; left: 0; width: var(--shell-rail); }
+  html:root .reading-desk .catalog-toolbar-shell { position: sticky; top: 0; }
+  html:root .reading-desk .filter-sidebar { left: calc(var(--shell-rail) + 12px); width: calc(100vw - var(--shell-rail) - 24px); }
+  html:root .reading-desk .survey-nav { left: calc(var(--shell-rail) + 12px); }
+  html:root .reading-desk footer { margin-left: var(--shell-rail); }
 }
