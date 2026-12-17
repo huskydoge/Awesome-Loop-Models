@@ -1,0 +1,28 @@
+title: 'Don''t Restart the Loop: Carrying State in Looped Diffusion Language Models'
+authors:
+- Emmanouil Angelis
+- Tobias Höppe
+- Vincent Pauline
+- Kalyan Varma Nadimpalli
+- Stefan Bauer
+year: 2026
+published_date: "2026-12-15"
+added_date: "2026-12-16"
+venue: arXiv
+survey_section:
+- open-problems/diffusion
+- architecture/state-memory
+- capabilities/efficiency
+loop_topology: prelude-core-coda
+sharing: full
+depth_control: sampled-train
+claims:
+- param-efficiency
+- compute-efficiency
+comparison:
+- iso-param
+- iso-flop
+survey_core: false
+desc: 'Studies carrying loop states and predictions across denoising steps in looped masked diffusion language models; combining both carries raises GSM8K accuracy from 15.9% at eight loops to 23.1% at two loops in a 1.3B model.'
+links:
+  arxiv: https://arxiv.org/abs/2612.24815

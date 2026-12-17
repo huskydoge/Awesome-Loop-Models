@@ -1,0 +1,24 @@
+title: 'HelixLoop: Scaling Looped Transformers with Loop Transition Blocks'
+authors:
+- Muhan Xiao
+- Shijian Li
+year: 2026
+published_date: "2026-12-15"
+added_date: "2026-12-16"
+venue: arXiv
+survey_section:
+- architecture/residual-init
+- architecture/topology
+- architecture/state-memory
+loop_topology: prelude-core-coda
+sharing: partial-adapter
+depth_control: fixed
+claims:
+- compute-efficiency
+- memory-efficiency
+comparison:
+- iso-param
+survey_core: false
+desc: 'Introduces HelixLoop, which adds a lightweight transition block at each loop exit to revise that pass''s residual blocks; at 370M, 36 executed layers come within 0.0006 nats of a 48-layer ARLoop baseline with 22.6% fewer training FLOPs and 25% less KV cache.'
+links:
+  arxiv: https://arxiv.org/abs/2612.24497
