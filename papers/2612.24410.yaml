@@ -1,11 +1,11 @@
-title: 'Orthogonal Looped Transformer'
+title: Orthogonal Looped Transformer
 authors:
 - Zijie Yu
 - Teng Long
 - Yue Song
 year: 2026
-published_date: "2026-12-15"
-added_date: "2026-12-16"
+published_date: '2026-12-15'
+added_date: '2026-12-16'
 venue: arXiv
 survey_section:
 - architecture/residual-init
@@ -18,6 +18,14 @@ claims:
 comparison:
 - iso-depth
 survey_core: false
-desc: 'Introduces OLT, which keeps only the part of each shared-layer update orthogonal to the current hidden state; four loops come within 0.07 perplexity of an eight-loop baseline across 81M-330M models while decoding 65-67% faster.'
+desc: Introduces OLT, which keeps only the part of each shared-layer update orthogonal
+  to the current hidden state; four loops come within 0.07 perplexity of an eight-loop
+  baseline across 81M-330M models while decoding 65-67% faster.
 links:
   arxiv: https://arxiv.org/abs/2612.24410
+citation_source_best: semantic_scholar
+citations: 0
+citation_sources:
+  semantic_scholar: 0
+  opencitations: 0
+metrics_updated: '2026-12-17'

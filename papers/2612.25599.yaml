@@ -1,12 +1,13 @@
-title: 'Do Loops Count as Reasoning Steps? On the Nature of Recurrence in Pretrained Looped Language Models'
+title: Do Loops Count as Reasoning Steps? On the Nature of Recurrence in Pretrained
+  Looped Language Models
 authors:
 - Siqi Zhu
 - Zhanyang Jin
 - Suozhi Huang
 - Jiaxuan You
 year: 2026
-published_date: "2026-12-15"
-added_date: "2026-12-16"
+published_date: '2026-12-15'
+added_date: '2026-12-16'
 venue: arXiv
 survey_section:
 - understanding/interpretability
@@ -21,6 +22,14 @@ claims:
 - failure-mode
 comparison: []
 survey_core: false
-desc: 'Analyzes eight open-weight looped language models and finds that loops mostly refine predictions rather than act as reasoning steps: a later loop refines 42-68% of token predictions and changes 3-22%, and longer chains of thought beat extra loops at matched compute.'
+desc: 'Analyzes eight open-weight looped language models and finds that loops mostly
+  refine predictions rather than act as reasoning steps: a later loop refines 42-68%
+  of token predictions and changes 3-22%, and longer chains of thought beat extra
+  loops at matched compute.'
 links:
   arxiv: https://arxiv.org/abs/2612.25599
+citation_source_best: opencitations
+citations: 0
+citation_sources:
+  opencitations: 0
+metrics_updated: '2026-12-17'

@@ -3,8 +3,8 @@ authors:
 - Muhan Xiao
 - Shijian Li
 year: 2026
-published_date: "2026-12-15"
-added_date: "2026-12-16"
+published_date: '2026-12-15'
+added_date: '2026-12-16'
 venue: arXiv
 survey_section:
 - architecture/residual-init
@@ -19,6 +19,15 @@ claims:
 comparison:
 - iso-param
 survey_core: false
-desc: 'Introduces HelixLoop, which adds a lightweight transition block at each loop exit to revise that pass''s residual blocks; at 370M, 36 executed layers come within 0.0006 nats of a 48-layer ARLoop baseline with 22.6% fewer training FLOPs and 25% less KV cache.'
+desc: Introduces HelixLoop, which adds a lightweight transition block at each loop
+  exit to revise that pass's residual blocks; at 370M, 36 executed layers come within
+  0.0006 nats of a 48-layer ARLoop baseline with 22.6% fewer training FLOPs and 25%
+  less KV cache.
 links:
   arxiv: https://arxiv.org/abs/2612.24497
+citation_source_best: semantic_scholar
+citations: 0
+citation_sources:
+  semantic_scholar: 0
+  opencitations: 0
+metrics_updated: '2026-12-17'

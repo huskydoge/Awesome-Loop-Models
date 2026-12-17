@@ -1,10 +1,11 @@
-title: 'Where Does More Computation Help? Investigating Spatial Heterogeneity in Geospatial Forecasting with Looped Transformers'
+title: Where Does More Computation Help? Investigating Spatial Heterogeneity in Geospatial
+  Forecasting with Looped Transformers
 authors:
 - Kaiqi Chen
 - Min Deng
 year: 2026
-published_date: "2026-12-15"
-added_date: "2026-12-16"
+published_date: '2026-12-15'
+added_date: '2026-12-16'
 venue: arXiv
 survey_section:
 - applications/graphs-science
@@ -19,7 +20,20 @@ claims:
 comparison:
 - iso-depth
 survey_core: false
-desc: 'Studies where extra loops help in spatial attention models for geospatial forecasting; 25 of 32 configurations are near-optimal by depth two, and the best depth per location improves error by at most 0.324% but could nearly halve node updates for New York taxis.'
+desc: Studies where extra loops help in spatial attention models for geospatial forecasting;
+  25 of 32 configurations are near-optimal by depth two, and the best depth per location
+  improves error by at most 0.324% but could nearly halve node updates for New York
+  taxis.
 links:
   arxiv: https://arxiv.org/abs/2612.23966
   github: https://github.com/LouisChenki/ST-LoopNet
+citation_source_best: semantic_scholar
+citations: 0
+citation_sources:
+  semantic_scholar: 0
+  opencitations: 0
+star_source_best: github_api
+github_stars: 0
+star_sources:
+  github_api: 0
+metrics_updated: '2026-12-17'
