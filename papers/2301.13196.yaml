@@ -30,10 +30,10 @@ links:
     url: https://x.com/reza_byt/status/2045168844658950392?s=20
 citations: 430
 citation_sources:
-  semantic_scholar: 377
+  semantic_scholar: 379
   openalex: 430
   opencitations: 0
 citation_source_best: openalex
-metrics_updated: '2026-12-16'
+metrics_updated: '2026-12-17'
 peer_reviewed: true
 venue_source: https://proceedings.mlr.press/v202/giannou23a.html

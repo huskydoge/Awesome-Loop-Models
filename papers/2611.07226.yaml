@@ -30,14 +30,14 @@ links:
   arxiv: https://arxiv.org/abs/2611.07226
   github: https://github.com/yancyou/Loopback
   project: https://yancyou.github.io/Loopback_page/
-citation_source_best: openalex
-citations: 2
+citation_source_best: semantic_scholar
+citations: 3
 citation_sources:
-  semantic_scholar: 1
+  semantic_scholar: 3
   openalex: 2
   opencitations: 0
 star_source_best: github_api
 github_stars: 23
 star_sources:
   github_api: 23
-metrics_updated: '2026-12-16'
+metrics_updated: '2026-12-17'

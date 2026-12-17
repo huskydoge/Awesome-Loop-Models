@@ -26,9 +26,9 @@ desc: Introduces fixed-first training for prelude-core-coda looped transformers,
 links:
   arxiv: https://arxiv.org/abs/2610.14252
 citations: 1
-citation_source_best: openalex
+citation_source_best: semantic_scholar
 citation_sources:
-  semantic_scholar: 0
+  semantic_scholar: 1
   opencitations: 0
   openalex: 1
-metrics_updated: '2026-12-16'
+metrics_updated: '2026-12-17'

@@ -32,11 +32,11 @@ links:
   hf: https://huggingface.co/collections/Amr-Hegazy/gated-recurrent-transformer-grt
 citations: 9
 citation_sources:
-  semantic_scholar: 7
+  semantic_scholar: 8
   openalex: 9
   opencitations: 0
 citation_source_best: openalex
-metrics_updated: '2026-12-16'
+metrics_updated: '2026-12-17'
 star_source_best: github_api
 github_stars: 19
 star_sources:

@@ -34,10 +34,10 @@ desc: Loops the multi-view aggregator of the pretrained VGGT-Omega on its own la
 links:
   arxiv: https://arxiv.org/abs/2612.10865
   project: https://facebookresearch.github.io/loopmap/
-citation_source_best: openalex
+citation_source_best: semantic_scholar
 citations: 3
 citation_sources:
-  semantic_scholar: 2
+  semantic_scholar: 3
   opencitations: 0
   openalex: 3
-metrics_updated: '2026-12-16'
+metrics_updated: '2026-12-17'
