@@ -7,7 +7,9 @@ authors:
 year: 2021
 published_date: '2021-06-08'
 added_date: '2026-11-30'
-venue: arXiv
+venue: NeurIPS 2022
+peer_reviewed: true
+venue_source: https://proceedings.neurips.cc/paper_files/paper/2022/hash/5565ab682d6c7f8d9da34ba0919974b0-Abstract.html
 survey_section:
 - open-problems/depth-into-time
 - architecture/topology
@@ -27,6 +29,7 @@ desc: Introduces Staircase attention, which runs one shared Transformer core ove
   both reach about 22.5 Reddit perplexity versus 26.2 for Transformer-XL.
 links:
   arxiv: https://arxiv.org/abs/2106.04279
+  paper: https://proceedings.neurips.cc/paper_files/paper/2022/hash/5565ab682d6c7f8d9da34ba0919974b0-Abstract.html
 citation_source_best: semantic_scholar
 citations: 24
 citation_sources:

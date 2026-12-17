@@ -26,6 +26,7 @@ desc: Replaces residual connections in a fully looped transformer with sliding-w
 links:
   arxiv: https://arxiv.org/abs/2611.05234
   github: https://github.com/OSU-NLP-Group/ARLoop
+  hf: https://huggingface.co/osunlp/ARLoop-1.2B
 citation_source_best: semantic_scholar
 citations: 6
 citation_sources:

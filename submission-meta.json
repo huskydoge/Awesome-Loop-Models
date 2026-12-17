@@ -548,6 +548,13 @@
     "papers/2612.21667.yaml",
     "papers/2612.21686.yaml",
     "papers/2612.22671.yaml",
+    "papers/2612.23492.yaml",
+    "papers/2612.23876.yaml",
+    "papers/2612.23966.yaml",
+    "papers/2612.24410.yaml",
+    "papers/2612.24497.yaml",
+    "papers/2612.24815.yaml",
+    "papers/2612.25599.yaml",
     "papers/edge-recvit-efficient-vision-transformer-via-semantic-refined-dynamic-recursion.yaml",
     "papers/implicitly-defined-neural-networks-for-sequence-labeling.yaml",
     "papers/openreview-chaingpt.yaml",
@@ -882,7 +889,7 @@
     "survey_section": [
       {
         "label": "architecture/depth-control",
-        "count": 101
+        "count": 102
       },
       {
         "label": "training/supervision-optimization",
@@ -890,19 +897,19 @@
       },
       {
         "label": "capabilities/efficiency",
-        "count": 79
+        "count": 81
       },
       {
         "label": "scaling/test-time",
-        "count": 68
-      },
-      {
-        "label": "understanding/failure-modes",
-        "count": 57
+        "count": 69
       },
       {
         "label": "architecture/residual-init",
-        "count": 55
+        "count": 58
+      },
+      {
+        "label": "understanding/failure-modes",
+        "count": 58
       },
       {
         "label": "training/retrofitting",
@@ -910,14 +917,18 @@
       },
       {
         "label": "systems/kv-memory",
-        "count": 49
+        "count": 50
       },
       {
         "label": "applications/vision",
-        "count": 47
+        "count": 48
       },
       {
         "label": "understanding/interpretability",
+        "count": 47
+      },
+      {
+        "label": "architecture/topology",
         "count": 46
       },
       {
@@ -925,12 +936,8 @@
         "count": 44
       },
       {
-        "label": "architecture/topology",
-        "count": 44
-      },
-      {
         "label": "architecture/state-memory",
-        "count": 42
+        "count": 44
       },
       {
         "label": "architecture/sharing",
@@ -946,7 +953,7 @@
       },
       {
         "label": "applications/graphs-science",
-        "count": 36
+        "count": 37
       },
       {
         "label": "scaling/compute-optimal",
@@ -969,16 +976,16 @@
         "count": 29
       },
       {
+        "label": "understanding/why",
+        "count": 28
+      },
+      {
         "label": "capabilities/expressivity",
         "count": 27
       },
       {
-        "label": "understanding/why",
-        "count": 26
-      },
-      {
         "label": "open-problems/diffusion",
-        "count": 24
+        "count": 26
       },
       {
         "label": "open-problems/depth-into-time",
@@ -1012,19 +1019,19 @@
     "loop_topology": [
       {
         "label": "whole-stack",
-        "count": 195
+        "count": 196
       },
       {
         "label": "prelude-core-coda",
-        "count": 112
+        "count": 116
       },
       {
         "label": "unspecified",
-        "count": 69
+        "count": 70
       },
       {
         "label": "partial",
-        "count": 55
+        "count": 56
       },
       {
         "label": "hierarchical",
@@ -1042,11 +1049,11 @@
     "sharing": [
       {
         "label": "full",
-        "count": 471
+        "count": 476
       },
       {
         "label": "partial-adapter",
-        "count": 49
+        "count": 51
       },
       {
         "label": "expert-routed",
@@ -1060,7 +1067,7 @@
     "depth_control": [
       {
         "label": "fixed",
-        "count": 286
+        "count": 291
       },
       {
         "label": "adaptive-halting",
@@ -1068,7 +1075,7 @@
       },
       {
         "label": "unspecified",
-        "count": 61
+        "count": 62
       },
       {
         "label": "convergence",
@@ -1076,29 +1083,29 @@
       },
       {
         "label": "sampled-train",
-        "count": 54
+        "count": 55
       }
     ],
     "claims": [
       {
         "label": "compute-efficiency",
-        "count": 195
+        "count": 199
       },
       {
         "label": "param-efficiency",
-        "count": 157
+        "count": 160
       },
       {
         "label": "test-time-scaling",
-        "count": 97
-      },
-      {
-        "label": "memory-efficiency",
-        "count": 74
+        "count": 98
       },
       {
         "label": "failure-mode",
-        "count": 73
+        "count": 75
+      },
+      {
+        "label": "memory-efficiency",
+        "count": 75
       },
       {
         "label": "stability",
@@ -1114,13 +1121,13 @@
       },
       {
         "label": "data-efficiency",
-        "count": 25
+        "count": 26
       }
     ],
     "comparison": [
       {
         "label": "iso-param",
-        "count": 89
+        "count": 92
       },
       {
         "label": "unclear",
@@ -1128,11 +1135,11 @@
       },
       {
         "label": "iso-flop",
-        "count": 56
+        "count": 57
       },
       {
         "label": "iso-depth",
-        "count": 53
+        "count": 55
       }
     ]
   }

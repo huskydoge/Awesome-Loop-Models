@@ -1,0 +1,26 @@
+title: 'Graph-Looped Transformer'
+authors:
+- Michael K. Chen
+- Samip Dahal
+- Akshay Vegesna
+year: 2026
+published_date: "2026-12-15"
+added_date: "2026-12-16"
+venue: arXiv
+survey_section:
+- architecture/topology
+- capabilities/efficiency
+- architecture/residual-init
+loop_topology: whole-stack
+sharing: full
+depth_control: fixed
+claims:
+- data-efficiency
+- param-efficiency
+comparison:
+- iso-param
+survey_core: false
+desc: 'Introduces GLT, which connects distinct decoder blocks as a complete graph and reuses the graph for eight cycles; trained on 30M tokens, it lowers validation loss by 0.14-0.16 nats against parameter-capped sequential baselines.'
+links:
+  arxiv: https://arxiv.org/abs/2612.23876
+  github: https://github.com/michaelchen-lab/graph-looped-transformers
