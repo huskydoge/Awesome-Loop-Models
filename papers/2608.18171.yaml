@@ -27,8 +27,8 @@ links:
   alphaxiv: https://www.alphaxiv.org/abs/2608.18171
 citations: 6
 citation_sources:
-  semantic_scholar: 5
+  semantic_scholar: 6
   openalex: 6
   opencitations: 0
-citation_source_best: openalex
-metrics_updated: '2026-12-16'
+citation_source_best: semantic_scholar
+metrics_updated: '2026-12-17'

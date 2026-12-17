@@ -41,14 +41,14 @@ links:
   comment:
   - label: Reza Bayat reading list (#12)
     url: https://x.com/reza_byt/status/2045168844658950392?s=20
-citations: 259
-metrics_updated: '2026-12-16'
+citations: 262
+metrics_updated: '2026-12-17'
 github_stars: 665
 star_sources:
   github_api: 665
 star_source_best: github_api
 citation_sources:
-  semantic_scholar: 259
+  semantic_scholar: 262
   opencitations: 0
   openalex: 257
 citation_source_best: semantic_scholar

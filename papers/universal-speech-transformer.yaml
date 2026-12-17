@@ -24,7 +24,7 @@ desc: Adapts the Universal Transformer to speech recognition with shared iterati
 links:
   paper: https://www.isca-archive.org/interspeech_2020/zhao20i_interspeech.html
 citation_source_best: semantic_scholar
-citations: 4
+citations: 5
 citation_sources:
-  semantic_scholar: 4
-metrics_updated: '2026-09-07'
+  semantic_scholar: 5
+metrics_updated: '2026-12-17'

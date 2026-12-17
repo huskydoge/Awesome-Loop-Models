@@ -32,6 +32,6 @@ citation_source_best: openalex
 citations: 12
 citation_sources:
   opencitations: 0
-  semantic_scholar: 10
+  semantic_scholar: 11
   openalex: 12
-metrics_updated: '2026-12-16'
+metrics_updated: '2026-12-17'
