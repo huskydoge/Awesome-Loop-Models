@@ -289,6 +289,19 @@ class DailyBriefingBuildTests(unittest.TestCase):
         self.assertEqual(briefing["candidates"][0]["id"], "2604.21999")
         self.assertNotIn("run_id", briefing)
 
+    def test_briefings_reject_citation_tracking_notes(self):
+        for note in (
+            "- **Cites Jane's work:** Deep Loops, as related work.",
+            "Three of the additions cite Jane Doe's work.",
+            "None of today's additions cites Jane\nDoe's work.",
+            "Neither paper cites the maintainer's work.",
+        ):
+            with self.subTest(note=note), self.assertRaisesRegex(ValueError, "citation-tracking"):
+                build.reject_citation_notes(note, "briefings/2026/04/2026-04-28.md")
+        build.reject_citation_notes(
+            "The paper cites no baseline, and this work builds on the authors' earlier work.", "briefing"
+        )
+
     def test_load_briefings_keeps_every_briefing_content_for_internal_consumers(self):
         with TemporaryDirectory() as tmpdir:
             briefings_dir = Path(tmpdir) / "briefings"
