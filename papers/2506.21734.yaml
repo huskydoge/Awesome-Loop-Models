@@ -38,8 +38,8 @@ citation_sources:
   openalex: 331
   opencitations: 0
 citation_source_best: openalex
-metrics_updated: '2026-12-17'
+metrics_updated: '2026-12-18'
 star_source_best: github_api
-github_stars: 12678
+github_stars: 12675
 star_sources:
-  github_api: 12678
+  github_api: 12675

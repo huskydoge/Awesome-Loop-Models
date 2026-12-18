@@ -27,13 +27,13 @@ links:
   alphaxiv: https://www.alphaxiv.org/abs/2609.17184
   github: https://github.com/kaist-flexml-lab/loopspec
 citation_source_best: semantic_scholar
-citations: 30
+citations: 32
 citation_sources:
-  semantic_scholar: 30
+  semantic_scholar: 32
   opencitations: 0
   openalex: 27
-metrics_updated: '2026-12-17'
+metrics_updated: '2026-12-18'
 star_source_best: github_api
-github_stars: 30
+github_stars: 31
 star_sources:
-  github_api: 30
+  github_api: 31
