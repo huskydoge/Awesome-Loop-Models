@@ -1,0 +1,23 @@
+title: 'Trading Loops for Layers: Distilling Recurrent-Depth Transformers into Feed-Forward Students'
+authors:
+  - James O'Neill
+  - Fergal Reid
+year: 2026
+published_date: "2026-12-16"
+added_date: "2026-12-17"
+venue: arXiv
+survey_section:
+  - training/post-training
+  - capabilities/efficiency
+  - architecture/sharing
+loop_topology: unspecified
+sharing: partial-adapter
+depth_control: fixed
+claims:
+  - compute-efficiency
+comparison:
+  - iso-flop
+survey_core: false
+desc: "Unrolls pretrained looped models into untied or per-step-adapter students; at matched layer evaluations Ouro-1.4B students gain 11.1, 3.3 and 1.1 points at one, two and three loops, but trail the three-loop teacher by 3.5 points on generative reasoning."
+links:
+  arxiv: https://arxiv.org/abs/2612.26865
