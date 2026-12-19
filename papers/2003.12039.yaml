@@ -25,11 +25,11 @@ links:
 citation_source_best: openalex
 citations: 5282
 citation_sources:
-  semantic_scholar: 4780
+  semantic_scholar: 4788
   openalex: 5282
   opencitations: 8
 star_source_best: github_api
-github_stars: 4130
+github_stars: 4133
 star_sources:
-  github_api: 4130
-metrics_updated: '2026-12-18'
+  github_api: 4133
+metrics_updated: '2026-12-19'

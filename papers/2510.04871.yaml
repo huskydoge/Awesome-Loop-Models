@@ -28,10 +28,10 @@ citations: 307
 citation_sources:
   openalex: 307
   opencitations: 0
-  semantic_scholar: 229
+  semantic_scholar: 230
 citation_source_best: openalex
-metrics_updated: '2026-12-17'
-github_stars: 6536
+metrics_updated: '2026-12-19'
+github_stars: 6535
 star_sources:
-  github_api: 6536
+  github_api: 6535
 star_source_best: github_api
