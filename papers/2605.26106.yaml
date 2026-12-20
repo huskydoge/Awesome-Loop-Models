@@ -9,7 +9,9 @@ authors:
 year: 2026
 published_date: '2026-05-25'
 added_date: '2026-05-27'
-venue: arXiv
+venue: NeurIPS
+peer_reviewed: true
+venue_source: https://neurips.cc/virtual/2026/poster/152196
 survey_section:
 - architecture/hybrid
 - open-problems/diffusion

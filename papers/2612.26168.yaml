@@ -1,0 +1,22 @@
+title: 'Iteration- and Coordinate-Adaptive Feature Modulation for Zero-Shot Self-Supervised Accelerated MRI Reconstruction'
+authors:
+  - Namgyu Han
+  - Sunju Kim
+  - Tae Hyung Kim
+  - Jaejin Cho
+year: 2026
+published_date: "2026-12-16"
+added_date: "2026-12-17"
+venue: arXiv
+survey_section:
+  - applications/vision
+  - architecture/sharing
+loop_topology: whole-stack
+sharing: partial-adapter
+depth_control: fixed
+claims: []
+comparison: []
+survey_core: false
+desc: "Introduces GUIDE, which modulates a CNN denoiser shared across eight unrolled MRI reconstruction stages with gains and biases set by position and iteration, cutting reconstruction error (NRMSE) by 5.7-12.4% against the unmodulated shared network for 9.8% more parameters."
+links:
+  arxiv: https://arxiv.org/abs/2612.26168

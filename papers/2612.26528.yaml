@@ -1,0 +1,27 @@
+title: 'SinkLoop: Aligned Shallow-Prefill KV Reuse for Long-Context Recurrent-Depth Language Models'
+authors:
+  - Zuowei Zhang
+  - Xiaotian Li
+  - Siyuan Li
+  - Te Sun
+  - Shipeng Luo
+  - Chenghao Sun
+  - Hanbo Song
+year: 2026
+published_date: "2026-12-16"
+added_date: "2026-12-17"
+venue: arXiv
+survey_section:
+  - systems/kv-memory
+loop_topology: unspecified
+sharing: full
+depth_control: fixed
+claims:
+  - memory-efficiency
+  - compute-efficiency
+comparison: []
+survey_core: false
+desc: "Shows that reusing early-loop KV in later loops fails because it displaces the attention sink, then pins four positions, rescales the rest and deepens 10% of tokens, saving 63-68% of prefix KV and prefill compute on Ouro and Huginn at near full-depth LongBench F1."
+links:
+  arxiv: https://arxiv.org/abs/2612.26528
+  github: https://github.com/Joey-Zhang04/SinkLoop

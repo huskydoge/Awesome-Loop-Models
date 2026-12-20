@@ -9,7 +9,9 @@ authors:
 year: 2026
 published_date: '2026-06-16'
 added_date: '2026-06-17'
-venue: arXiv
+venue: LIT Workshop @ ICLR
+peer_reviewed: true
+venue_source: https://iclr.cc/virtual/2026/10016666
 survey_section:
 - training/supervision-optimization
 - architecture/residual-init
