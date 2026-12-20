@@ -25,10 +25,10 @@ desc: Shows that in Huginn-0125 and Raven-Llama only late loops need accurate pr
   89% of high-error tail positions, and self-speculation hits 2.58x.
 links:
   arxiv: https://arxiv.org/abs/2610.34436
-citation_source_best: openalex
+citation_source_best: semantic_scholar
 citations: 2
 citation_sources:
-  semantic_scholar: 1
+  semantic_scholar: 2
   opencitations: 0
   openalex: 2
-metrics_updated: '2026-12-17'
+metrics_updated: '2026-12-18'

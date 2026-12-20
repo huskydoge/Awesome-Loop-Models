@@ -34,12 +34,12 @@ links:
   github: https://github.com/sapientinc/HRM
 citations: 331
 citation_sources:
-  semantic_scholar: 248
+  semantic_scholar: 250
   openalex: 331
   opencitations: 0
 citation_source_best: openalex
-metrics_updated: '2026-12-17'
+metrics_updated: '2026-12-19'
 star_source_best: github_api
-github_stars: 12678
+github_stars: 12674
 star_sources:
-  github_api: 12678
+  github_api: 12674
