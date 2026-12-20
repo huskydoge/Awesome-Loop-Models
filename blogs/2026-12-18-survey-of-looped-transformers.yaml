@@ -1,0 +1,25 @@
+title: "Why Looped Transformer Papers Seem to Contradict Each Other (and A Survey of Looped Transformers)"
+authors:
+  - "Haoyang Su"
+year: 2026
+published_date: "2026-12-18"
+added_date: "2026-12-20"
+venue: "Hugging Face Blog"
+
+survey_section:
+  - "capabilities/efficiency"
+  - "architecture/topology"
+  - "systems/kv-cache"
+  - "open-problems/safety"
+
+desc: >
+  Synthesizes 670 looped Transformer works through December 2026 around four
+  coupled trade-offs (expressivity vs. factual capacity per FLOP, iteration
+  stability, weight reuse vs. serving KV memory, and variable-depth safety),
+  accompanied by a 250-page survey PDF and directory of 77 Hugging Face
+  checkpoints and 166 open-source codebases.
+
+links:
+  blog: "https://huggingface.co/blog/Hoyant-Su/why-looped-transformer-papers-seem-to-contradict-e"
+  github: "https://github.com/Hoyant-Su/Looped-Transformers"
+  project: "https://hoyant-su.github.io/Looped-Transformers/"
