@@ -1,0 +1,22 @@
+title: 'How Much Can Loops Replace Parameters? Sharp Parameter-Computation Frontiers for Looped Neural Networks'
+authors:
+  - Enming Liang
+  - Minghua Chen
+year: 2026
+published_date: "2026-12-17"
+added_date: "2026-12-20"
+venue: arXiv
+survey_section:
+  - capabilities/expressivity
+  - capabilities/efficiency
+loop_topology: unspecified
+sharing: unspecified
+depth_control: fixed
+claims:
+  - expressivity
+  - param-efficiency
+comparison: []
+survey_core: false
+desc: "Proves that looped ReLU networks with J stored modules and T calls approximate unit-Lipschitz functions on [0,1]^d with optimal worst-case error of order (JT)^(-1/d), so fewer modules can be traded for more calls, and shows that call order changes the rate even at equal per-module call counts."
+links:
+  arxiv: https://arxiv.org/abs/2612.29078
