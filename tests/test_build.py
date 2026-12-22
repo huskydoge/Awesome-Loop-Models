@@ -4877,8 +4877,13 @@ class DocumentationConsistencyTests(unittest.TestCase):
             READING_DESK_JS_PATH, README_HEADER_PATH, README_FOOTER_PATH, PR_TEMPLATE_PATH, FIX_ERROR_TEMPLATE_PATH,
             ISSUE_TEMPLATE_CONFIG_PATH, ISSUE_TEMPLATE_CONFIG_TEMPLATE_PATH, PAPER_TEMPLATE_PATH, BLOG_TEMPLATE_PATH,
         )
+        # Catalog rows in README.md quote the exact titles of listed works in <b>...</b>;
+        # an external work's own title may legitimately contain the word.
+        catalog_title = re.compile(r"<b>[^<]*</b>")
         for path in paths:
             for number, line in enumerate(path.read_text(encoding="utf-8").splitlines(), 1):
+                if path.name == "README.md":
+                    line = catalog_title.sub("", line)
                 remainder = preserved.sub("", line)
                 self.assertNotIn("survey", remainder.lower(), f"{path.name}:{number}: {line.strip()[:160]}")
         for text in (build.TAXONOMY_NOTE, build.BLOG_SECTION_DESC):

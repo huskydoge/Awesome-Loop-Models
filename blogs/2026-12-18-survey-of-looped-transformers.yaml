@@ -9,8 +9,8 @@ venue: "Hugging Face Blog"
 survey_section:
   - "capabilities/efficiency"
   - "architecture/topology"
-  - "systems/kv-cache"
-  - "open-problems/safety"
+  - "systems/kv-memory"
+  - "open-problems/monitorability-safety"
 
 desc: >
   Synthesizes 670 looped Transformer works through December 2026 around four
