@@ -58,7 +58,7 @@ List every section the entry belongs to; the first entry is its primary section.
 **§8 Understanding Why Looped Models Work**
 
 - `understanding/why` — §8.1 Why looped models work (9 / 29)
-- `understanding/interpretability` — §8.2 Mechanistic interpretability (29 / 51)
+- `understanding/interpretability` — §8.2 Mechanistic interpretability (29 / 50)
 - `understanding/failure-modes` — §8.3 When looping does not help: limits and failure modes (19 / 59)
 
 **§9 Applications**
@@ -75,7 +75,7 @@ List every section the entry belongs to; the first entry is its primary section.
 
 - `open-problems/diffusion` — §10.1 Unification with diffusion models (7 / 29)
 - `open-problems/depth-into-time` — §10.2 Folding depth into time (16 / 25)
-- `open-problems/monitorability-safety` — §10.3 Monitorability and safety (7 / 11)
+- `open-problems/monitorability-safety` — §10.3 Monitorability and safety (6 / 10)
 
 ## Loop topology (`loop_topology`)
 
@@ -87,13 +87,13 @@ Where the loop sits in the network (one value, papers only).
 - `hierarchical` (45)
 - `shifted-parallel` (28)
 - `implicit-fixed-point` (42)
-- `unspecified` (79)
+- `unspecified` (78)
 
 ## Sharing (`sharing`)
 
 How parameters are shared across iterations (one value, papers only).
 
-- `full` (500)
+- `full` (499)
 - `partial-adapter` (53)
 - `expert-routed` (13)
 - `unspecified` (13)
@@ -102,7 +102,7 @@ How parameters are shared across iterations (one value, papers only).
 
 How the number of iterations is decided (one value, papers only).
 
-- `fixed` (308)
+- `fixed` (307)
 - `sampled-train` (57)
 - `adaptive-halting` (95)
 - `convergence` (56)
@@ -120,7 +120,7 @@ What the paper argues looping buys or costs (list, papers only).
 - `length-generalization` (43)
 - `test-time-scaling` (100)
 - `stability` (57)
-- `failure-mode` (82)
+- `failure-mode` (81)
 
 ## Looped-vs-untied comparison (`comparison`)
 
