@@ -1,0 +1,26 @@
+title: 'Enabling DRAM- and Energy-Efficient Pipelined Self-Speculative Decoding of Looped Transformers on an Edge GPU'
+authors:
+  - Stef Cuyckens
+  - Robin Geens
+  - Chao Fang
+  - Marian Verhelst
+year: 2026
+published_date: "2026-12-21"
+added_date: "2026-12-22"
+venue: arXiv
+survey_section:
+  - systems/kv-memory
+  - systems/quantization-edge
+  - systems/batching-parallel
+loop_topology: whole-stack
+sharing: full
+depth_control: adaptive-halting
+claims:
+  - memory-efficiency
+  - compute-efficiency
+comparison: []
+survey_core: false
+desc: "Fine-tunes looped transformers to share one KV cache across loop iterations and adds lower-bit early-loop KV with early exit, shared page selection and an energy-aware speculation controller; on a Jetson AGX Thor at 32K context this cuts energy per token 2.0-3.5x and DRAM 2.4-3.1x versus LoopCache."
+links:
+  arxiv: https://arxiv.org/abs/2612.34918
+  hf: https://huggingface.co/Anonymous4953/looped-shared-kv

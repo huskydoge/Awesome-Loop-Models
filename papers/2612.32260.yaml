@@ -1,0 +1,21 @@
+title: 'Depth-Shallow Alignment: Diagnosing Safety Blind Spots in Recurrent-Depth Models'
+authors:
+  - Zesheng Shi
+  - Yuxuan Zhou
+year: 2026
+published_date: "2026-12-19"
+added_date: "2026-12-22"
+venue: arXiv
+survey_section:
+  - open-problems/monitorability-safety
+  - training/post-training
+loop_topology: whole-stack
+sharing: full
+depth_control: fixed
+claims:
+  - failure-mode
+comparison: []
+survey_core: false
+desc: "Shows that safety alignment of the recurrent-depth Ouro-1.4B leaves the shallowest loop depth least protected (12.4% ASR at one pass against at most 1.5% at two to four) and introduces LoopSafeDPO, which aligns every depth with a per-depth modulation and reaches the lowest worst-case ASR of 4.3%."
+links:
+  arxiv: https://arxiv.org/abs/2612.32260

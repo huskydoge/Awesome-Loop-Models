@@ -1,0 +1,28 @@
+title: 'Loop.xpu: Efficient Looped Language Model Inference on Heterogeneous Mobile SoCs'
+authors:
+  - Hailong Zou
+  - Taohong Han
+  - Maoliang Li
+  - Yuze Lei
+  - Jiayu Chen
+  - Zihao Zheng
+  - Jiawei Yang
+  - Xiang Chen
+year: 2026
+published_date: "2026-12-19"
+added_date: "2026-12-22"
+venue: arXiv
+survey_section:
+  - systems/quantization-edge
+  - systems/batching-parallel
+  - systems/kv-memory
+loop_topology: whole-stack
+sharing: full
+depth_control: fixed
+claims:
+  - compute-efficiency
+comparison: []
+survey_core: false
+desc: "Introduces Loop.xpu, a smartphone NPU/GPU runtime for looped LMs that adapts early-loop self-speculation to hardware cost, shares memory across execution plans and ranks KV blocks for early-loop sparse attention; it reaches 1.41-2.75x lossless decoding speedups over serial NPU execution on three looped models."
+links:
+  arxiv: https://arxiv.org/abs/2612.32117

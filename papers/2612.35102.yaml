@@ -1,0 +1,33 @@
+title: 'Post-Training Loops Work in Hybrid LLMs'
+authors:
+  - Binghui Xie
+  - Yangkai Wei
+  - Peiran Dong
+  - Tianyi Zhang
+  - Haoxiang Yang
+  - Qixiong Jiang
+  - Yifan Chang
+  - Zexi Li
+  - Kaiwen Zhou
+  - Yinchuan Li
+year: 2026
+published_date: "2026-12-21"
+added_date: "2026-12-22"
+venue: arXiv
+survey_section:
+  - training/retrofitting
+  - training/post-training
+  - architecture/hybrid
+  - systems/kv-memory
+loop_topology: prelude-core-coda
+sharing: full
+depth_control: fixed
+claims:
+  - compute-efficiency
+  - memory-efficiency
+comparison:
+  - iso-param
+survey_core: false
+desc: "Retrofits pretrained 9B and 27B hybrid Gated DeltaNet/attention LLMs to run their middle quarter twice through SFT and RLVR with a small input gate; looping beats matched single-pass models by 4.8 and 4.7 points at 1,024 thinking tokens, and sharing one attention cache keeps 91% of the gain."
+links:
+  arxiv: https://arxiv.org/abs/2612.35102

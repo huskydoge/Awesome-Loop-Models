@@ -1,0 +1,21 @@
+title: 'Beyond Recursion Depth: Understanding and Learning Update Strength in Token-Routed Recursive Transformers'
+authors:
+  - Yihao Fang
+  - Boxing Chen
+year: 2026
+published_date: "2026-12-19"
+added_date: "2026-12-22"
+venue: arXiv
+survey_section:
+  - architecture/residual-init
+  - architecture/depth-control
+loop_topology: prelude-core-coda
+sharing: full
+depth_control: adaptive-halting
+claims:
+  - stability
+comparison: []
+survey_core: false
+desc: "Adds zero-initialized ReZero-style residual gates to the extra passes of token-choice Mixture-of-Recursions, decoupling update size from recursion depth; after 29.70B tokens at depth three the gated variants reach FineWeb NLLs of 2.8679 and 2.8615 against 2.9163 for published Token-choice MoR."
+links:
+  arxiv: https://arxiv.org/abs/2612.32628
