@@ -1,0 +1,20 @@
+title: 'Pipelining the Loop Lattice: Exact Block-Speculative Decoding for Looped Language Models'
+authors:
+  - Runguo Li
+  - Zixiang Ni
+year: 2026
+published_date: "2026-12-20"
+added_date: "2026-12-22"
+venue: arXiv
+survey_section:
+  - systems/batching-parallel
+loop_topology: unspecified
+sharing: full
+depth_control: fixed
+claims:
+  - compute-efficiency
+comparison: []
+survey_core: false
+desc: "Introduces LoopLattice, a decoder that pipelines existing block drafters across the loops of a looped LM while committing only from the final loop, preserving exact greedy decoding; it raises single-request throughput over the fastest LoopMax rule by 16% on Ouro-1.4B and 26% on Ouro-2.6B."
+links:
+  arxiv: https://arxiv.org/abs/2612.33353

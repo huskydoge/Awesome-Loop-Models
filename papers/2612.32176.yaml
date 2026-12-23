@@ -1,0 +1,21 @@
+title: 'DISA: A Depth-Indexed Safety Audit for Looped Language Models'
+authors:
+  - Zesheng Shi
+  - Yuxuan Zhou
+year: 2026
+published_date: "2026-12-19"
+added_date: "2026-12-22"
+venue: arXiv
+survey_section:
+  - open-problems/monitorability-safety
+  - understanding/interpretability
+loop_topology: unspecified
+sharing: full
+depth_control: fixed
+claims:
+  - failure-mode
+comparison: []
+survey_core: false
+desc: "Introduces DISA, which applies geometric, minimal-pair and causal-proxy probes to the per-loop hidden states of Ouro, Raven and SenseNova-Loop-9B, finding that the teacher-forced refusal margin can move against attack success: one state transplant raises it 3.07 nats while ASR rises from 24% to 41%."
+links:
+  arxiv: https://arxiv.org/abs/2612.32176

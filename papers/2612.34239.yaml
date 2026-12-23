@@ -1,0 +1,25 @@
+title: 'Where Does Capability Go? Decomposing the Cost of Compressing LLMs into Recurrent-Depth Students'
+authors:
+  - Da-Yi Wu
+  - Xuyang Wu
+year: 2026
+published_date: "2026-12-21"
+added_date: "2026-12-22"
+venue: arXiv
+survey_section:
+  - training/retrofitting
+  - capabilities/efficiency
+  - architecture/depth-control
+loop_topology: prelude-core-coda
+sharing: full
+depth_control: adaptive-halting
+claims:
+  - param-efficiency
+  - failure-mode
+comparison:
+  - iso-param
+  - iso-depth
+survey_core: false
+desc: "Distills Qwen3-4B into recurrent-depth students that share and iterate nine middle layers, storing 22.6% fewer parameters, and attributes the MMLU loss to the distillation recipe (-25.0pp), folding capacity (-9.2pp) and effective depth (-11.1pp); a halting policy saves up to 48.6% of fold FLOPs."
+links:
+  arxiv: https://arxiv.org/abs/2612.34239
