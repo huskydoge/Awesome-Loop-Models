@@ -64,7 +64,7 @@ List every section the entry belongs to; the first entry is its primary section.
 **§9 Applications**
 
 - `applications/language-speech-multimodal` — §9.1 Language, code, speech, and multimodal tasks (34 / 44)
-- `applications/vision` — §9.2 Visual recognition, restoration, and generation (33 / 54)
+- `applications/vision` — §9.2 Visual recognition, restoration, and generation (32 / 53)
 - `applications/flow-3d` — §9.3 Flow, stereo, and 3D geometry (16 / 19)
 - `applications/graphs-science` — §9.4 Graphs, structured data, and scientific modeling (27 / 38)
 - `applications/embodied-other` — §9.5 Embodied AI and other domains (34 / 40)
@@ -83,7 +83,7 @@ Where the loop sits in the network (one value, papers only).
 
 - `whole-stack` (204)
 - `prelude-core-coda` (128)
-- `partial` (59)
+- `partial` (58)
 - `hierarchical` (45)
 - `shifted-parallel` (28)
 - `implicit-fixed-point` (42)
@@ -93,7 +93,7 @@ Where the loop sits in the network (one value, papers only).
 
 How parameters are shared across iterations (one value, papers only).
 
-- `full` (505)
+- `full` (504)
 - `partial-adapter` (53)
 - `expert-routed` (14)
 - `unspecified` (13)
@@ -102,7 +102,7 @@ How parameters are shared across iterations (one value, papers only).
 
 How the number of iterations is decided (one value, papers only).
 
-- `fixed` (310)
+- `fixed` (309)
 - `sampled-train` (58)
 - `adaptive-halting` (95)
 - `convergence` (56)
