@@ -26,13 +26,13 @@ links:
   alphaxiv: https://www.alphaxiv.org/abs/2610.13660
   github: https://github.com/AdrienDeliege/arc-training-budgets
 citation_source_best: semantic_scholar
-citations: 0
+citations: 1
 citation_sources:
-  semantic_scholar: 0
+  semantic_scholar: 1
   openalex: 0
   opencitations: 0
 star_source_best: github_api
 github_stars: 0
 star_sources:
   github_api: 0
-metrics_updated: '2026-10-13'
+metrics_updated: '2026-12-25'

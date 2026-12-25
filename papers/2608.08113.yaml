@@ -24,13 +24,13 @@ links:
   arxiv: https://arxiv.org/abs/2608.08113
   alphaxiv: https://www.alphaxiv.org/abs/2608.08113
   github: https://github.com/mdgspace/Think-Deep-Speak-Once-ReLIT
-citations: 1
+citations: 2
 citation_sources:
   semantic_scholar: 1
-  openalex: 1
+  openalex: 2
   opencitations: 0
-citation_source_best: semantic_scholar
-metrics_updated: '2026-11-08'
+citation_source_best: openalex
+metrics_updated: '2026-12-25'
 star_source_best: github_api
 github_stars: 3
 star_sources:

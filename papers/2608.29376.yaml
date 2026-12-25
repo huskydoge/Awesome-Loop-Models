@@ -26,10 +26,10 @@ desc: Tracks a 28M-parameter autoregressive Tiny Recursive Model across training
 links:
   arxiv: https://arxiv.org/abs/2608.29376
   alphaxiv: https://www.alphaxiv.org/abs/2608.29376
-citations: 0
+citations: 2
 citation_sources:
   semantic_scholar: 0
-  openalex: 0
+  openalex: 2
   opencitations: 0
-citation_source_best: semantic_scholar
-metrics_updated: '2026-09-03'
+citation_source_best: openalex
+metrics_updated: '2026-12-25'

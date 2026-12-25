@@ -28,10 +28,10 @@ desc: Serves looped language models at user-chosen recurrence depths with one Lo
   baselines on state-of-the-art serving systems.
 links:
   arxiv: https://arxiv.org/abs/2612.15467
-citation_source_best: semantic_scholar
-citations: 1
+citation_source_best: openalex
+citations: 3
 citation_sources:
-  semantic_scholar: 1
+  semantic_scholar: 2
   opencitations: 0
-  openalex: 1
-metrics_updated: '2026-12-17'
+  openalex: 3
+metrics_updated: '2026-12-25'

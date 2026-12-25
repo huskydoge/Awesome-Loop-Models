@@ -26,10 +26,10 @@ desc: Introduces PaPaSpec, which runs a prefix- and depth-causal parallel drafte
   out an untied 11-layer drafter.
 links:
   arxiv: https://arxiv.org/abs/2611.37439
-citation_source_best: semantic_scholar
-citations: 0
+citation_source_best: openalex
+citations: 1
 citation_sources:
   semantic_scholar: 0
   opencitations: 0
-  openalex: 0
-metrics_updated: '2026-12-02'
+  openalex: 1
+metrics_updated: '2026-12-25'

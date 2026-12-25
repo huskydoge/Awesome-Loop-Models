@@ -1,26 +1,35 @@
 title: 'On Second Thought: Refusal Recovery in Looped Language Models'
 authors:
-  - Alan Đurđević
-  - Petar Štika
-  - Laura Majer
-  - Jona te Lintelo
-  - Pin-Yu Chen
-  - Stjepan Picek
+- Alan Đurđević
+- Petar Štika
+- Laura Majer
+- Jona te Lintelo
+- Pin-Yu Chen
+- Stjepan Picek
 year: 2026
-published_date: "2026-12-16"
-added_date: "2026-12-17"
+published_date: '2026-12-16'
+added_date: '2026-12-17'
 venue: arXiv
 survey_section:
-  - open-problems/monitorability-safety
-  - understanding/interpretability
+- open-problems/monitorability-safety
+- understanding/interpretability
 loop_topology: unspecified
 sharing: full
 depth_control: fixed
 claims:
-  - failure-mode
+- failure-mode
 comparison:
-  - unclear
+- unclear
 survey_core: false
-desc: "Locates refusal-related neurons loop by loop in Dory, Ouro and Nanbeige and finds that they differ across loops despite shared weights; later loops restore refusal after first-loop interventions, though learned first-loop values defeat this in four of five settings."
+desc: Locates refusal-related neurons loop by loop in Dory, Ouro and Nanbeige and
+  finds that they differ across loops despite shared weights; later loops restore
+  refusal after first-loop interventions, though learned first-loop values defeat
+  this in four of five settings.
 links:
   arxiv: https://arxiv.org/abs/2612.26922
+citation_source_best: semantic_scholar
+citations: 0
+citation_sources:
+  semantic_scholar: 0
+  openalex: 0
+metrics_updated: '2026-12-25'

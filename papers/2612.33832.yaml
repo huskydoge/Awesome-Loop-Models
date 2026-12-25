@@ -1,23 +1,34 @@
-title: 'Learning When to Stop: Adaptive Depth for Spatial Gene Expression Prediction from Histology'
+title: 'Learning When to Stop: Adaptive Depth for Spatial Gene Expression Prediction
+  from Histology'
 authors:
-  - Koushik Howlader
-  - Tirtho Roy
-  - Md Tauhidul Islam
-  - Wei Le
+- Koushik Howlader
+- Tirtho Roy
+- Md Tauhidul Islam
+- Wei Le
 year: 2026
-published_date: "2026-12-21"
-added_date: "2026-12-22"
+published_date: '2026-12-21'
+added_date: '2026-12-22'
 venue: arXiv
 survey_section:
-  - applications/graphs-science
-  - architecture/depth-control
+- applications/graphs-science
+- architecture/depth-control
 loop_topology: whole-stack
 sharing: full
 depth_control: adaptive-halting
 claims:
-  - compute-efficiency
+- compute-efficiency
 comparison: []
 survey_core: false
-desc: "Introduces ADePT, which repeatedly applies one shared spatial-neighborhood Transformer block to each tissue spot with a learned per-spot halting router; across five spatial transcriptomics cohorts it reaches the best mean PCC and matches fixed four-step refinement with 56.7% fewer updates per spot."
+desc: Introduces ADePT, which repeatedly applies one shared spatial-neighborhood Transformer
+  block to each tissue spot with a learned per-spot halting router; across five spatial
+  transcriptomics cohorts it reaches the best mean PCC and matches fixed four-step
+  refinement with 56.7% fewer updates per spot.
 links:
   arxiv: https://arxiv.org/abs/2612.33832
+citation_source_best: semantic_scholar
+citations: 0
+citation_sources:
+  semantic_scholar: 0
+  openalex: 0
+  opencitations: 0
+metrics_updated: '2026-12-25'

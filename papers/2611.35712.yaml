@@ -39,14 +39,14 @@ desc: Reviews looped Transformers for language modeling along architecture, trai
 links:
   arxiv: https://arxiv.org/abs/2611.35712
   github: https://github.com/ngocdaobao/A-Literature-Review-of-Looped-Transformers
-citation_source_best: semantic_scholar
-citations: 1
+citation_source_best: openalex
+citations: 3
 citation_sources:
   semantic_scholar: 1
   opencitations: 0
-  openalex: 1
+  openalex: 3
 star_source_best: github_api
-github_stars: 136
+github_stars: 138
 star_sources:
-  github_api: 136
-metrics_updated: '2026-12-17'
+  github_api: 138
+metrics_updated: '2026-12-25'

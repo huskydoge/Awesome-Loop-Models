@@ -30,10 +30,10 @@ desc: Studies looped Transformers that repeatedly apply a shared Transformer blo
 links:
   arxiv: https://arxiv.org/abs/2606.29983
   alphaxiv: https://www.alphaxiv.org/abs/2606.29983
-citations: 10
+citations: 12
 citation_sources:
   semantic_scholar: 10
-  openalex: 10
+  openalex: 12
   opencitations: 0
-citation_source_best: semantic_scholar
-metrics_updated: '2026-12-02'
+citation_source_best: openalex
+metrics_updated: '2026-12-25'

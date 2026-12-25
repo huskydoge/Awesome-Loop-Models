@@ -32,13 +32,13 @@ links:
   arxiv: https://arxiv.org/abs/2610.25076
   github: https://github.com/LUMIA-Group/P2N
 citation_source_best: semantic_scholar
-citations: 1
+citations: 2
 citation_sources:
-  semantic_scholar: 1
+  semantic_scholar: 2
   openalex: 1
   opencitations: 0
 star_source_best: github_api
 github_stars: 4
 star_sources:
   github_api: 4
-metrics_updated: '2026-12-02'
+metrics_updated: '2026-12-25'

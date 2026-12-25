@@ -1,26 +1,36 @@
-title: 'ConvNets Beat Transformers in Parameter-Matched Looped Vision Models'
+title: ConvNets Beat Transformers in Parameter-Matched Looped Vision Models
 authors:
-  - Chaohao Yang
-  - Jin Hong Moon
-  - Anand Bhattad
+- Chaohao Yang
+- Jin Hong Moon
+- Anand Bhattad
 year: 2026
-published_date: "2026-12-22"
-added_date: "2026-12-23"
+published_date: '2026-12-22'
+added_date: '2026-12-23'
 venue: arXiv
 survey_section:
-  - applications/vision
-  - capabilities/efficiency
-  - architecture/topology
+- applications/vision
+- capabilities/efficiency
+- architecture/topology
 loop_topology: partial
 sharing: full
 depth_control: fixed
 claims:
-  - param-efficiency
+- param-efficiency
 comparison:
-  - iso-param
-  - iso-depth
+- iso-param
+- iso-depth
 survey_core: false
-desc: "Introduces Looped ConvNeXt, a ConvNeXt V2 backbone that chooses per stage how many distinct blocks to learn and how often to repeat them; at about 10 GFLOPs a 12M-parameter model reaches 81.53% ImageNet top-1 against 79.50% for a parameter-matched looped ViT, and it also leads in DINO and image generation."
+desc: Introduces Looped ConvNeXt, a ConvNeXt V2 backbone that chooses per stage how
+  many distinct blocks to learn and how often to repeat them; at about 10 GFLOPs a
+  12M-parameter model reaches 81.53% ImageNet top-1 against 79.50% for a parameter-matched
+  looped ViT, and it also leads in DINO and image generation.
 links:
   arxiv: https://arxiv.org/abs/2612.37755
   project: https://looped-convnext.github.io/
+citation_source_best: semantic_scholar
+citations: 0
+citation_sources:
+  semantic_scholar: 0
+  openalex: 0
+  opencitations: 0
+metrics_updated: '2026-12-25'

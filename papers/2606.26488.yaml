@@ -28,10 +28,10 @@ desc: Analyzes compression of TRM/HRM recursive reasoners, finding that naïve I
 links:
   arxiv: https://arxiv.org/abs/2606.26488
   alphaxiv: https://www.alphaxiv.org/abs/2606.26488
-citations: 4
+citations: 5
 citation_sources:
   semantic_scholar: 4
-  openalex: 4
+  openalex: 5
   opencitations: 0
-citation_source_best: semantic_scholar
-metrics_updated: '2026-12-02'
+citation_source_best: openalex
+metrics_updated: '2026-12-25'

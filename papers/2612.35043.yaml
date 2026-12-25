@@ -1,23 +1,33 @@
 title: 'The Depth Tax: How Looped Language Models Spend Recurrence Across Languages'
 authors:
-  - Harshitha Chollangi
-  - Sri Surya Sameer Vaddhiparthy
-  - SVSLN Surya Suhas Vaddhiparthy
+- Harshitha Chollangi
+- Sri Surya Sameer Vaddhiparthy
+- SVSLN Surya Suhas Vaddhiparthy
 year: 2026
-published_date: "2026-12-21"
-added_date: "2026-12-22"
+published_date: '2026-12-21'
+added_date: '2026-12-22'
 venue: arXiv
 survey_section:
-  - understanding/why
-  - architecture/depth-control
-  - understanding/interpretability
+- understanding/why
+- architecture/depth-control
+- understanding/interpretability
 loop_topology: unspecified
 sharing: full
 depth_control: adaptive-halting
 claims:
-  - failure-mode
+- failure-mode
 comparison: []
 survey_core: false
-desc: "Reads every loop of Ouro, Huginn and a recurrence-retrofitted Llama in 29 languages, finding that loops remove 31-71% of loss for non-English resource classes against 20-33% for English, and that English-tuned exit rules cost other languages more depth until per-language thresholds narrow the gap."
+desc: Reads every loop of Ouro, Huginn and a recurrence-retrofitted Llama in 29 languages,
+  finding that loops remove 31-71% of loss for non-English resource classes against
+  20-33% for English, and that English-tuned exit rules cost other languages more
+  depth until per-language thresholds narrow the gap.
 links:
   arxiv: https://arxiv.org/abs/2612.35043
+citation_source_best: semantic_scholar
+citations: 1
+citation_sources:
+  semantic_scholar: 1
+  openalex: 0
+  opencitations: 0
+metrics_updated: '2026-12-25'

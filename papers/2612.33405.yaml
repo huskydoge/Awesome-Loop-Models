@@ -1,24 +1,39 @@
-title: 'When Looping Breaks Benign Overfitting: Spectral Sharpening and Statistical Overthinking in Looped Transformers'
+title: 'When Looping Breaks Benign Overfitting: Spectral Sharpening and Statistical
+  Overthinking in Looped Transformers'
 authors:
-  - Haonan Xiao
-  - Chunlin Li
+- Haonan Xiao
+- Chunlin Li
 year: 2026
-published_date: "2026-12-20"
-added_date: "2026-12-22"
+published_date: '2026-12-20'
+added_date: '2026-12-22'
 venue: arXiv
 survey_section:
-  - understanding/failure-modes
-  - scaling/test-time
-  - capabilities/expressivity
+- understanding/failure-modes
+- scaling/test-time
+- capabilities/expressivity
 loop_topology: whole-stack
 sharing: full
 depth_control: fixed
 claims:
-  - failure-mode
-  - test-time-scaling
+- failure-mode
+- test-time-scaling
 comparison: []
 survey_core: false
-desc: "Proves for looped linear in-context regression that multi-loop training prunes weak spectral tail directions, so extra test loops strip implicit regularization and drive a stable model toward harmful interpolation; restoring the tail cuts limiting risk by 57%, and a label-free signal flags overthinking in Ouro-1.4B."
+desc: Proves for looped linear in-context regression that multi-loop training prunes
+  weak spectral tail directions, so extra test loops strip implicit regularization
+  and drive a stable model toward harmful interpolation; restoring the tail cuts limiting
+  risk by 57%, and a label-free signal flags overthinking in Ouro-1.4B.
 links:
   arxiv: https://arxiv.org/abs/2612.33405
   github: https://github.com/haonan-xiao/looped-overthinking
+citation_source_best: semantic_scholar
+citations: 0
+citation_sources:
+  semantic_scholar: 0
+  openalex: 0
+  opencitations: 0
+star_source_best: github_api
+github_stars: 1
+star_sources:
+  github_api: 1
+metrics_updated: '2026-12-25'

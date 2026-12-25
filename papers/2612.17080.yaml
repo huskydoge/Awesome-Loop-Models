@@ -36,10 +36,10 @@ desc: Exits prefill halfway through a Prelude-Core-Coda loop, sending only the l
   speeds time to first token 1.92-1.98x at 128K.
 links:
   arxiv: https://arxiv.org/abs/2612.17080
-citation_source_best: semantic_scholar
-citations: 0
+citation_source_best: openalex
+citations: 1
 citation_sources:
   semantic_scholar: 0
-  openalex: 0
+  openalex: 1
   opencitations: 0
-metrics_updated: '2026-12-16'
+metrics_updated: '2026-12-25'
