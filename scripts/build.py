@@ -8,6 +8,8 @@ Reads all papers/*.yaml and blogs/*.yaml files and generates:
   2. submission-meta.json — minimal tag/path inventory consumed by submit.html
   3. README.md     — the GitHub repository README
   4. TAGS.md       — contributor-facing tag reference
+  5. index.html, sw.js, assets/dist/ — the served site, compiled from web/index.html
+                     and assets/ by scripts/build_site.mjs (needs Node)
 
 The paper/blog YAML files are the source of truth.
 """
@@ -17,6 +19,8 @@ from __future__ import annotations
 import hashlib
 import json
 import re
+import shutil
+import subprocess
 from collections import Counter, defaultdict
 from datetime import date, datetime, timezone
 from html import escape
@@ -81,6 +85,8 @@ HEADER_FILE = Path(__file__).parent / "README_HEADER.md"
 FOOTER_FILE = Path(__file__).parent / "README_FOOTER.md"
 REPO_META_FILE = REPO_ROOT / "repo_meta.json"
 REPO_META_JS_OUT = REPO_ROOT / "assets" / "repo-meta.js"
+# Small first-page previews written by scripts/fetch_thumbnails.py.
+THUMBS_DIR = REPO_ROOT / "assets" / "thumbs"
 ISSUE_TEMPLATE_CONFIG_TEMPLATE_FILE = REPO_ROOT / ".github" / "ISSUE_TEMPLATE" / "config.template.yml"
 ISSUE_TEMPLATE_CONFIG_OUT = REPO_ROOT / ".github" / "ISSUE_TEMPLATE" / "config.yml"
 CATALOG_TIME_ZONE = ZoneInfo("America/New_York")
@@ -377,6 +383,8 @@ def normalize_comment_links(raw_comment: object) -> list[dict]:
             url = str(raw_url).strip() if raw_url is not None else ""
             label = str(raw_label).strip() if raw_label is not None else ""
         if url:
+            if not re.match(r"https?://[^/\s]+\S*$", url):
+                raise ValueError(f"comment links must be complete http(s) URLs: {url!r}")
             rows.append((label, url))
 
     if not rows:
@@ -392,9 +400,21 @@ def normalize_comment_links(raw_comment: object) -> list[dict]:
     return out
 
 
+def validate_link_addresses(links: dict, source: str) -> None:
+    """Accept only complete http(s) addresses, because every link becomes a clickable button on the site."""
+    for key, value in links.items():
+        if value in (None, "") or key in {"comment", "comments"}:
+            continue
+        parsed = urlparse(value) if isinstance(value, str) else None
+        if (parsed is None or parsed.scheme not in {"http", "https"} or not parsed.hostname
+                or any(char.isspace() for char in value)):
+            raise ValueError(f"{source}: links.{key} must be a complete http(s) URL")
+
+
 def validate_links(links: dict, source: str) -> None:
     if not isinstance(links, dict):
         raise ValueError(f"{source}: links must be a mapping")
+    validate_link_addresses(links, source)
     if not any(links.get(key) for key in ("arxiv", "paper", "openreview")):
         raise ValueError(f"{source}: at least one of links.arxiv, links.paper, or links.openreview is required")
 
@@ -404,6 +424,7 @@ def validate_links(links: dict, source: str) -> None:
 def validate_blog_links(links: dict, source: str) -> None:
     if not isinstance(links, dict):
         raise ValueError(f"{source}: links must be a mapping")
+    validate_link_addresses(links, source)
     if not links.get("blog"):
         raise ValueError(f"{source}: blogs require links.blog")
 
@@ -764,7 +785,7 @@ def serialize_browser_entry(entry: dict) -> dict:
     The projection avoids redundant copies: ``authors_list`` replaces the joined
     ``authors`` string, ``community_comments`` replaces its ``comments`` alias,
     ``entry_type`` is emitted only for non-paper entries, and a derivable AlphaXiv
-    link is omitted. index.html restores each of these in ``preparePaperRecord``.
+    link is omitted. ``thumb`` marks papers with a stored preview image. index.html restores each of these in ``preparePaperRecord``.
     """
     browser_fields = (
         "id",
@@ -802,6 +823,8 @@ def serialize_browser_entry(entry: dict) -> dict:
         browser_entry["community_comments"] = entry["comments"]
     if isinstance(browser_entry.get("links"), dict):
         browser_entry["links"] = compact_browser_links(browser_entry["links"])
+    if entry.get("id") and (THUMBS_DIR / f"{entry['id']}.webp").is_file():
+        browser_entry["thumb"] = 1
     return browser_entry
 
 
@@ -1451,6 +1474,19 @@ def build_readme(papers: list[dict], blogs: list[dict], repo_meta: dict) -> None
     print(f"✓ README.md    — {len(papers)} papers, {len(blogs)} blogs")
 
 
+def build_site() -> None:
+    """Compile the served page, which carries the newest papers and the current catalog hashes."""
+    node = shutil.which("node")
+    if node is None:
+        # The committed page still works: the browser notices the newer catalog and re-renders the list.
+        print("! index.html   — skipped: install Node 18 or newer to refresh the served page")
+        return
+    result = subprocess.run([node, str(REPO_ROOT / "scripts" / "build_site.mjs")])
+    if result.returncode:
+        # Node has already printed the reason.
+        raise SystemExit("✗ index.html   — not rebuilt; the served page is unchanged")
+
+
 def build() -> None:
     repo_meta = load_repo_meta()
     papers = load_papers()
@@ -1462,6 +1498,7 @@ def build() -> None:
     build_tags_reference(papers, blogs)
     build_repo_meta_js(repo_meta)
     build_issue_template_config(repo_meta)
+    build_site()
 
     chapter_counts = Counter(chapter_of(primary_section(paper)) for paper in papers)
     for number, _, title in SURVEY_CHAPTERS:

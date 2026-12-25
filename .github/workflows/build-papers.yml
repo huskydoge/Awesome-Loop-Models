@@ -24,7 +24,9 @@ jobs:
           python-version: "3.11"
 
       - name: Install dependencies
-        run: pip install pyyaml
+        run: |
+          pip install pyyaml pillow
+          npm ci --prefix web --ignore-scripts
 
       - name: Validate YAML files
         run: |
@@ -38,7 +40,10 @@ jobs:
           print(f"Validated {len(papers)} paper YAML files and {len(blogs)} blog YAML files")
           EOF
 
-      - name: Build papers.json, briefing-latest.json, submission-meta.json, README.md, and TAGS.md
+      - name: Check that the committed site was built from the committed sources
+        run: python3 scripts/check_asset_budgets.py --site-sources-only
+
+      - name: Build the catalog files and the served site
         run: python3 scripts/build.py
 
       - name: Check static asset budgets
@@ -46,3 +51,6 @@ jobs:
 
       - name: Run unit tests
         run: python3 -m unittest discover -s tests -t . -p 'test_*.py'
+
+      - name: Check the reading desk script
+        run: node tests/reading-desk-check.cjs

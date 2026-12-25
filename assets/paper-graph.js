@@ -377,7 +377,7 @@
       + '</header>'
       + '<div class="graph-body">'
       + '  <div class="graph-canvas-wrap">'
-      + '    <svg id="graph-svg" class="graph-svg" viewBox="0 0 ' + WIDTH + ' ' + HEIGHT + '" role="img" aria-labelledby="graph-svg-title"><title id="graph-svg-title">Similar-papers graph</title></svg>'
+      + '    <svg id="graph-svg" class="graph-svg" viewBox="0 0 ' + WIDTH + ' ' + HEIGHT + '" role="group" aria-labelledby="graph-svg-title"><title id="graph-svg-title">Similar-papers graph</title></svg>'
       + '    <div class="graph-legend" aria-hidden="true">'
       + '      <span><i class="graph-legend-size"></i>Size: citations</span>'
       + '      <span><i class="graph-legend-year"></i>Shade: older → newer</span>'
@@ -404,6 +404,9 @@
       var recenter = event.target.closest('[data-graph-origin]');
       if (recenter) {
         setOrigin(recenter.getAttribute('data-graph-origin'));
+        // The pressed button is gone; continue from the new origin's title.
+        var heading = document.querySelector('#graph-selected h3');
+        if (heading) { heading.tabIndex = -1; heading.focus({ preventScroll: true }); }
         return;
       }
       var pick = event.target.closest('[data-graph-select]');
@@ -414,7 +417,10 @@
     });
     // A click on empty canvas space releases the pinned neighbourhood.
     document.getElementById('graph-svg').addEventListener('click', function(event) {
-      if (!event.target.closest('.graph-node')) clearPin();
+      if (event.target.closest('.graph-node')) return;
+      var near = nearestNode(this, event);
+      if (near) pinNode(near.id);
+      else clearPin();
     });
   }
 
@@ -525,7 +531,8 @@
     var el = comboElements();
     el.input.value = paper.title;
     closeCombo(false);
-    el.input.blur();
+    // Focus stays in the field for the next search; on touch it leaves so the keyboard closes.
+    if (window.matchMedia('(pointer: coarse)').matches) el.input.blur();
     setOrigin(paper.id);
   }
 
@@ -709,6 +716,20 @@
     restoreHighlight();
   }
 
+  /** On a phone the drawing shrinks to small dots: a tap that just misses one still means that paper. */
+  function nearestNode(svg, event) {
+    if (!current || !window.matchMedia('(pointer: coarse)').matches) return null;
+    var box = svg.getBoundingClientRect();
+    var scale = Math.min(box.width / WIDTH, box.height / HEIGHT);
+    var left = box.left + (box.width - WIDTH * scale) / 2;
+    var top = box.top + (box.height - HEIGHT * scale) / 2;
+    var reach = 24;
+    return current.nodes.reduce(function(best, node) {
+      var distance = Math.hypot(left + node.x * scale - event.clientX, top + node.y * scale - event.clientY);
+      return distance < reach && (!best || distance < best.distance) ? { id: node.id, distance: distance } : best;
+    }, null);
+  }
+
   /** Click on empty canvas space: release the pin and show the origin again. */
   function clearPin() {
     if (!pinnedId) return;
@@ -775,7 +796,12 @@
     buildShell();
     if (!ensureIndex()) {
       var list = document.getElementById('graph-list');
-      if (list) list.innerHTML = '<li class="graph-loading">Loading the catalog…</li>';
+      /* global CATALOG_DATA_ERROR, createCatalogRetryButton */
+      var failed = typeof CATALOG_DATA_ERROR !== 'undefined' && CATALOG_DATA_ERROR;
+      if (list) {
+        list.innerHTML = '<li class="graph-loading">' + (failed ? 'The catalog could not be loaded. ' : 'Loading the catalog…') + '</li>';
+        if (failed) list.firstChild.appendChild(createCatalogRetryButton());
+      }
       return;
     }
     if (!originId || !index.byId.has(originId)) originId = defaultOriginId();
