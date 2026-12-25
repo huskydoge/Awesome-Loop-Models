@@ -1,0 +1,24 @@
+title: 'Motion Boundary Detection with Pooled Global Context: Early Exit and Continual Learning on CompMo'
+authors:
+  - Andreas Hirnsperger
+  - Bertram Taetz
+year: 2026
+published_date: "2026-12-22"
+added_date: "2026-12-24"
+venue: arXiv
+survey_section:
+  - applications/vision
+  - architecture/depth-control
+  - understanding/failure-modes
+loop_topology: hierarchical
+sharing: full
+depth_control: adaptive-halting
+claims:
+  - compute-efficiency
+  - failure-mode
+comparison: []
+survey_core: false
+desc: "Adapts the Hierarchical Reasoning Model to 3D motion boundary detection and finds that a fixed one-cycle exit nearly matches learned and confidence-based halting over up to three cycles."
+links:
+  arxiv: https://arxiv.org/abs/2612.37880
+  github: https://github.com/andreashirnsperger108/ta-hrm-boundary-cl-paper

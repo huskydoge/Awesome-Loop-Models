@@ -1,0 +1,27 @@
+title: 'CONO: Chain of Neural Operators'
+authors:
+  - Maosen Tang
+  - Ning Wang
+  - Zhengxin Zhang
+  - Yifu Wang
+  - Claire Cardie
+  - Sainyam Galhotra
+  - Alex Townsend
+year: 2026
+published_date: "2026-12-23"
+added_date: "2026-12-24"
+venue: arXiv
+survey_section:
+  - applications/graphs-science
+  - architecture/state-memory
+loop_topology: whole-stack
+sharing: partial-adapter
+depth_control: fixed
+claims:
+  - param-efficiency
+comparison:
+  - iso-depth
+survey_core: false
+desc: "Replaces the untied layers of a neural operator with two shared blocks applied for several passes, each corrected by a convolutional check of the previous prediction, lowering PDE test error by 10.0-94.0% in 18 of 20 comparisons with 25-71% of the parameters."
+links:
+  arxiv: https://arxiv.org/abs/2612.38825
