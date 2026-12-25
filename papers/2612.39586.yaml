@@ -1,23 +1,35 @@
-title: 'Improving Speech Recognition with Deep Cross-Layer Attention and Encoder Looping'
+title: Improving Speech Recognition with Deep Cross-Layer Attention and Encoder Looping
 authors:
-  - Amit Kumar Singh Yadav
-  - Kratika Bhagtani
-  - Robert Xu
+- Amit Kumar Singh Yadav
+- Kratika Bhagtani
+- Robert Xu
 year: 2026
-published_date: "2026-12-23"
-added_date: "2026-12-24"
+published_date: '2026-12-23'
+added_date: '2026-12-24'
 venue: arXiv
 survey_section:
-  - applications/language-speech-multimodal
-  - training/retrofitting
-  - architecture/depth-control
+- applications/language-speech-multimodal
+- training/retrofitting
+- architecture/depth-control
 loop_topology: partial
 sharing: partial-adapter
 depth_control: adaptive-halting
 claims: []
 comparison: []
 survey_core: false
-desc: "Retrofits pretrained speech recognizers with cross-layer attention and repeats their last encoder blocks when predictions are uncertain, cutting word error rate by 2.72 points on average on far-field speech at 5 dB, though looping adds little."
+desc: Retrofits pretrained speech recognizers with cross-layer attention and repeats
+  their last encoder blocks when predictions are uncertain, cutting word error rate
+  by 2.72 points on average on far-field speech at 5 dB, though looping adds little.
 links:
   arxiv: https://arxiv.org/abs/2612.39586
   github: https://github.com/aksy1999/speech-dca-loop
+citation_source_best: semantic_scholar
+citations: 0
+citation_sources:
+  semantic_scholar: 0
+  opencitations: 0
+star_source_best: github_api
+github_stars: 2
+star_sources:
+  github_api: 2
+metrics_updated: '2026-12-25'

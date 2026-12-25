@@ -1,30 +1,42 @@
-title: 'Polyphase Looped Language Models'
+title: Polyphase Looped Language Models
 authors:
-  - Zekun Wang
-  - Shijie Geng
-  - Huiyuan Chen
-  - Chuanneng Sun
-  - Zekai Wang
-  - Yingqiang Ge
+- Zekun Wang
+- Shijie Geng
+- Huiyuan Chen
+- Chuanneng Sun
+- Zekai Wang
+- Yingqiang Ge
 year: 2026
-published_date: "2026-12-23"
-added_date: "2026-12-24"
+published_date: '2026-12-23'
+added_date: '2026-12-24'
 venue: arXiv
 survey_section:
-  - architecture/state-memory
-  - training/supervision-optimization
-  - capabilities/efficiency
+- architecture/state-memory
+- training/supervision-optimization
+- capabilities/efficiency
 loop_topology: prelude-core-coda
 sharing: full
 depth_control: fixed
 claims:
-  - param-efficiency
-  - data-efficiency
-  - stability
+- param-efficiency
+- data-efficiency
+- stability
 comparison:
-  - iso-param
+- iso-param
 survey_core: false
-desc: "Proposes a looped LM that shifts the converged loop state by K phases, runs the loop block once more on each copy in parallel and averages the K predictions, cutting validation loss by 0.037 to 0.058 against Parcae from 140M to 1.3B parameters."
+desc: Proposes a looped LM that shifts the converged loop state by K phases, runs
+  the loop block once more on each copy in parallel and averages the K predictions,
+  cutting validation loss by 0.037 to 0.058 against Parcae from 140M to 1.3B parameters.
 links:
   arxiv: https://arxiv.org/abs/2612.39608
   github: https://github.com/ndrsn0208/Polyphase-Looped-Language-Models
+citation_source_best: semantic_scholar
+citations: 0
+citation_sources:
+  semantic_scholar: 0
+  opencitations: 0
+star_source_best: github_api
+github_stars: 5
+star_sources:
+  github_api: 5
+metrics_updated: '2026-12-25'

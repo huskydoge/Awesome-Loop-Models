@@ -1,30 +1,44 @@
-title: 'Basil 1B: Building a Reasoning Diffusion Language Model with Resource-Efficient Training'
+title: 'Basil 1B: Building a Reasoning Diffusion Language Model with Resource-Efficient
+  Training'
 authors:
-  - Andrea Miele
-  - Riccardo Tripodi
-  - Robin Faro
-  - Kimon Protopapas
-  - Aurelien Lucchi
-  - Ilija Bogunovic
+- Andrea Miele
+- Riccardo Tripodi
+- Robin Faro
+- Kimon Protopapas
+- Aurelien Lucchi
+- Ilija Bogunovic
 year: 2026
-published_date: "2026-12-22"
-added_date: "2026-12-24"
+published_date: '2026-12-22'
+added_date: '2026-12-24'
 venue: arXiv
 survey_section:
-  - open-problems/diffusion
-  - scaling/test-time
-  - systems/kv-memory
+- open-problems/diffusion
+- scaling/test-time
+- systems/kv-memory
 loop_topology: prelude-core-coda
 sharing: full
 depth_control: sampled-train
 claims:
-  - compute-efficiency
-  - test-time-scaling
+- compute-efficiency
+- test-time-scaling
 comparison: []
 survey_core: false
-desc: "Trains a 1B block diffusion LM whose five middle blocks loop one to four times, using about 1,500 H200 GPU-hours; the same weights go from 50.3% to 72.7% on GSM8K between one and four loops."
+desc: Trains a 1B block diffusion LM whose five middle blocks loop one to four times,
+  using about 1,500 H200 GPU-hours; the same weights go from 50.3% to 72.7% on GSM8K
+  between one and four loops.
 links:
   arxiv: https://arxiv.org/abs/2612.37545
   github: https://github.com/Rhine-AI-Lab/basil
   hf: https://huggingface.co/collections/Rhine-AI/basil
   project: https://basil.rhinelab.ai
+citation_source_best: semantic_scholar
+citations: 1
+citation_sources:
+  semantic_scholar: 1
+  openalex: 0
+  opencitations: 0
+star_source_best: github_api
+github_stars: 52
+star_sources:
+  github_api: 52
+metrics_updated: '2026-12-25'
