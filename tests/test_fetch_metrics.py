@@ -7,6 +7,8 @@ from pathlib import Path
 from tempfile import TemporaryDirectory
 from unittest import mock
 
+import yaml
+
 from scripts import fetch_metrics
 
 
@@ -588,6 +590,53 @@ class SemanticScholarFetchTests(unittest.TestCase):
         cache_loader.assert_not_called()
         cache_writer.assert_not_called()
         report_writer.assert_called_once()
+
+    def test_fetch_all_strict_keeps_stars_of_a_deleted_repository(self):
+        """One repository that answers 404 must not block every other paper's refresh."""
+        with TemporaryDirectory() as tmp_dir:
+            papers_dir = Path(tmp_dir) / "papers"
+            papers_dir.mkdir()
+            for stem, repo in (("gone", "deleted"), ("alive", "repo")):
+                (papers_dir / f"{stem}.yaml").write_text(
+                    f"title: {stem}\n"
+                    "year: 2026\n"
+                    "links:\n"
+                    f"  github: https://github.com/owner/{repo}\n"
+                    "github_stars: 13\n"
+                    "star_sources:\n"
+                    "  github_api: 13\n"
+                    "star_source_best: github_api\n",
+                    encoding="utf-8",
+                )
+
+            broken = {
+                "stem": "gone",
+                "url": "https://github.com/owner/deleted",
+                "reason": "github_repo_404",
+                "status_code": 404,
+            }
+            with (
+                mock.patch.object(fetch_metrics, "PAPERS_DIR", papers_dir),
+                mock.patch.object(fetch_metrics, "CACHE_FILE", Path(tmp_dir) / "cache.json"),
+                mock.patch.object(fetch_metrics, "fetch_citations_semantic_scholar", return_value={}),
+                mock.patch.object(fetch_metrics, "fetch_citations_openalex", return_value={}),
+                mock.patch.object(fetch_metrics, "fetch_citations_opencitations", return_value={}),
+                mock.patch.object(fetch_metrics, "fetch_citations_crossref", return_value={}),
+                mock.patch.object(
+                    fetch_metrics,
+                    "fetch_stars_parallel",
+                    return_value=({"alive": 20}, {"alive": {"github_api": 20}}, [broken]),
+                ),
+                mock.patch.object(fetch_metrics, "_save_github_link_report") as report_writer,
+            ):
+                fetch_metrics.fetch_all(progress=False, strict=True)
+
+            gone = yaml.safe_load((papers_dir / "gone.yaml").read_text(encoding="utf-8"))
+            alive = yaml.safe_load((papers_dir / "alive.yaml").read_text(encoding="utf-8"))
+
+        self.assertEqual(gone["github_stars"], 13)
+        self.assertEqual(alive["github_stars"], 20)
+        self.assertEqual(report_writer.call_args.args[0], [broken])
 
     def test_load_dotenv_file_sets_missing_values_only(self):
         with TemporaryDirectory() as tmp_dir:

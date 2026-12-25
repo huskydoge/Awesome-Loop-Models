@@ -1493,11 +1493,18 @@ def fetch_all(
     )
     if strict:
         missing_fresh_metrics = []
+        # A repository confirmed as 404 has no fresh count to wait for: it keeps its last one
+        # and is listed in the link report. Any other missing count still stops the refresh.
+        gone_repos = {link["stem"] for link in broken_github_links}
         for p in papers:
             stem = p["stem"]
             if p.get("citations") is not None and not citation_source_maps.get(stem):
                 missing_fresh_metrics.append(f"{stem}: citations")
-            if p.get("github_stars") is not None and not star_source_maps.get(stem):
+            if (
+                p.get("github_stars") is not None
+                and not star_source_maps.get(stem)
+                and stem not in gone_repos
+            ):
                 missing_fresh_metrics.append(f"{stem}: github_stars")
         if missing_fresh_metrics:
             raise RuntimeError(
