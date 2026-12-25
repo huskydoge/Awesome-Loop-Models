@@ -1,0 +1,20 @@
+title: 'ChromaMirrorHub and CycleARC: Geometric, Chromatic, and Forward-Inverse Inductive Biases for Pure-Scratch Visual Abstract Reasoning'
+authors:
+  - Harish Santhanalakshmi Ganesan
+year: 2026
+published_date: "2026-12-23"
+added_date: "2026-12-24"
+venue: arXiv
+survey_section:
+  - applications/vision
+loop_topology: prelude-core-coda
+sharing: partial-adapter
+depth_control: fixed
+claims:
+  - param-efficiency
+comparison: []
+survey_core: false
+desc: "Trains a 29.4M-parameter Transformer whose four middle blocks loop three times on ARC puzzles, adding reflection-aware positions and color features to reach 71.5% pair pass@2 on ARC-AGI-1 and 11.81% on ARC-AGI-2."
+links:
+  arxiv: https://arxiv.org/abs/2612.39531
+  github: https://github.com/harishsg993010/chromamirror-arc

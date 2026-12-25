@@ -1,0 +1,19 @@
+title: 'Where to Place a Rank-One Update in a Frozen Looped Language Model'
+authors:
+  - Haoyuan Zhu
+  - Jie Zhang
+year: 2026
+published_date: "2026-12-23"
+added_date: "2026-12-24"
+venue: arXiv
+survey_section:
+  - training/post-training
+loop_topology: whole-stack
+sharing: full
+depth_control: fixed
+claims: []
+comparison: []
+survey_core: false
+desc: "Compares a trainable rank-one map placed between the two loops of frozen Ouro-1.4B with one placed before readout, finding 90.33% against 81.73% teacher-forced exact match on 1,000 held-out additions."
+links:
+  arxiv: https://arxiv.org/abs/2612.39444

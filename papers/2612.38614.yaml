@@ -1,0 +1,19 @@
+title: 'LoopSlice-CIM: Cross-Loop Incremental Compute-in-Memory for Looped LLMs'
+authors:
+  - Junyi Chen
+year: 2026
+published_date: "2026-12-23"
+added_date: "2026-12-24"
+venue: arXiv
+survey_section:
+  - systems/quantization-edge
+loop_topology: unspecified
+sharing: full
+depth_control: fixed
+claims:
+  - compute-efficiency
+comparison: []
+survey_core: false
+desc: "Designs an edge compute-in-memory accelerator that reuses low-bit responses and streams only activation changes between loops, cutting decode latency of 32-loop Huginn-3.5B by 40.1% over dense 8-bit execution."
+links:
+  arxiv: https://arxiv.org/abs/2612.38614

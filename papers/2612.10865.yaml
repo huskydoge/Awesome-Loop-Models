@@ -33,6 +33,8 @@ desc: Loops the multi-view aggregator of the pretrained VGGT-Omega on its own la
   four loops beat a 4x deeper untied network at equal compute (67.6 vs 62.1).
 links:
   arxiv: https://arxiv.org/abs/2612.10865
+  github: https://github.com/facebookresearch/loopmap
+  hf: https://huggingface.co/facebook/loopmap
   project: https://facebookresearch.github.io/loopmap/
 citation_source_best: semantic_scholar
 citations: 3

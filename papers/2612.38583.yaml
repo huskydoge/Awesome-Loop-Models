@@ -1,0 +1,29 @@
+title: 'Reversal Blocking: Which Steps Must Stay in a Transformer''s Chain of Thought?'
+authors:
+  - Boxuan Jiang
+  - Lingyu Li
+  - Yingyuan Pu
+  - Yang Yao
+  - Yan Teng
+  - Xia Hu
+year: 2026
+published_date: "2026-12-23"
+added_date: "2026-12-24"
+venue: arXiv
+survey_section:
+  - understanding/failure-modes
+  - understanding/interpretability
+  - open-problems/monitorability-safety
+loop_topology: prelude-core-coda
+sharing: full
+depth_control: unspecified
+claims:
+  - failure-mode
+  - expressivity
+comparison:
+  - unclear
+survey_core: false
+desc: "Shows that looped and non-looped LLMs fail silent two-step chains when arithmetic must precede a lookup (76.5% to 16.0% in a looped model), because arithmetic resolves after the loop ends or in a form later passes cannot reuse."
+links:
+  arxiv: https://arxiv.org/abs/2612.38583
+  github: https://github.com/smart-pigsy/reversal-blocking-cot
