@@ -28,6 +28,11 @@ BRIEFING_LATEST_LIST_FIELDS = ("highlights", "candidates")
 BRIEFING_DATE_RE = re.compile(r"^\d{4}-\d{2}-\d{2}$")
 SUBMISSION_META_BYTES_LIMIT = 32_000
 FAVICON_BYTES_LIMIT = 10_000
+# The served page with its styles and first rows, and the scripts it loads: what a first visit downloads.
+SITE_PAGE_GZIP_BYTES_LIMIT = 50_000
+SITE_SCRIPT_GZIP_BYTES_LIMIT = 48_000
+THUMBNAIL_BYTES_LIMIT = 8_000
+SITE_FILES = ("assets/dist/app.js", "assets/dist/graph.js", "assets/dist/graph.css")
 
 
 @dataclass(frozen=True)
@@ -345,6 +350,35 @@ def check_paper_chunks(root: Path, payload: dict, violations: list[str]) -> tupl
     return largest_gzip, largest_entries
 
 
+def check_site(root: Path, papers_payload: dict | None, violations: list[str]) -> tuple[int | None, int | None]:
+    """Return the gzip sizes of the served page and its main script, and report a page that is out of date.
+
+    ``index.html`` names every compiled file by content hash and carries rows rendered from one
+    catalog build. If either no longer matches, ``scripts/build.py`` was not run after the change.
+    """
+    page_raw = read_required_file(root / "index.html", "index.html", violations)
+    worker_raw = read_required_file(root / "sw.js", "sw.js", violations)
+    page = page_raw.decode("utf-8", "replace") if page_raw is not None else ""
+    worker = worker_raw.decode("utf-8", "replace") if worker_raw is not None else ""
+    script_gzip: int | None = None
+    for path in SITE_FILES:
+        raw = read_required_file(root / path, path, violations)
+        if raw is None:
+            continue
+        if path.endswith("app.js"):
+            script_gzip = len(gzip.compress(raw, mtime=0))
+        reference = f"{path}?v={hashlib.sha256(raw).hexdigest()[:12]}"
+        for label, text in (("index.html", page), ("sw.js", worker)):
+            if text and reference not in text:
+                violations.append(f"{label}: does not reference the current {path}; run scripts/build.py")
+    rows = papers_payload.get("paper_chunks") if papers_payload else None
+    if page and isinstance(rows, list):
+        catalog_key = "-".join(str(row.get("version")) for row in rows if isinstance(row, dict))
+        if f'data-catalog="{catalog_key}"' not in page:
+            violations.append("index.html: its first rows come from another catalog build; run scripts/build.py")
+    return (len(gzip.compress(page_raw, mtime=0)) if page_raw is not None else None), script_gzip
+
+
 def check_asset_budgets(root: Path) -> AssetBudgetReport:
     """Measure every required asset under ``root`` and aggregate all violations."""
     root = Path(root)
@@ -444,6 +478,22 @@ def check_asset_budgets(root: Path) -> AssetBudgetReport:
         "assets/favicon.png raw bytes",
         len(favicon_raw) if favicon_raw is not None else None,
         FAVICON_BYTES_LIMIT,
+        "bytes",
+    )
+
+    page_gzip, script_gzip = check_site(root, papers_payload, violations)
+    add_measurement(
+        measurements, violations, "index.html deterministic gzip bytes", page_gzip, SITE_PAGE_GZIP_BYTES_LIMIT, "bytes"
+    )
+    add_measurement(
+        measurements, violations, "assets/dist/app.js deterministic gzip bytes", script_gzip, SITE_SCRIPT_GZIP_BYTES_LIMIT, "bytes"
+    )
+    add_measurement(
+        measurements,
+        violations,
+        "largest thumbnail raw bytes",
+        max((path.stat().st_size for path in (root / "assets" / "thumbs").glob("*.webp")), default=0),
+        THUMBNAIL_BYTES_LIMIT,
         "bytes",
     )
 

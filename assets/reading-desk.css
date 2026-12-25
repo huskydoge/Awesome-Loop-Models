@@ -257,7 +257,6 @@ body.reading-desk .search-wrap { margin: 0; width: 100%; max-width: none; }
 .metric-influence:hover .influence-explanation,
 .metric-influence:focus-visible .influence-explanation { display: block; }
 .desk-card-visual .influence-explanation { left: 0; right: auto; }
-.desk-detail-visual .influence-explanation { top: auto; bottom: calc(100% + 6px); }
 .paper-table-number .metric-influence { display: flex; margin-top: 5px; }
 /* Viewport coordinates follow the badge even after horizontal scrolling. */
 .paper-table-number .influence-explanation { position: fixed; inset: auto; }
@@ -300,7 +299,6 @@ body.reading-desk .search-wrap { margin: 0; width: 100%; max-width: none; }
 .reading-desk .paper-detail .paper-chip { display: inline-flex; max-width: 100%; white-space: normal; overflow-wrap: anywhere; font-size: 12px; padding: 4px 9px; border: 1px solid var(--chip-border); background: var(--desk-selected); color: var(--accent); border-radius: 4px; }
 .reading-desk .paper-detail .paper-links { display: flex; flex-wrap: wrap; gap: 8px; }
 .reading-desk .paper-detail .link-btn { font-size: 12px; }
-.reading-desk .paper-detail .paper-metrics { display: flex; flex-direction: column; align-items: stretch; gap: 6px; margin: 10px 0 0; }
 .reading-desk .paper-detail .metric-badge { justify-content: center; padding: 4px 6px; font-size: 12px; line-height: 1.4; white-space: normal; overflow-wrap: anywhere; text-align: center; }
 .reading-desk .paper-detail .desk-added-date { font-size: 11px; color: var(--text-dim); margin-top: 20px; }
 .desk-discussion .community-comments-list { display: flex; flex-direction: column; gap: 8px; }
@@ -1119,4 +1117,170 @@ html[data-theme="dark"] .paper-detail[open]::backdrop { background: #000000a6; }
   html:root .reading-desk .filter-sidebar { left: calc(var(--shell-rail) + 12px); width: calc(100vw - var(--shell-rail) - 24px); }
   html:root .reading-desk .survey-nav { left: calc(var(--shell-rail) + 12px); }
   html:root .reading-desk footer { margin-left: var(--shell-rail); }
+}
+
+/* ===== Details (2026-12-25) =====
+   Finishing rules for every view, after the shells so they need no extra specificity tricks.
+   Order: loading, type, controls, detail pane, filters, table, stats, blogs, phone, print. */
+
+/* First load: index.html ships the newest rows. A URL that asks for another view hides them until
+   the script has put the right one in place; the animation reveals them if it never runs. */
+@keyframes boot-reveal { to { visibility: visible; } }
+html[data-boot="filtered"] :is(#papers-grid[data-catalog], #search-count),
+html[data-boot="tab"] :is(main, .paper-detail) { visibility: hidden; animation: boot-reveal 0s 4s forwards; }
+/* Sections whose rows arrive a moment later keep the scrollbar honest. */
+.papers-grid[data-pending-rows] { min-height: calc(var(--pending-rows) * 86px); }
+
+/* Type: titles break between words, short titles stay balanced, paragraphs avoid a lone last word. */
+.reading-desk #papers-panel .paper-title, #paper-detail-title, .survey-chapter-title, .survey-section-title { overflow-wrap: break-word; }
+#paper-detail-title, .survey-chapter-title, .stats-dashboard-header h2 { text-wrap: balance; }
+.desk-detail-section p, .briefing-page p, .briefing-page li, .stats-scope, .graph-scope, .section-filter-note, .facet-filter-hint { text-wrap: pretty; }
+.paper-author-rest { white-space: nowrap; }
+.paper-row-badges { white-space: nowrap; }
+
+/* Rail: the name stays on one line at the default width and still wraps when the rail is dragged narrower. */
+.reading-desk .site-brand { margin-inline: 2px; }
+.reading-desk .site-brand h1 { gap: 8px; }
+
+/* Selects share one chevron and hug their current value. */
+.reading-desk :is(.desk-sort select, .desk-view select, #section-filter, .graph-control select) {
+  appearance: none; field-sizing: content; padding-right: 24px;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12' fill='none' stroke='%237c847d' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M2.5 4.5 6 8l3.5-3.5'/%3E%3C/svg%3E") right 7px center / 12px no-repeat transparent;
+}
+.reading-desk :is(#section-filter, .graph-control select) { background-color: var(--surface); padding-right: 32px; background-position: right 11px center; }
+.reading-desk #section-filter { field-sizing: fixed; }
+
+/* The result count never touches the typed text; a very narrow field shows only the text. */
+.reading-desk .search-field { container: search-field / inline-size; }
+@container search-field (max-width: 205px) {
+  .reading-desk .search-count { display: none; }
+  html:root .reading-desk #search { padding-right: 12px; }
+}
+
+/* Popovers: one radius, one shadow, and a surface that lifts off the page in dark mode. */
+.reading-desk :is(.filter-sidebar, .survey-nav, .influence-explanation) { border-radius: 12px; }
+html[data-theme="dark"] .reading-desk :is(.filter-sidebar, .survey-nav, .shell-menu, .influence-explanation, .graph-combobox-list) { background: #1e2225; }
+html[data-theme="dark"] .research-prompt-dialog { --surface: #1e2225; }
+.reading-desk .is-empty { opacity: 1; color: var(--text-dim); }
+
+/* Detail pane: the small stored preview shows at once and the full page image covers it when it arrives. */
+.desk-card-preview { position: relative; aspect-ratio: 144 / 186; }
+.desk-card-preview img { position: absolute; inset: 0; height: 100%; object-fit: cover; }
+/* The action row sits beside the preview, so a short title leaves no gap under it. */
+.desk-detail-header .desk-primary-actions { clear: none; margin: var(--space-5) 0 0; }
+.desk-detail-body { clear: both; padding-top: var(--space-6); }
+.desk-detail-visual { margin-bottom: 0; }
+.desk-detail-meta { position: relative; gap: 6px 10px; }
+.reading-desk .paper-detail .paper-metrics { display: contents; }
+.reading-desk .paper-detail .metric-badge { white-space: nowrap; }
+.reading-desk .paper-detail .metric-influence { position: static; }
+.desk-detail-meta .influence-explanation { inset: calc(100% + 6px) auto auto 0; }
+.desk-detail-close { top: 8px; }
+.desk-open-paper, .desk-graph-link { display: inline-flex; align-items: center; min-height: 36px; padding: 6px 14px; border: 1px solid var(--accent); border-radius: var(--radius); font-size: var(--text-sm); font-weight: var(--fw-semibold); line-height: 1.2; }
+.desk-graph-link { border-color: var(--border); background: transparent; color: var(--text); font-family: inherit; cursor: pointer; }
+.desk-graph-link:hover { border-color: var(--accent); color: var(--accent); }
+.desk-axis-list { align-items: baseline; }
+
+/* Filters: every group has its name on its own line and its choices under it. */
+.reading-desk .filter-sidebar > *, .reading-desk .filter-sidebar-body > * { flex-shrink: 0; }
+.reading-desk .filter-sidebar-controls { overflow: visible; }
+.reading-desk .filter-sidebar-controls :is(.sort-label, .date-filter-label) { display: block; flex: 0 0 100%; font-size: var(--text-xs); font-weight: var(--fw-semibold); line-height: var(--lh-snug); color: var(--text-muted); text-align: left; }
+.reading-desk .filter-sidebar-controls > div { gap: 8px; }
+.reading-desk .filter-sidebar-controls .section-filter-bar { flex-wrap: nowrap; }
+.reading-desk .filter-sidebar-controls .section-filter-bar .sort-label { flex: none; }
+.reading-desk .filter-sidebar-header { align-items: center; }
+.reading-desk .filter-sidebar-controls .date-input { flex: 0 1 152px; width: 152px; min-width: 0; }
+.reading-desk .filter-sidebar-facet-shell { justify-items: stretch; margin-top: 0; }
+.reading-desk .facet-filter-panel { width: 100%; padding: 4px 0 0; border: 0; border-radius: 0; background: none; }
+.reading-desk .facet-filter-group { text-align: left; }
+.reading-desk .facet-filter-chip-list { justify-content: flex-start; }
+.reading-desk .facet-filter-chip-count { padding: 0; background: none; color: inherit; opacity: .72; font-variant-numeric: tabular-nums; }
+
+/* Table: quiet text instead of boxed cells, so a row reads as one line of facts. Columns leave by
+   importance as the pane narrows; the expanded row always carries everything. */
+.reading-desk .table-view-shell { container: papers-table / inline-size; }
+.reading-desk .papers-table { min-width: 0; }
+.reading-desk .papers-table th { vertical-align: middle; white-space: nowrap; }
+.reading-desk .papers-table td { vertical-align: top; }
+.reading-desk .papers-table :is(th, td):nth-child(2) { white-space: nowrap; }
+.reading-desk .papers-table .paper-table-number { font-family: inherit; font-variant-numeric: tabular-nums; }
+.reading-desk .papers-table .paper-table-title-cell { min-width: 260px; }
+.reading-desk .papers-table :is(.paper-table-meta-cell, .paper-table-links-cell) { min-width: 130px; }
+.reading-desk #papers-panel .papers-table td > .paper-venue { padding: 0; border: 0; background: none; color: var(--text-muted); font-weight: 400; }
+.reading-desk #papers-panel .papers-table td:not([colspan]) .paper-table-chips { display: flex; flex-wrap: wrap; gap: 2px 10px; }
+.reading-desk #papers-panel .papers-table td:not([colspan]) :is(.paper-section-badge, .paper-chip) { padding: 0; border: 0; border-radius: 2px; background: none; box-shadow: none; font-size: var(--text-sm); }
+.reading-desk #papers-panel .papers-table td:not([colspan]) .paper-section-badge.is-primary { flex: 0 0 100%; font-weight: 500; color: var(--text); }
+.reading-desk #papers-panel .papers-table .paper-section-badge.is-primary .paper-section-number { color: var(--accent); }
+.reading-desk #papers-panel .papers-table td:not([colspan]) .paper-section-badge { align-items: baseline; }
+.reading-desk #papers-panel .papers-table td:not([colspan]) .paper-chip { flex: 0 0 100%; justify-content: flex-start; color: var(--text); font-weight: 400; }
+.reading-desk #papers-panel .papers-table td:not([colspan]) :is(.paper-section-badge, .paper-chip):hover { color: var(--accent); text-decoration: underline; text-underline-offset: 2px; }
+.reading-desk .papers-table td:not([colspan]) .link-btn { min-height: 0; padding: 0; border: 0; background: none; }
+.reading-desk .papers-table .paper-table-links-cell > * { display: flex; flex-wrap: wrap; gap: 2px 12px; }
+.reading-desk .paper-table-detail { gap: 14px; background: var(--bg); }
+.reading-desk .paper-table-detail-label { color: var(--text-muted); }
+.reading-desk .paper-table-detail-text { max-width: 76ch; }
+.reading-desk .paper-table-detail .paper-sections { margin: 0; }
+.reading-desk .paper-table-detail .paper-metrics { display: contents; }
+.reading-desk .facet-filter-hint { text-align: left; }
+/* Columns leave one by one, so every width shows whole columns; an open row still lists all of it. */
+@container papers-table (max-width: 1203px) { .papers-table tr > :is(th, td):nth-child(6) { display: none; } }
+@container papers-table (max-width: 1038px) { .papers-table tr > :is(th, td):nth-child(4) { display: none; } }
+@container papers-table (max-width: 910px) { .papers-table tr > :is(th, td):nth-child(8) { display: none; } }
+@container papers-table (max-width: 830px) {
+  .papers-table tr > :is(th, td):nth-child(3) { display: none; }
+  .reading-desk .papers-table .paper-table-title-cell { min-width: 220px; }
+}
+@container papers-table (max-width: 660px) {
+  .papers-table tr > :is(th, td):nth-child(5) { display: none; }
+  .reading-desk .papers-table .paper-table-title-cell { min-width: 0; }
+  .reading-desk .papers-table :is(th, td) { padding: 12px 6px; }
+  .reading-desk .papers-table th:first-child { width: 100%; }
+  .reading-desk .papers-table .table-sort-direction-btn { min-width: 24px; width: 24px; }
+  .reading-desk .papers-table .table-sort-header { gap: 0; }
+}
+
+.reading-desk .research-source-state { font-size: var(--text-xs); font-weight: 400; letter-spacing: 0; text-transform: none; }
+
+/* Stats */
+.stats-metric { display: flex; flex-direction: column; }
+.stats-metric-value { min-height: 46px; display: flex; align-items: center; }
+.reading-desk .stats-snapshot-block { white-space: nowrap; }
+
+/* Blogs have no first page to preview, so their rows start at the text. */
+.reading-desk #papers-panel #blogs-grid .paper-row-thumb { display: none; }
+.reading-desk #papers-panel #blogs-grid .paper-card.paper-row { grid-template-columns: minmax(0, 1fr) 96px 116px; }
+@container paper-list (max-width: 640px) {
+  .reading-desk #papers-panel #blogs-grid .paper-card.paper-row { grid-template-columns: minmax(0, 1fr); }
+  .reading-desk #papers-panel #blogs-grid .paper-card.paper-row .paper-row-date { grid-column: 1; }
+}
+
+#no-results { padding: 56px var(--pane-x); text-align: center; color: var(--text-muted); font-size: var(--text-md); }
+#no-results p { margin: 0 auto 16px; max-width: 30em; overflow-wrap: anywhere; }
+#no-results .sort-btn { min-height: 36px; padding: 6px 16px; font-size: var(--text-sm); }
+
+/* Phones: details fill the screen, and an open filter panel dims the page behind it. */
+@media (max-width: 640px) {
+  .reading-desk .paper-detail[open] { position: fixed; inset: 0; width: 100%; max-width: none; height: 100dvh; max-height: none; border: 0; border-radius: 0; }
+  .reading-desk .paper-detail { --desk-detail-padding: var(--pane-x); }
+  .desk-detail-kicker { padding-top: calc(15px + env(safe-area-inset-top, 0px)); }
+  .reading-desk .desk-detail-close { top: calc(2px + env(safe-area-inset-top, 0px)); right: 6px; }
+  .desk-detail-visual { width: 96px; margin-left: 16px; }
+  .reading-desk .filter-sidebar-controls .date-input { flex: 1 1 136px; width: auto; min-width: 136px; padding-inline: 8px; }
+  body.filter-sidebar-open::after { content: ''; position: fixed; inset: 0; z-index: 105; background: #10181755; }
+}
+@media (pointer: coarse) {
+  .desk-open-paper, .desk-graph-link, #no-results .sort-btn { min-height: 44px; }
+  .reading-desk .papers-table td:not([colspan]) .link-btn { min-height: 32px; align-items: center; }
+  .reading-desk #papers-panel .papers-table td:not([colspan]) :is(.paper-section-badge, .paper-chip) { min-height: 28px; }
+}
+
+/* Paper: the list prints as a plain reading list. */
+@media print {
+  html, body, html:has(.reading-desk), body.reading-desk, .reading-desk .layout, .reading-desk main { display: block !important; height: auto !important; min-height: 0 !important; max-height: none !important; overflow: visible !important; }
+  .reading-desk :is(.sidebar, .desk-divider, .catalog-toolbar-shell, .paper-detail, .shell-top, .skip-link, .graph-controls), .reading-desk footer { display: none !important; }
+  .reading-desk { --bg: #fff; --surface: #fff; padding: 0 !important; color: #000; }
+  .reading-desk #papers-panel .paper-card.paper-row { content-visibility: visible; break-inside: avoid; }
+  .reading-desk #papers-panel .paper-card.is-selected { background: none; }
+  .reading-desk #papers-panel .paper-card.paper-row::before { display: none; }
+  .survey-part-header, .survey-chapter-header, .survey-section-header { break-after: avoid; }
 }

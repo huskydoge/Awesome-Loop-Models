@@ -7,3 +7,4 @@ papers.json
 __pycache__
 .cache/
 .venv/
+node_modules/

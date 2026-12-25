@@ -126,6 +126,23 @@ def write_valid_fixture(root: Path) -> None:
     favicon_path = root / "assets" / "favicon.png"
     favicon_path.parent.mkdir(parents=True, exist_ok=True)
     favicon_path.write_bytes(b"fixture favicon")
+    write_site(root)
+
+
+def write_site(root: Path) -> None:
+    """Write a served page that names its compiled files and the current catalog build."""
+    references = []
+    for path in check_asset_budgets.SITE_FILES:
+        target = root / path
+        target.parent.mkdir(parents=True, exist_ok=True)
+        raw = f"/* {path} */".encode("utf-8")
+        target.write_bytes(raw)
+        references.append(f"{path}?v={hashlib.sha256(raw).hexdigest()[:12]}")
+    rows = json.loads((root / "papers.json").read_text(encoding="utf-8")).get("paper_chunks") or []
+    catalog_key = "-".join(row["version"] for row in rows)
+    text = " ".join(references)
+    (root / "index.html").write_text(f'{text} <div data-catalog="{catalog_key}">', encoding="utf-8")
+    (root / "sw.js").write_text(text, encoding="utf-8")
 
 
 def deterministic_noise(length: int) -> str:
@@ -167,8 +184,41 @@ class AssetBudgetContractTests(unittest.TestCase):
                 "briefing-latest.json deterministic gzip bytes",
                 "submission-meta.json raw bytes",
                 "assets/favicon.png raw bytes",
+                "index.html deterministic gzip bytes",
+                "assets/dist/app.js deterministic gzip bytes",
+                "largest thumbnail raw bytes",
             },
         )
+
+    def test_rejects_a_served_page_that_is_out_of_date(self):
+        """A source or catalog change without a rebuild must not reach readers."""
+        with TemporaryDirectory() as tmpdir:
+            root = Path(tmpdir)
+            write_valid_fixture(root)
+            (root / "assets/dist/app.js").write_text("changed", encoding="utf-8")
+            payload = valid_papers_payload()
+            payload["paper_chunks"] = [write_chunk(root, 0, [{"id": "a"}])]
+            write_json(root / "papers.json", payload)
+
+            report = check_asset_budgets.check_asset_budgets(root)
+
+        violations = "\n".join(report.violations)
+        self.assertIn("index.html: does not reference the current assets/dist/app.js", violations)
+        self.assertIn("sw.js: does not reference the current assets/dist/app.js", violations)
+        self.assertIn("index.html: its first rows come from another catalog build", violations)
+
+    def test_rejects_an_oversized_thumbnail(self):
+        """List previews stay small; a full-size page image must not slip in."""
+        with TemporaryDirectory() as tmpdir:
+            root = Path(tmpdir)
+            write_valid_fixture(root)
+            thumbs = root / "assets" / "thumbs"
+            thumbs.mkdir()
+            (thumbs / "2601.00001.webp").write_bytes(b"x" * (check_asset_budgets.THUMBNAIL_BYTES_LIMIT + 1))
+
+            report = check_asset_budgets.check_asset_budgets(root)
+
+        self.assertIn("largest thumbnail raw bytes", "\n".join(report.violations))
 
     def test_rejects_papers_gzip_bytes_over_limit(self):
         """The deterministic gzip budget should catch a high-entropy catalog."""
@@ -198,6 +248,7 @@ class AssetBudgetContractTests(unittest.TestCase):
                 write_chunk(root, 1, [{"id": "c"}]),
             ]
             write_json(root / "papers.json", payload)
+            write_site(root)
 
             report = check_asset_budgets.check_asset_budgets(root)
 
@@ -631,7 +682,7 @@ class AssetBudgetContractTests(unittest.TestCase):
         steps_by_name = {step["name"]: step for step in steps}
 
         offline_gate_commands = {
-            "Build papers.json, briefing-latest.json, submission-meta.json, README.md, and TAGS.md": "python3 scripts/build.py",
+            "Build the catalog files and the served site": "python3 scripts/build.py",
             "Check static asset budgets": "python3 scripts/check_asset_budgets.py",
             "Run unit tests": "python3 -m unittest discover -s tests -t . -p 'test_*.py'",
         }
@@ -699,8 +750,8 @@ class AssetBudgetContractTests(unittest.TestCase):
         script = commit_step["run"]
 
         for command in (
-            "git add papers",
-            "git add -f papers.json briefing-latest.json submission-meta.json README.md TAGS.md catalog",
+            "git add papers assets/thumbs",
+            "git add -f papers.json briefing-latest.json submission-meta.json README.md TAGS.md catalog index.html sw.js assets/dist",
             "git diff --cached --quiet && exit 0",
             'base_sha="$(git rev-parse HEAD)"',
             "git commit -m \"chore: update paper metrics [skip ci]\"",

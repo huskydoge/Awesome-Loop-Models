@@ -22,7 +22,7 @@ ISSUE_TEMPLATE_CONFIG_PATH = REPO_ROOT / ".github" / "ISSUE_TEMPLATE" / "config.
 ISSUE_TEMPLATE_CONFIG_TEMPLATE_PATH = REPO_ROOT / ".github" / "ISSUE_TEMPLATE" / "config.template.yml"
 FIX_ERROR_TEMPLATE_PATH = REPO_ROOT / ".github" / "ISSUE_TEMPLATE" / "fix_error.yml"
 PR_TEMPLATE_PATH = REPO_ROOT / ".github" / "pull_request_template.md"
-INDEX_HTML_PATH = REPO_ROOT / "index.html"
+INDEX_HTML_PATH = REPO_ROOT / "web" / "index.html"
 READING_DESK_JS_PATH = REPO_ROOT / "assets" / "reading-desk.js"
 READING_DESK_CSS_PATH = REPO_ROOT / "assets" / "reading-desk.css"
 SUBMIT_PAGE_PATH = REPO_ROOT / "submit.html"
@@ -360,7 +360,7 @@ class DailyBriefingBuildTests(unittest.TestCase):
 
     def test_index_fetches_manifest_then_every_listed_chunk(self):
         html = INDEX_HTML_PATH.read_text(encoding="utf-8")
-        self.assertIn('return fetch("papers.json")', html)
+        self.assertIn('return fetch("papers.json", { cache: CATALOG_FETCH_CACHE })', html)
         self.assertIn("Promise.all(chunks.map(fetchPaperChunk))", html)
         self.assertIn("const PAPER_CHUNK_PATH_PATTERN = /^catalog\\/papers-\\d{3}\\.json$/;", html)
         self.assertIn("papers.length !== chunk.count", html)
@@ -531,8 +531,13 @@ class DailyBriefingBuildTests(unittest.TestCase):
                     "source_path": "briefings/2026/04/2026-04-28.md",
                 },
             ]
-            with patch.object(build, "JSON_OUT", json_out):
+            thumbs = Path(tmpdir) / "thumbs"
+            thumbs.mkdir()
+            with patch.object(build, "JSON_OUT", json_out), patch.object(build, "THUMBS_DIR", thumbs):
                 build.build_json(papers, blogs, briefings)
+                # A record is flagged only once its first-page thumbnail is stored in the repository.
+                (thumbs / "2604.21999.webp").write_bytes(b"webp")
+                self.assertEqual(build.serialize_browser_entry(papers[0]).get("thumb"), 1)
             raw_payload = json_out.read_text(encoding="utf-8")
             payload = json.loads(raw_payload)
             briefing_page_raw = (json_out.parent / "briefing-latest.json").read_text(encoding="utf-8")
@@ -753,6 +758,7 @@ process.stdout.write(JSON.stringify(result));
 
         production_block = "\n".join((
             between("function escapeHtml(str) {", "function getPaperVenueLabel("),
+            between("function foldSearchText(value) {", "function highlightQuery("),
             between("const CATALOG_ADJACENT_NOTE = ", "\n", include_end=True),
             between("const AXIS_CHIP_PREFIXES = {", "/** Mark core references"),
             between("let CURRENT_SORT = 'date';", "let CURRENT_VIEW = 'list';", include_end=True),
@@ -870,6 +876,7 @@ const elements = {{
 }};
 const document = {{
   activeElement: null,
+  documentElement: {{ dataset: {{}} }},
   body: {{
     classList: {{
       toggle: function(name, enabled) {{ bodyClasses[name] = Boolean(enabled); }}
@@ -943,7 +950,7 @@ setSurveyTaxonomy({taxonomy});
         html = INDEX_HTML_PATH.read_text(encoding="utf-8")
         self.assertIn("let CURRENT_SORT = 'date';", html)
         self.assertIn('<button class="sort-btn" data-sort="default" onclick="setSort(\'default\')">Curated</button>', html)
-        self.assertIn('<button class="sort-btn active" data-sort="date" onclick="setSort(\'date\')">&#128197; Date</button>', html)
+        self.assertIn('<button class="sort-btn active" data-sort="date" onclick="setSort(\'date\')">Date</button>', html)
         self.assertNotIn('<button class="sort-btn active" data-sort="default" onclick="setSort(\'default\')">Curated</button>', html)
         self.assertNotIn('>Default</button>', html)
         self.assertNotIn('>Year</button>', html)
@@ -951,7 +958,7 @@ setSurveyTaxonomy({taxonomy});
     def test_publication_date_filter_controls_use_date_range_inputs(self):
         """Date range inputs must retain their native type and accessible labels."""
         html = INDEX_HTML_PATH.read_text(encoding="utf-8")
-        self.assertIn("Publication date:", html)
+        self.assertIn("Publication date", html)
         self.assertIn('<input type="date" id="publication-date-start" class="date-input" placeholder="Start" aria-label="Publication start date" />', html)
         self.assertIn('<input type="date" id="publication-date-end" class="date-input" placeholder="End" aria-label="Publication end date" />', html)
         self.assertIn('<button type="button" id="publication-date-clear" class="date-clear-btn">Clear</button>', html)
@@ -1533,7 +1540,10 @@ process.stdout.write(JSON.stringify({
     def test_catalog_load_restores_url_filters_after_indexing_the_survey(self):
         html = INDEX_HTML_PATH.read_text(encoding="utf-8")
         build_start = html.index("function buildDOM(data) {")
-        source = html[build_start:html.index("// ── Search", build_start)]
+        data_start = html.index("function setCatalogData(data) {")
+        # buildDOM's first statement takes the records over; read both as one sequence.
+        self.assertIn("function buildDOM(data) {\n  setCatalogData(data);\n", html)
+        source = html[data_start:build_start] + html[build_start:html.index("// ── Search", build_start)]
         order = (
             "setSurveyTaxonomy(data.survey_taxonomy);",
             "ALL_PAPERS = (data.papers || []).map(preparePaperRecord);",
@@ -1691,7 +1701,7 @@ setTimeout(function() {
         self.assertIn('id="stats-total-papers-note"', html)
 
     def test_must_read_status_is_rendered_in_cards_details_and_table_titles(self):
-        """The reading desk uses a text status while table titles retain their star."""
+        """Cards, details and table titles share one text status."""
         html = INDEX_HTML_PATH.read_text(encoding="utf-8")
         desk = READING_DESK_JS_PATH.read_text(encoding="utf-8")
         render_start = html.index("function renderCard(paper, query) {")
@@ -1699,9 +1709,8 @@ setTimeout(function() {
         marker = '(paper.must_read ? \'<span class="desk-must-read">Must read</span>\' : \'\')'
         self.assertIn(marker, html[render_start:render_end])
         self.assertIn(marker, desk)
-        self.assertIn("must-read-marker", html)
-        self.assertIn("paper.must_read", html)
-        self.assertIn("🌟", html)
+        self.assertIn("const mustReadMarkerHtml = paper.must_read ? '<span class=\"desk-must-read\">Must read</span>' : '';", html)
+        self.assertNotIn("🌟", html)
         self.assertIn("mustReadMarkerHtml + '<span>' + highlightQuery(paper.title, query) + '</span>' + surveyCoreBadgeHtml + catalogFitBadgeHtml", html)
 
     def test_filter_sidebar_hooks_exist_and_top_panel_resizer_is_removed(self):
@@ -1777,7 +1786,7 @@ setTimeout(function() {
     def test_catalog_section_builders_create_empty_grid_shells(self):
         """Create one empty paper list and a separate lazy-rendered Blogs section."""
         html = INDEX_HTML_PATH.read_text(encoding="utf-8")
-        build_start = html.index("function buildDOM(data) {")
+        build_start = html.index("const LIST_SHELL_HTML = ")
         build_end = html.index("// ── Search", build_start)
         list_builder = html[build_start:build_end]
         blog_start = html.index("function createBlogSection()")
@@ -1795,15 +1804,12 @@ setTimeout(function() {
             self.assertNotIn("grid.innerHTML", builder)
             self.assertNotIn("renderCard(", builder)
 
-        self.assertIn(
-            "grid.innerHTML = isBlogs || !isList ? '' : renderSurveyListHtml(filteredPapers, query);",
-            renderer,
-        )
+        self.assertIn("if (isBlogs || !isList) grid.innerHTML = '';", renderer)
+        self.assertIn("else renderSurveyList(grid, filteredPapers, query, publicationDateFilter);", renderer)
         self.assertIn(
             "blogsGrid.innerHTML = isBlogs ? filteredPapers.map(function(blog) { return renderCard(blog, query); }).join('') : '';",
             renderer,
         )
-        self.assertEqual(html.count("grid.innerHTML ="), 1)
         self.assertEqual(html.count("blogsGrid.innerHTML ="), 1)
 
     def test_table_rows_are_rendered_only_for_table_view_and_cleared_in_list_view(self):
@@ -1879,7 +1885,7 @@ setTimeout(function() {
         self.assertIn("badge.hidden = !isToday;", page_js)
         self.assertEqual(html.count("setInterval(updateBriefingTabBadge, 60_000);"), 1)
 
-        build_dom_start = html.index("function buildDOM(data) {")
+        build_dom_start = html.index("function setCatalogData(data) {")
         build_dom = html[build_dom_start:html.index("// ── Search", build_dom_start)]
         self.assertIn(
             "LATEST_BRIEFING_SUMMARY = Array.isArray(data.briefings) && data.briefings[0] ? data.briefings[0] : null;",
@@ -1987,8 +1993,8 @@ process.stdout.write(JSON.stringify({
         """The list view follows the survey outline; the old category shelves are gone."""
         html = INDEX_HTML_PATH.read_text(encoding="utf-8")
         self.assertNotIn("function createCategorySection", html)
-        self.assertIn("function renderSurveyListHtml(papers, query) {", html)
-        self.assertIn("function renderSurveySectionHtml(section, papers, query) {", html)
+        self.assertIn("function renderSurveyListHtml(papers, query, rowLimit = Infinity, onPending = null) {", html)
+        self.assertIn("function renderSurveySectionHtml(section, papers, query, isPending) {", html)
         self.assertIn('id="section-filter" onchange="setSectionFilter(this.value)"', html)
 
     def test_quick_filter_controls_and_table_view_markup_exist(self):
@@ -2006,7 +2012,7 @@ process.stdout.write(JSON.stringify({
             self.assertIn(snippet, html)
         self.assertIn(
             '<button type="button" class="sort-btn" id="newly-arrived-only-toggle" '
-            'aria-pressed="false" onclick="toggleNewlyArrivedOnly()">Newly Arrived</button>',
+            'aria-pressed="false" onclick="toggleNewlyArrivedOnly()">Newly arrived</button>',
             html,
         )
 
@@ -2033,9 +2039,9 @@ process.stdout.write(JSON.stringify({
         self.assertIn('onclick="toggleSortDirection(\'citations\')"', header_snippet)
         self.assertIn('class="table-sort-direction-btn" data-sort="stars"', header_snippet)
         self.assertIn('onclick="toggleSortDirection(\'stars\')"', header_snippet)
-        self.assertIn('aria-label="Toggle Date sort direction"', header_snippet)
-        self.assertIn('aria-label="Toggle Citations sort direction"', header_snippet)
-        self.assertIn('aria-label="Toggle Stars sort direction"', header_snippet)
+        self.assertIn('aria-label="Sort by date"', header_snippet)
+        self.assertIn('aria-label="Sort by citations"', header_snippet)
+        self.assertIn('aria-label="Sort by stars"', header_snippet)
         self.assertEqual(header_snippet.count('<th scope="col">'), 8)
         self.assertNotIn('<th scope="col">Year</th>', header_snippet)
         self.assertNotIn("Category / Subcategory", header_snippet)
@@ -2064,7 +2070,8 @@ process.stdout.write(JSON.stringify({
         # Clicking a node pins its neighbourhood; clicking empty canvas clears it.
         self.assertIn("function pinNode(id)", source)
         self.assertIn("function clearPin()", source)
-        self.assertIn("if (!event.target.closest('.graph-node')) clearPin();", source)
+        self.assertIn("if (event.target.closest('.graph-node')) return;", source)
+        self.assertIn("else clearPin();", source)
 
     def test_paper_graph_links_similar_papers(self):
         """Similarity puts a paper's topical neighbour ahead of an unrelated paper, and the layout is finite."""
@@ -2281,7 +2288,7 @@ process.stdout.write(JSON.stringify({
         self.assertIn("ACTIVE_TOP_LEVEL_TAB", restore_helper)
         self.assertIn("setTopLevelTab(requestedTab, { updateHash: false })", restore_helper)
 
-        build_start = html.index("function buildDOM(data) {")
+        build_start = html.index("const LIST_SHELL_HTML = ")
         build_end = html.index("// ── Search", build_start)
         build_helper = html[build_start:build_end]
         data_ready_index = build_helper.index("CATALOG_DATA_READY = true;")
@@ -3033,6 +3040,8 @@ process.stdout.write(JSON.stringify({ before: before, scrolls: scrollRequests })
                 "rows": [
                     {"key": "architecture/topology", "label": "Architecture/topology", "count": 2, "percentage": 100},
                 ],
+                # The linked list opens on this date, so it holds the papers counted here.
+                "since": "2026-04-05",
             },
         )
 
@@ -3324,7 +3333,7 @@ process.stdout.write(JSON.stringify({{
         restore_start = html.index("function restoreTopLevelTabAfterCatalogLoad() {", setter_end)
         restore_end = html.index("initTopLevelTabInteractions();", restore_start)
         restore_source = html[restore_start:restore_end]
-        build_start = html.index("function buildDOM(data) {")
+        build_start = html.index("function setCatalogData(data) {")
         build_end = html.index("// ── Bootstrap: fetch papers.json", build_start)
         build_source = html[build_start:build_end]
 
@@ -3634,7 +3643,7 @@ process.stdout.write(JSON.stringify({{
         dark_start = stats_css.index(':where(html[data-theme="dark"])')
         dark_source = stats_css[dark_start:]
         self.assertIn(".stats-panel", dark_source)
-        self.assertIn("--stats-data-1:", dark_source)
+        self.assertIn("--stats-data-2:", dark_source)
         self.assertIn("background: transparent;", dark_source)
         self.assertNotIn("@media (prefers-color-scheme: dark)", html)
         desk_style = READING_DESK_CSS_PATH.read_text(encoding="utf-8")
@@ -3672,9 +3681,9 @@ process.stdout.write(JSON.stringify({{
 
     def test_table_header_sort_buttons_exist_for_date_citations_and_stars_with_direction_controls(self):
         html = INDEX_HTML_PATH.read_text(encoding="utf-8")
-        self.assertIn('data-sort="date" onclick="setSort(\'date\')">&#128197; Date</button>', html)
-        self.assertIn('<button class="sort-btn" data-sort="citations" onclick="setSort(\'citations\')">&#128218; Citations</button>', html)
-        self.assertIn('<button class="sort-btn" data-sort="stars" onclick="setSort(\'stars\')">&#11088; GitHub Stars</button>', html)
+        self.assertIn('<button class="sort-btn active" data-sort="date" onclick="setSort(\'date\')">Date</button>', html)
+        self.assertIn('<button class="sort-btn" data-sort="citations" onclick="setSort(\'citations\')">Citations</button>', html)
+        self.assertIn('<button class="sort-btn" data-sort="stars" onclick="setSort(\'stars\')">GitHub stars</button>', html)
         self.assertIn('class="sort-btn table-sort-btn" data-sort="date" onclick="setSort(\'date\')">Date</button>', html)
         self.assertIn('class="sort-btn table-sort-btn" data-sort="citations" onclick="setSort(\'citations\')">Citations</button>', html)
         self.assertIn('class="sort-btn table-sort-btn" data-sort="stars" onclick="setSort(\'stars\')">Stars</button>', html)
@@ -3750,7 +3759,7 @@ process.stdout.write(JSON.stringify({{
         self.assertIn('id="daily-watch-countdown"', html)
         self.assertIn('id="daily-watch-countdown-value"', html)
         self.assertIn('id="daily-watch-countdown-meta"', html)
-        self.assertIn("20:15 ET Sunday–Thursday", html)
+        self.assertIn("Sunday to Thursday, 15 minutes after arXiv's daily announcement.", html)
         self.assertIn("DAILY_WATCH_COUNTDOWN.startDailyWatchCountdown();", html)
         self.assertIn("DAILY_WATCH_COUNTDOWN.updateDailyWatchCountdown();", html)
         self.assertIn(".daily-watch-countdown", html)
@@ -3773,7 +3782,7 @@ process.stdout.write(JSON.stringify({{
         self.assertNotIn("publishedDate.slice(0, 7)", helper_snippet)
         self.assertIn("paper.year ? String(paper.year) : ''", helper_snippet)
         self.assertNotIn("paper.added_date", helper_snippet)
-        self.assertIn("formatTableText(getPaperDisplayDate(paper))", html)
+        self.assertIn("formatTableText(formatRowDate(paperDisplayDate, true) || paperDisplayDate)", html)
         self.assertIn("direction === 'asc'", html)
         self.assertIn("bDate.localeCompare(aDate)", html)
 
@@ -3791,7 +3800,7 @@ process.stdout.write(JSON.stringify({{
         self.assertIn("formatRowDate(paper.added_date, true)", render_snippet)
         self.assertIn('class="paper-row-date paper-row-published"', render_snippet)
         self.assertIn('class="paper-row-date paper-row-added"', render_snippet)
-        self.assertIn("<time>' + escapeHtml(getPaperDisplayDate(paper)) + '</time>'", desk)
+        self.assertIn("escapeHtml(formatRowDate(getPaperDisplayDate(paper), true) || getPaperDisplayDate(paper)) + '</time>'", desk)
         self.assertNotIn("paper.year", render_snippet)
 
     def test_paper_cards_keep_content_when_the_detail_column_changes(self):
@@ -3817,7 +3826,7 @@ process.stdout.write(JSON.stringify({{
         self.assertIn('class="desk-paper-select"', render_snippet)
         self.assertIn('aria-controls="paper-detail" aria-pressed="false"', render_snippet)
         self.assertIn('class="paper-row-thumb"', render_snippet)
-        self.assertIn("highlightQuery(escapeHtml(formatCompactAuthors(paper)), query)", render_snippet)
+        self.assertIn("highlightQuery(formatCompactAuthors(paper), query)", render_snippet)
         self.assertNotIn("desk-full-card", render_snippet)
         self.assertNotIn("desk-paper-footer", render_snippet)
         self.assertNotIn("desk-card-summary", render_snippet)
@@ -3884,7 +3893,7 @@ process.stdout.write(JSON.stringify({{
         self.assertIn("renderAxisChipHtml(entry)", helper)
         self.assertIn("renderTableSectionHtml(paper)", renderer)
         self.assertIn("renderTableAxesHtml(paper)", renderer)
-        self.assertIn("paper._sectionLabel", renderer)
+        self.assertIn("renderSectionBadgesHtml(paper)", renderer)
         self.assertNotIn("renderTableTagLinksHtml", html)
 
     def test_table_view_rows_use_button_disclosure_markup(self):
@@ -5425,7 +5434,7 @@ renderAxisPicker('claims');
         html = SUBMIT_PAGE_PATH.read_text(encoding="utf-8")
         self.assertIn(".panel {\n      background: transparent;\n      border: 0;\n      border-top: 1px solid var(--border);\n      border-radius: 0;\n      box-shadow: none;", html)
         self.assertIn('class="site-header"', html)
-        self.assertIn('class="site-brand-mark" aria-hidden="true">LM</span>', html)
+        self.assertRegex(html, r'<svg class="site-brand-mark"[^>]*aria-hidden="true">')
         self.assertIn('href="index.html#stats">Stats</a>', html)
         self.assertIn('aria-current="page">Submit</a>', html)
         self.assertIn(".field.is-required .field-label::after", html)
@@ -5435,7 +5444,7 @@ renderAxisPicker('claims');
         self.assertIn(".picker.is-invalid .picker-title", html)
         self.assertIn(".picker-actions {\n      margin-block: var(--space-4);", html)
         self.assertIn(".preview-box {\n      border: 0;\n      border-top: 1px solid var(--border);", html)
-        self.assertIn(".github-branch-callout {\n      border: 0;\n      border-left: 3px solid rgba(9, 105, 218, 0.28);", html)
+        self.assertIn(".github-branch-callout {\n      border: 0;\n      border-left: 3px solid var(--border);", html)
         self.assertIn("syncRequiredFieldStates()", html)
         self.assertIn("syncPickerValidity()", html)
 
@@ -5667,12 +5676,14 @@ process.stdout.write(JSON.stringify({{ log: log, queries: Array.from(new Set(ren
         self.assertIn("saved.signature === LAST_LIST_RENDER_SIGNATURE", restore)
         self.assertIn("window.scrollTo(0, saved.top);", restore)
 
-    def test_catalog_requests_start_before_the_page_body_and_are_reused_once(self):
+    def test_catalog_requests_start_before_the_app_script_and_are_reused_once(self):
         html = INDEX_HTML_PATH.read_text(encoding="utf-8")
-        body_start = html.index('<body class="reading-desk">')
-        early_start = html.index("<script>", body_start)
+        # After the prerendered rows, so the catalog never competes with first paint; before the app script.
+        marker = html.index("window.EARLY_CATALOG_REQUESTS = {")
+        early_start = html.rindex("<script>", 0, marker)
         early = html[early_start:html.index("</script>", early_start)]
-        self.assertLess(early_start, html.index('<div class="layout">'))
+        self.assertGreater(early_start, html.index('id="sections-container"'))
+        self.assertLess(early_start, html.index("// ── App ──"))
         self.assertIn("fetch('papers.json')", early)
         # Same chunk URL scheme as fetchPaperChunk, so the page takes over the early responses.
         self.assertIn("chunk.path + (chunk.version ? '?v=' + encodeURIComponent(chunk.version) : '')", early)
@@ -5683,7 +5694,7 @@ process.stdout.write(JSON.stringify({{ log: log, queries: Array.from(new Set(ren
         take = html[take_start:html.index("function fetchPaperChunk(chunk) {", take_start)]
         self.assertIn("early.manifest = null;", take)
         self.assertIn("delete early.chunks[chunkUrl];", take)
-        self.assertIn("return (takeEarlyCatalogRequest(url) || fetch(url))", html)
+        self.assertIn("return (takeEarlyCatalogRequest(url) || fetch(url, { cache: CATALOG_FETCH_CACHE }))", html)
         self.assertIn("return fetchCatalogManifest()", html)
 
     def test_catalog_loading_and_error_states_offer_a_way_forward(self):
@@ -5752,10 +5763,37 @@ process.stdout.write(JSON.stringify({{ log: log, queries: Array.from(new Set(ren
         head = html[:html.index("</head>")]
         script = head[head.index("<script>", head.index("</style>")):]
         self.assertIn("localStorage.getItem('loop-models-theme')", script)
-        # No stored choice leaves the prefers-color-scheme block, and so the OS preference, in charge.
-        self.assertIn("if (choice !== 'dark' && choice !== 'light') return;", script)
-        self.assertIn("rule.media.mediaText = choice === 'dark' ? 'all' : 'not all';", script)
-        self.assertEqual(html.count("@media (prefers-color-scheme: dark)"), 1)
+        self.assertIn("document.documentElement.dataset.theme = 'dark'", script)
+        self.assertIn(':root[data-theme="dark"] {', head)
+        # The reading desk is light until the reader chooses dark, so this page must not follow the OS either.
+        self.assertNotIn("prefers-color-scheme", html)
+
+    def test_submit_reads_links_and_author_lists_the_way_people_paste_them(self):
+        result = ContributionWorkflowTests.run_submit_script("""({
+  ids: ['https://arxiv.org/abs/2604.11792v2', 'https://arxiv.org/pdf/2604.11792.pdf', 'https://arxiv.org/html/2604.11792v1/',
+    'https://www.alphaxiv.org/overview/2604.11792', 'https://huggingface.co/papers/2604.11792', 'arxiv.org/abs/2604.11792'].map(extractArxivId),
+  notArxiv: ['https://example.org/abs/2604.11792', 'https://notarxiv.org/abs/2604.11792', ''].map(extractArxivId),
+  links: ['https://a.org/x', 'http://a.org', 'github.com/x', 'javascript:alert(1)', 'https://a b.org'].map(isWebUrl),
+  lines: normalizeAuthors('Smith, John\\nDoe, Jane'),
+  oneLine: normalizeAuthors('Ada One, Bo Two, and Cy Three'),
+  wrapped: normalizeAuthors('Ada One, Bo Two,\\nCy Three, Di Four'),
+  suffix: normalizeAuthors('John Smith, Jr.\\nJane Doe')
+})""")
+        self.assertEqual(result["ids"], ["2604.11792"] * 6)
+        self.assertEqual(result["notArxiv"], [""] * 3)
+        self.assertEqual(result["links"], [True, True, False, False, False])
+        self.assertEqual(result["lines"], ["John Smith", "Jane Doe"])
+        self.assertEqual(result["oneLine"], ["Ada One", "Bo Two", "Cy Three"])
+        self.assertEqual(result["wrapped"], ["Ada One", "Bo Two", "Cy Three", "Di Four"])
+        self.assertEqual(result["suffix"], ["John Smith, Jr.", "Jane Doe"])
+
+    def test_links_must_be_complete_web_addresses(self):
+        build.validate_links({"arxiv": "https://arxiv.org/abs/2604.11792", "comment": [{"label": "x", "url": "https://x.com"}]}, "a")
+        for bad in ("javascript:alert(1)", "arxiv.org/abs/1", "https://", "https://a.org/x y"):
+            with self.subTest(link=bad), self.assertRaisesRegex(ValueError, "complete http"):
+                build.validate_links({"paper": bad}, "a")
+        with self.assertRaisesRegex(ValueError, "complete http"):
+            build.validate_blog_links({"blog": "data:text/html,x"}, "b")
 
     def test_submission_metadata_is_written_compactly(self):
         papers = [{"source_path": "papers/a.yaml", **survey_fields()}]

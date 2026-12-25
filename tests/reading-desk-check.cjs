@@ -5,7 +5,7 @@ const vm = require('node:vm');
 const path = require('node:path');
 const root = path.resolve(__dirname, '..');
 const source = fs.readFileSync(path.join(root, 'assets/reading-desk.js'), 'utf8');
-const html = fs.readFileSync(path.join(root, 'index.html'), 'utf8');
+const html = fs.readFileSync(path.join(root, 'web/index.html'), 'utf8');
 const css = fs.readFileSync(path.join(root, 'assets/reading-desk.css'), 'utf8');
 
 /** Boot the real script with the minimal browser surface needed before first paint. */
@@ -13,18 +13,19 @@ function boot(preference, dark, denyStorage = false) {
   const rootElement = { dataset: {} };
   const themeButton = { setAttribute(name, value) { this[name] = value; } };
   const media = { matches: dark, addEventListener() {} };
+  const wideScreen = { matches: true, addEventListener() {} };
   const storage = {
     value: preference,
     getItem() { if (denyStorage) throw new Error('Denied'); return this.value; },
     setItem(key, value) { if (denyStorage) throw new Error('Denied'); this.value = value; },
   };
   const context = vm.createContext({
-    window: { matchMedia: () => media },
+    window: { matchMedia: query => (query.includes('min-width: 1120px') ? wideScreen : media) },
     document: { documentElement: rootElement, getElementById: () => themeButton, querySelectorAll: () => [] },
     localStorage: storage,
   });
   vm.runInContext(source, context);
-  return { context, rootElement, media, themeButton, storage };
+  return { context, rootElement, media, wideScreen, themeButton, storage };
 }
 
 for (const [preference, dark, expected] of [
@@ -84,7 +85,7 @@ toggling.context.selectReadingDeskPaper(records[1]);
 assert.equal(dialog.open, true);
 toggling.context.closeReadingDeskDetail();
 assert.deepEqual(actions, ['render:first', 'collapse', 'render:first', 'expand', 'render:second', 'collapse']);
-toggling.media.matches = false;
+toggling.wideScreen.matches = false;
 toggling.context.selectReadingDeskPaper(records[1]);
 assert.equal(dialog.open, true);
 toggling.context.closeReadingDeskDetail();
@@ -149,6 +150,7 @@ assert.equal(railStyles['--desk-rail'], '409px');
 assert.equal(railAttributes['aria-valuemax'], '409');
 assert.equal(splitUpdates, 2);
 rail.context.window.innerWidth = 390;
+rail.wideScreen.matches = false;
 rail.context.setReadingDeskSidebarWidth(200);
 assert.equal(railStyles['--desk-rail'], '409px');
 const card = html.slice(html.indexOf('// ── Render a single paper card'), html.indexOf('// ── State & Taxonomy'));
@@ -164,8 +166,9 @@ assert.match(css, /@container paper-list \(max-width: 640px\)/);
 assert.match(css, /\.layout\.desk-detail-collapsed \{ grid-template-columns: var\(--desk-rail\) minmax\(0, 1fr\);/);
 assert.match(html, /id="desk-show-details"[^>]+aria-controls="paper-detail"/);
 assert.match(card, /class="paper-row-thumb"/);
-assert.match(card, /loading="lazy" decoding="async" referrerpolicy="no-referrer"/);
-assert.match(card, /onerror="this\.remove\(\)"/);
+assert.match(card, /renderThumbnailHtml\(/);
+assert.match(source, /loading="lazy" decoding="async" referrerpolicy="no-referrer"/);
+assert.match(source, /onerror="this\.remove\(\)"/);
 assert.match(html, /id="desk-divider"[^>]+role="separator"[^>]+aria-orientation="vertical"/);
 assert.match(html, /id="desk-sidebar-divider"[^>]+role="separator"[^>]+aria-orientation="vertical"[^>]+aria-controls="desk-sidebar"/);
 assert.match(css, /\.desk-divider\.desk-sidebar-divider \{[^}]*position: absolute;[^}]*left: calc\(var\(--desk-rail\) - 1px\);/);
@@ -230,6 +233,7 @@ const rendering = vm.createContext({
 vm.runInContext(html.slice(html.indexOf('function parseIsoDate(value) {'), html.indexOf('function buildDailyPublicationSeries(')), rendering);
 vm.runInContext(html.slice(html.indexOf('function escapeHtml(str) {'), html.indexOf('function formatMetricCount(')), rendering);
 vm.runInContext(html.slice(html.indexOf('function formatMetricCount('), html.indexOf('function getCurrentDailyWatchDateString(')), rendering);
+vm.runInContext(source.slice(source.indexOf('/** Return the small preview stored'), source.indexOf('/** Describe every section placement')), rendering);
 vm.runInContext(card, rendering);
 vm.runInContext(source.slice(source.indexOf('/** Describe every section placement'), source.indexOf('function syncReadingDeskSelection(')), rendering);
 assert.match(rendering.renderMetricsHtml({ published_date: '2026-01-01', citations: 1000 }), /High influence/);
@@ -240,10 +244,11 @@ const highInfluence = influence({ published_date: '2026-04-17', citations: 6 }, 
 for (const text of ['6 citations', '5 completed months', '2026-04-17', '2026-09-17', 'not a quality assessment']) {
   assert.ok(highInfluence.includes(text), text);
 }
-assert.match(highInfluence, /<button type="button"[^>]*title="[^>]*aria-label="/);
+assert.match(highInfluence, /<button type="button"[^>]*aria-label="/);
+assert.doesNotMatch(highInfluence, /title="/, 'The styled explanation must not compete with a native tooltip');
 assert.match(css, /\.metric-influence:hover \.influence-explanation\s*,\s*\.metric-influence:focus-visible \.influence-explanation\s*\{\s*display: block;/, 'Show the explanation on mouse hover as well as keyboard focus');
 assert.match(css, /\.metric-influence:focus-visible \.influence-explanation/);
-assert.match(css, /\.desk-detail-visual \.influence-explanation \{[^}]*top: auto;[^}]*bottom: calc\(100% \+ 6px\);/);
+assert.match(css, /\.desk-detail-meta \.influence-explanation \{ inset: calc\(100% \+ 6px\) auto auto 0; \}/);
 assert.match(css, /\.paper-table-number \.influence-explanation \{[^}]*position: fixed;[^}]*inset: auto;/, 'Table explanations must escape the table scroll clip');
 const positioning = boot(null, false).context;
 assert.equal(typeof positioning.positionInfluenceExplanation, 'function');
@@ -315,7 +320,7 @@ assert.match(exampleRow, /§4\.5 Controlling recurrence depth/);
 assert.match(exampleRow, /data-facet-value="whole-stack"/);
 assert.equal((exampleRow.match(/<td/g) || []).length, 9, 'Eight summary cells plus the detail cell');
 assert.match(rendering.renderTableRow(example, ''), />ICML 2026<\/span>/);
-assert.match(rendering.renderTableRow(example, ''), /ICML 2026 · 2026-09-16/);
+assert.match(rendering.renderTableRow(example, ''), /ICML 2026 · Sep 16, 2026/);
 rendering.renderReadingDeskDetail(example);
 assert.match(detailContent.innerHTML, />ICML 2026<\/span>/);
 for (const [paper, expected] of [
@@ -341,21 +346,22 @@ const cardWithoutPreview = rendering.renderCard({ ...example, id: 'non-arxiv-pap
 assert.match(cardWithoutPreview, /class="paper-row-thumb" aria-hidden="true"><\/div>/);
 assert.match(css, /\.paper-row-thumb \{/);
 assert.match(css.slice(css.indexOf('/* Compact catalog rows')), /@container paper-list \(max-width: 640px\)/);
-assert.match(rendering.renderPaperLinksHtml(example), /Community Comments/);
-assert.doesNotMatch(rendering.renderPaperLinksHtml(example, false), /Community Comments|reading/);
+assert.match(rendering.renderPaperLinksHtml(example), /Community comments/);
+assert.doesNotMatch(rendering.renderPaperLinksHtml(example, false), /Community comments|reading/);
 rendering.renderReadingDeskDetail(example);
 const fixedHeader = detailContent.innerHTML.split('</header>')[0];
 const scrollableBody = detailContent.innerHTML.split('</header>')[1];
 assert.match(fixedHeader, /class="desk-detail-header"/);
 assert.match(fixedHeader, /class="desk-card-preview desk-detail-preview"/);
 assert.ok(fixedHeader.includes('src="' + thumbnail(example) + '"'));
-assert.match(fixedHeader, /loading="eager" decoding="async" referrerpolicy="no-referrer"/);
+assert.match(fixedHeader, /loading="lazy" decoding="async" referrerpolicy="no-referrer"/);
 assert.match(fixedHeader, /onerror="this\.parentElement\.remove\(\)"/);
 assert.doesNotMatch(scrollableBody, /desk-detail-preview/);
 assert.match(css, /\.desk-detail-visual \{[^}]*width: clamp\(96px, 25%, 144px\);/);
 assert.match(css, /\.desk-detail-visual:empty \{ display: none;/);
-assert.match(css, /\.reading-desk \.paper-detail \.paper-metrics \{[^}]*flex-direction: column;/);
-assert.match(fixedHeader, /class="desk-detail-visual"><a[^>]*desk-detail-preview[\s\S]*<\/a><div class="paper-metrics">/);
+assert.match(css, /\.reading-desk \.paper-detail \.paper-metrics \{ display: contents; \}/);
+assert.match(fixedHeader, /class="desk-detail-visual"><a[^>]*desk-detail-preview[\s\S]*<\/a><\/div><h2/);
+assert.match(fixedHeader, /class="desk-detail-meta">[\s\S]*<div class="paper-metrics">/);
 assert.match(fixedHeader, /3 citations/);
 assert.match(fixedHeader, /7 stars/);
 assert.doesNotMatch(scrollableBody, /paper-metrics/);
@@ -380,7 +386,7 @@ const discussionSection = detailContent.innerHTML.split('<h3 id="desk-discussion
 assert.match(sourcesSection, /https:\/\/arxiv\.org\/abs\/2301\.13196/);
 assert.match(sourcesSection, /https:\/\/github\.com\/example\/code/);
 assert.doesNotMatch(sourcesSection, /paper-metrics/);
-assert.doesNotMatch(sourcesSection, /reading|Community Comments/);
+assert.doesNotMatch(sourcesSection, /reading|Community comments/);
 assert.match(discussionSection, /A &lt;reading&gt; note/);
 assert.match(discussionSection, /note\?a=1&amp;b=2/);
 assert.doesNotMatch(discussionSection, /<details|<summary/);
@@ -409,7 +415,7 @@ assert.match(polishCss, /\.desk-detail-kicker \{[^}]*position: sticky;[^}]*top: 
 assert.match(polishCss, /\.briefing-page \{ max-width: var\(--measure\); \}/);
 rendering.renderReadingDeskDetail(null);
 assert.match(detailContent.innerHTML, /class="desk-detail-header"/);
-assert.match(detailContent.innerHTML, /class="desk-detail-body"/);
+assert.match(detailContent.innerHTML, /Nothing selected/);
 // Design-axis filters: OR inside one axis, AND across axes, each removable on its own.
 const axes = { loop_topology: { label: 'Loop topology', values: ['whole-stack', 'implicit-fixed-point', 'unspecified'] }, claims: { label: 'Claims', values: ['expressivity', 'stability'] } };
 const facets = vm.createContext({
@@ -616,7 +622,7 @@ const listElements = {
 let tableOrder = '';
 const placed = (id, section, extra) => ({ id, _primarySection: section, _primaryChapter: section.startsWith('foundations') ? '2' : '4', _sectionSet: new Set([section]), _chapterSet: new Set(), ...extra });
 Object.assign(categories, {
-  ACTIVE_SECTION_FILTER: '', SORT_DIRECTIONS: {}, ACCEPTED_ONLY: false,
+  window: {}, CATALOG_DATA_READY: true, ACTIVE_SECTION_FILTER: '', SORT_DIRECTIONS: {}, ACCEPTED_ONLY: false,
   ALL_PAPERS: [
     placed('a', 'architecture/depth-control', { published_date: '2026-09-17', citations: 2, github_stars: 10 }),
     placed('b', 'foundations/implicit', { published_date: '2026-09-15', citations: 5, github_stars: 30, survey_core: true }),
@@ -722,7 +728,7 @@ const pagePayload = {
 };
 const pageHtml = briefing.renderBriefingPageHtml(pagePayload);
 assert.match(pageHtml, /<div class="briefing-page-eyebrow">Daily briefing<\/div>/);
-assert.match(pageHtml, /<h2 class="briefing-page-title" id="briefing-page-title">Daily Loop-Model Briefing - 2026-10-14<\/h2>/);
+assert.match(pageHtml, /<h2 class="briefing-page-title" id="briefing-page-title">Daily Loop-Model Briefing<\/h2>/);
 assert.match(pageHtml, /class="briefing-page-when is-today">Today<\/span>/);
 assert.match(pageHtml, /<time datetime="2026-10-14">October 14, 2026<\/time>/);
 assert.match(pageHtml, /<span>2 papers added<\/span>/);

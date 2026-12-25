@@ -6,6 +6,8 @@ let readingDeskSplit = 47.5;
 let readingDeskDetailCollapsed = false;
 // Paper whose row opened the narrow-screen modal; its row gets focus back when the modal closes.
 let readingDeskModalOpener = '';
+// Set once the reader opens a paper; see syncReadingDeskButtons().
+let readingDeskOpened = false;
 const READING_DESK_COLLAPSE_WIDTH = 220;
 
 /** Resolve a saved preference, including invalid or missing storage values. */
@@ -80,6 +82,17 @@ function getReadingDeskThumbnailUrl(paper) {
   return match ? 'https://thumbnails.assets.alphaxiv.org/' + match[1] + (match[2] || 'v1') + '.png' : '';
 }
 
+/** Return the small preview stored with the site, when the build recorded one. */
+function getLocalThumbnailUrl(paper) {
+  return paper.thumb ? 'assets/thumbs/' + encodeURIComponent(paper.id) + '.webp' : '';
+}
+
+/** Render a page preview: the stored thumbnail, or alphaXiv's image for papers added since the last thumbnail run. */
+function renderThumbnailHtml(paper) {
+  const url = getLocalThumbnailUrl(paper) || getReadingDeskThumbnailUrl(paper);
+  return url ? '<img src="' + escapeHtml(url) + '" alt="" width="48" height="62" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.remove()">' : '';
+}
+
 /** Describe every section placement and design axis, including unspecified values. */
 function renderReadingDeskSurveyHtml(paper) {
   const sections = paper._sections || [];
@@ -105,26 +118,34 @@ let readingDeskRenderedId = '';
 /** Reuse catalog renderers so section placements, scope notes and every source stay available. */
 function renderReadingDeskDetail(paper) {
   const content = document.getElementById('paper-detail-content');
+  // index.html ships the first paper's details; the first render of that paper keeps them.
+  const shipped = content.dataset && content.dataset.paper;
+  if (shipped) delete content.dataset.paper;
+  if (paper && shipped === paper.id) { readingDeskRenderedId = paper.id; return; }
   if (!paper) {
-    content.innerHTML = '<header class="desk-detail-header"><div class="desk-detail-kicker">Reading desk</div><h2 id="paper-detail-title">No matching resources</h2></header><div class="desk-detail-body" tabindex="0" role="region" aria-label="Resource details"><p>Try a broader search or clear the active filters.</p></div>';
+    content.innerHTML = '<header class="desk-detail-header"><div class="desk-detail-kicker">Reading desk</div><h2 id="paper-detail-title">Nothing selected</h2></header>';
     return;
   }
   const primaryUrl = getPrimaryPaperUrl(paper);
   const thumbnailUrl = getReadingDeskThumbnailUrl(paper);
+  const previewUrl = getLocalThumbnailUrl(paper);
   const metricsHtml = renderMetricsHtml(paper);
   // The pane is one persistent scroller, so a different paper must start at its top.
   if (readingDeskRenderedId !== paper.id) { content.scrollTop = 0; readingDeskRenderedId = paper.id; }
   content.innerHTML = '<header class="desk-detail-header"><div class="desk-detail-kicker">' + (paper.entry_type === 'blog' ? 'From the blogs' : 'From the collection') + '</div>'
-    + (thumbnailUrl || metricsHtml ? '<div class="desk-detail-visual">' : '')
+    + (thumbnailUrl ? '<div class="desk-detail-visual">' : '')
     + (thumbnailUrl ? '<a class="desk-card-preview desk-detail-preview" href="' + escapeHtml(primaryUrl || thumbnailUrl)
       + '" target="_blank" rel="noopener noreferrer" aria-label="Open paper: ' + escapeHtml(paper.title) + '">'
-      + '<img src="' + thumbnailUrl + '" alt="" width="144" height="186" loading="eager" decoding="async" referrerpolicy="no-referrer" onerror="this.parentElement.remove()"></a>' : '')
-    + metricsHtml + (thumbnailUrl || metricsHtml ? '</div>' : '')
+      // The stored thumbnail shows at once; the full-size page fades in over it.
+      + (previewUrl ? '<img class="desk-preview-small" src="' + escapeHtml(previewUrl) + '" alt="" width="144" height="186">' : '')
+      + '<img src="' + thumbnailUrl + '" alt="" width="144" height="186" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="'
+      + (previewUrl ? 'this.remove()' : 'this.parentElement.remove()') + '"></a>' : '')
+    + (thumbnailUrl ? '</div>' : '')
     + '<h2 id="paper-detail-title">' + escapeHtml(paper.title) + '</h2>'
     + '<p class="desk-detail-authors">' + escapeHtml(paper._authorsText) + '</p>'
-    + '<div class="desk-detail-meta"><span>' + escapeHtml(getPaperVenueLabel(paper)) + '</span><time>' + escapeHtml(getPaperDisplayDate(paper)) + '</time>'
+    + '<div class="desk-detail-meta"><span>' + escapeHtml(getPaperVenueLabel(paper)) + '</span><time datetime="' + escapeHtml(getPaperDisplayDate(paper)) + '">' + escapeHtml(formatRowDate(getPaperDisplayDate(paper), true) || getPaperDisplayDate(paper)) + '</time>'
     + (paper.must_read ? '<span class="desk-must-read">Must read</span>' : '')
-    + renderSurveyCoreBadgeHtml(paper) + renderCatalogFitBadgeHtml(paper) + '</div>'
+    + renderSurveyCoreBadgeHtml(paper) + renderCatalogFitBadgeHtml(paper) + metricsHtml + '</div>'
     + '<div class="desk-primary-actions">'
     + (primaryUrl ? '<a class="desk-open-paper" href="' + escapeHtml(primaryUrl) + '" target="_blank" rel="noopener">Open ' + (paper.entry_type === 'blog' ? 'blog' : 'paper') + ' ↗</a>' : '')
     + (paper.entry_type === 'blog' ? '' : '<button type="button" class="desk-graph-link" data-graph-paper="' + escapeHtml(paper.id) + '">Similar papers graph</button>')
@@ -133,7 +154,7 @@ function renderReadingDeskDetail(paper) {
     + '<section class="desk-detail-section"><h3>Summary</h3><p>' + escapeHtml(paper.desc || 'No summary is available yet. Follow the source for the full text.') + '</p>' + renderCatalogFitNoteHtml(paper) + '</section>'
     + '<section class="desk-detail-section"><h3>Topic-map placement</h3>' + renderReadingDeskSurveyHtml(paper) + '</section>'
     + '<section class="desk-detail-section" aria-labelledby="desk-sources-title"><h3 id="desk-sources-title">Sources</h3><div class="paper-links">' + renderPaperLinksHtml(paper, false) + '</div>'
-    + (paper._addedDate ? '<p class="desk-added-date">Added to the collection ' + escapeHtml(paper._addedDate) + '</p>' : '') + '</section>'
+    + (paper._addedDate ? '<p class="desk-added-date">Added to the collection ' + escapeHtml(formatRowDate(paper._addedDate, true) || paper._addedDate) + '</p>' : '') + '</section>'
     + '<section class="desk-detail-section desk-discussion" aria-labelledby="desk-discussion-title"><h3 id="desk-discussion-title">Discussion</h3>' + renderCommunityCommentsHtml(paper, true) + '</section></div>';
 }
 
@@ -152,8 +173,10 @@ function syncReadingDeskSelection(papers) {
 /** Keep selection and disclosure state consistent after every open or close path. */
 function syncReadingDeskButtons() {
   const open = document.getElementById('paper-detail').open;
+  // Without the details column nothing is selected until the reader opens a paper; then the row marks the place.
+  const marksSelection = readingDeskWide.matches || readingDeskOpened;
   document.querySelectorAll('.desk-paper-select').forEach(function(button) {
-    const selected = button.dataset.paperId === readingDeskSelectedId;
+    const selected = marksSelection && button.dataset.paperId === readingDeskSelectedId;
     button.setAttribute('aria-pressed', String(selected));
     button.setAttribute('aria-expanded', String(selected && open));
     button.closest('.paper-card').classList.toggle('is-selected', selected);
@@ -206,6 +229,7 @@ function selectReadingDeskPaper(paper) {
     return;
   }
   readingDeskSelectedId = paper.id;
+  readingDeskOpened = true;
   renderReadingDeskDetail(paper);
   if (!readingDeskWide.matches) {
     readingDeskModalOpener = paper.id;
@@ -262,7 +286,8 @@ function clampReadingDeskSidebarWidth(width, layoutWidth) {
 
 /** Resize navigation without collapsing either pane or overriding the mobile layout. */
 function setReadingDeskSidebarWidth(width) {
-  if (window.innerWidth <= 768) return;
+  // Below the desktop width the rail has a fixed size of its own; measuring it would shrink the real one.
+  if (!readingDeskWide.matches) return;
   const layout = document.querySelector('.layout');
   const divider = document.getElementById('desk-sidebar-divider');
   const nextWidth = clampReadingDeskSidebarWidth(width, layout.clientWidth);
