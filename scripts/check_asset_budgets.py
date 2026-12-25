@@ -350,6 +350,23 @@ def check_paper_chunks(root: Path, payload: dict, violations: list[str]) -> tupl
     return largest_gzip, largest_entries
 
 
+def check_site_sources(root: Path, violations: list[str]) -> None:
+    """Report a page source that changed without the compiled files, or a served page edited by hand."""
+    try:
+        stamp = json.loads((root / "assets/dist/build.json").read_text(encoding="utf-8"))
+        # Text mode reads CRLF as \n, as scripts/build_site.mjs does.
+        joined = "\0".join((root / name).read_text(encoding="utf-8") for name in stamp["files"])
+        page = (root / "index.html").read_text(encoding="utf-8")
+        style = (root / "assets/dist/site.css").read_text(encoding="utf-8").strip()
+    except (OSError, ValueError, KeyError, TypeError) as error:
+        violations.append(f"assets/dist: cannot be compared with its sources ({error}); run scripts/build.py")
+        return
+    if hashlib.sha256(joined.encode("utf-8")).hexdigest()[:12] != stamp.get("sources"):
+        violations.append("assets/dist: built from other sources; run scripts/build.py and commit its output")
+    if f"<style>{style}</style>" not in page:
+        violations.append("index.html: does not carry the compiled styles; edit web/index.html and run scripts/build.py")
+
+
 def check_site(root: Path, papers_payload: dict | None, violations: list[str]) -> tuple[int | None, int | None]:
     """Return the gzip sizes of the served page and its main script, and report a page that is out of date.
 
@@ -371,6 +388,7 @@ def check_site(root: Path, papers_payload: dict | None, violations: list[str]) -
         for label, text in (("index.html", page), ("sw.js", worker)):
             if text and reference not in text:
                 violations.append(f"{label}: does not reference the current {path}; run scripts/build.py")
+    check_site_sources(root, violations)
     rows = papers_payload.get("paper_chunks") if papers_payload else None
     if page and isinstance(rows, list):
         catalog_key = "-".join(str(row.get("version")) for row in rows if isinstance(row, dict))
@@ -528,12 +546,22 @@ def parse_args(argv: Sequence[str] | None = None) -> argparse.Namespace:
         default=REPO_ROOT,
         help="repository root containing generated site assets (default: current checkout)",
     )
+    parser.add_argument(
+        "--site-sources-only",
+        action="store_true",
+        help="only check that the committed site was compiled from the committed page sources",
+    )
     return parser.parse_args(argv)
 
 
 def main(argv: Sequence[str] | None = None) -> int:
     """Run the checker, print its complete report, and return a shell exit code."""
     args = parse_args(argv)
+    if args.site_sources_only:
+        violations: list[str] = []
+        check_site_sources(args.root, violations)
+        print("\n".join(violations) or "Site sources: PASS")
+        return 1 if violations else 0
     report = check_asset_budgets(args.root)
     render_report(report)
     return 0 if report.ok else 1

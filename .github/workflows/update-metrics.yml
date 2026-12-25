@@ -30,7 +30,7 @@ jobs:
       - name: Install dependencies
         run: |
           pip install pyyaml pillow
-          npm ci --prefix web
+          npm ci --prefix web --ignore-scripts
 
       - name: Require Semantic Scholar API key
         env:

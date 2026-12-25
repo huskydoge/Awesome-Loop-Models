@@ -1003,7 +1003,7 @@ setSurveyTaxonomy({taxonomy});
             "const FACET_GROUPS = ['loop_topology', 'sharing', 'depth_control', 'claims', 'comparison'];",
             html,
         )
-        params_start = html.index("function buildFilterSearchParams(sectionFilter, facetFilters, query) {")
+        params_start = html.index("function buildFilterSearchParams(sectionFilter, facetFilters, query, dates) {")
         params_source = html[params_start:html.index("function cloneFacetFilters() {", params_start)]
         self.assertIn("params.set('q', query);", params_source)
         self.assertIn("params.set('section', sectionFilter);", params_source)
@@ -1804,7 +1804,7 @@ setTimeout(function() {
             self.assertNotIn("grid.innerHTML", builder)
             self.assertNotIn("renderCard(", builder)
 
-        self.assertIn("if (isBlogs || !isList) grid.innerHTML = '';", renderer)
+        self.assertIn("if (isBlogs || !isList) {\n      grid.innerHTML = '';\n      delete grid.dataset.catalog;", renderer)
         self.assertIn("else renderSurveyList(grid, filteredPapers, query, publicationDateFilter);", renderer)
         self.assertIn(
             "blogsGrid.innerHTML = isBlogs ? filteredPapers.map(function(blog) { return renderCard(blog, query); }).join('') : '';",
@@ -5773,19 +5773,34 @@ process.stdout.write(JSON.stringify({{ log: log, queries: Array.from(new Set(ren
   ids: ['https://arxiv.org/abs/2604.11792v2', 'https://arxiv.org/pdf/2604.11792.pdf', 'https://arxiv.org/html/2604.11792v1/',
     'https://www.alphaxiv.org/overview/2604.11792', 'https://huggingface.co/papers/2604.11792', 'arxiv.org/abs/2604.11792'].map(extractArxivId),
   notArxiv: ['https://example.org/abs/2604.11792', 'https://notarxiv.org/abs/2604.11792', ''].map(extractArxivId),
-  links: ['https://a.org/x', 'http://a.org', 'github.com/x', 'javascript:alert(1)', 'https://a b.org'].map(isWebUrl),
+  links: ['https://a.org/x', 'http://a.org', 'github.com/x', 'javascript:alert(1)', 'https://a b.org', 'https:/a.org/x', 'https:a.org'].map(isWebUrl),
   lines: normalizeAuthors('Smith, John\\nDoe, Jane'),
   oneLine: normalizeAuthors('Ada One, Bo Two, and Cy Three'),
   wrapped: normalizeAuthors('Ada One, Bo Two,\\nCy Three, Di Four'),
-  suffix: normalizeAuthors('John Smith, Jr.\\nJane Doe')
+  suffix: normalizeAuthors('John Smith, Jr.\\nJane Doe'),
+  pairs: normalizeAuthors('Alice Smith, Bob Jones\\nCarol White'),
+  bibtex: normalizeAuthors('Vaswani, Ashish and Shazeer, Noam and van der Maaten, Laurens'),
+  single: normalizeAuthors('Smith, John'),
+  organization: normalizeAuthors('Institute of Science and Technology Austria'),
+  control: yamlQuote('a\\u0080b'),
+  arxivOnlyForPapers: [isAcceptedLink('paper', 'primary-link-input', 'arxiv.org/abs/2604.11792'),
+    isAcceptedLink('blog', 'primary-link-input', 'arxiv.org/abs/2604.11792'), isAcceptedLink('paper', 'project-input', 'arxiv.org/abs/2604.11792')],
+  shortname: [{kind: 'paper', title: '循环模型', primaryLink: 'https://arxiv.org/abs/2604.11792'}, {kind: 'paper', title: '循环模型', primaryLink: 'https://a.org/x'}].map(needsShortname)
 })""")
         self.assertEqual(result["ids"], ["2604.11792"] * 6)
         self.assertEqual(result["notArxiv"], [""] * 3)
-        self.assertEqual(result["links"], [True, True, False, False, False])
+        self.assertEqual(result["links"], [True, True, False, False, False, False, False])
         self.assertEqual(result["lines"], ["John Smith", "Jane Doe"])
         self.assertEqual(result["oneLine"], ["Ada One", "Bo Two", "Cy Three"])
         self.assertEqual(result["wrapped"], ["Ada One", "Bo Two", "Cy Three", "Di Four"])
         self.assertEqual(result["suffix"], ["John Smith, Jr.", "Jane Doe"])
+        self.assertEqual(result["pairs"], ["Alice Smith", "Bob Jones", "Carol White"])
+        self.assertEqual(result["bibtex"], ["Ashish Vaswani", "Noam Shazeer", "Laurens van der Maaten"])
+        self.assertEqual(result["single"], ["John Smith"])
+        self.assertEqual(result["organization"], ["Institute of Science and Technology Austria"])
+        self.assertEqual(yaml.safe_load(result["control"]), "a\x80b")
+        self.assertEqual(result["arxivOnlyForPapers"], [True, False, False])
+        self.assertEqual(result["shortname"], [False, True])
 
     def test_links_must_be_complete_web_addresses(self):
         build.validate_links({"arxiv": "https://arxiv.org/abs/2604.11792", "comment": [{"label": "x", "url": "https://x.com"}]}, "a")

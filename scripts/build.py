@@ -383,6 +383,8 @@ def normalize_comment_links(raw_comment: object) -> list[dict]:
             url = str(raw_url).strip() if raw_url is not None else ""
             label = str(raw_label).strip() if raw_label is not None else ""
         if url:
+            if not re.match(r"https?://[^/\s]+\S*$", url):
+                raise ValueError(f"comment links must be complete http(s) URLs: {url!r}")
             rows.append((label, url))
 
     if not rows:
@@ -1479,7 +1481,10 @@ def build_site() -> None:
         # The committed page still works: the browser notices the newer catalog and re-renders the list.
         print("! index.html   — skipped: install Node 18 or newer to refresh the served page")
         return
-    subprocess.run([node, str(REPO_ROOT / "scripts" / "build_site.mjs")], check=True)
+    result = subprocess.run([node, str(REPO_ROOT / "scripts" / "build_site.mjs")])
+    if result.returncode:
+        # Node has already printed the reason.
+        raise SystemExit("✗ index.html   — not rebuilt; the served page is unchanged")
 
 
 def build() -> None:

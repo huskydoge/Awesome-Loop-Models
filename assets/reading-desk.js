@@ -121,7 +121,7 @@ function renderReadingDeskDetail(paper) {
   // index.html ships the first paper's details; the first render of that paper keeps them.
   const shipped = content.dataset && content.dataset.paper;
   if (shipped) delete content.dataset.paper;
-  if (paper && shipped === paper.id) { readingDeskRenderedId = paper.id; return; }
+  if (paper && shipped === paper.id && content.dataset.catalog === CATALOG_KEY) { readingDeskRenderedId = paper.id; return; }
   if (!paper) {
     content.innerHTML = '<header class="desk-detail-header"><div class="desk-detail-kicker">Reading desk</div><h2 id="paper-detail-title">Nothing selected</h2></header>';
     return;
@@ -355,6 +355,17 @@ function initReadingDeskResize() {
   setReadingDeskSidebarWidth(sidebar.getBoundingClientRect().width);
 }
 
+// A row clicked before the catalog arrived: index.html ships rows that can be seen, and clicked, earlier.
+let readingDeskWaitingId = '';
+
+/** Open the paper whose shipped row was clicked while the catalog was still loading. */
+function openPaperClickedWhileLoading() {
+  const paper = readingDeskWaitingId && ALL_RESOURCES.find(function(record) { return record.id === readingDeskWaitingId; });
+  readingDeskWaitingId = '';
+  // On wide screens the first paper is already open, and selecting it again would close it.
+  if (paper && !(readingDeskWide.matches && paper.id === readingDeskSelectedId)) selectReadingDeskPaper(paper);
+}
+
 /** Bind once; native buttons supply keyboard activation and the dialog handles Escape. */
 function initReadingDesk() {
   applyReadingDeskTheme(readingDeskTheme);
@@ -378,7 +389,10 @@ function initReadingDesk() {
     if (!card || (event.target.closest('a, button, summary') && !event.target.closest('.desk-paper-select'))) return;
     if (readingDeskDetailCollapsed && readingDeskWide.matches && !event.target.closest('.desk-paper-select')) return;
     const paper = ALL_RESOURCES.find(function(record) { return record.id === card.dataset.id; });
-    if (!paper) return;
+    if (!paper) {
+      if (!CATALOG_DATA_READY) readingDeskWaitingId = card.dataset.id;
+      return;
+    }
     selectReadingDeskPaper(paper);
   });
   document.getElementById('paper-detail').addEventListener('close', function() {

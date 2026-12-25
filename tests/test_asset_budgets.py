@@ -141,7 +141,11 @@ def write_site(root: Path) -> None:
     rows = json.loads((root / "papers.json").read_text(encoding="utf-8")).get("paper_chunks") or []
     catalog_key = "-".join(row["version"] for row in rows)
     text = " ".join(references)
-    (root / "index.html").write_text(f'{text} <div data-catalog="{catalog_key}">', encoding="utf-8")
+    (root / "page.src").write_text("source", encoding="utf-8")
+    stamp = {"sources": hashlib.sha256(b"source").hexdigest()[:12], "files": ["page.src"]}
+    (root / "assets/dist/build.json").write_text(json.dumps(stamp), encoding="utf-8")
+    (root / "assets/dist/site.css").write_text("a{b:c}\n", encoding="utf-8")
+    (root / "index.html").write_text(f'<style>a{{b:c}}</style>{text} <div data-catalog="{catalog_key}">', encoding="utf-8")
     (root / "sw.js").write_text(text, encoding="utf-8")
 
 
@@ -196,6 +200,8 @@ class AssetBudgetContractTests(unittest.TestCase):
             root = Path(tmpdir)
             write_valid_fixture(root)
             (root / "assets/dist/app.js").write_text("changed", encoding="utf-8")
+            (root / "assets/dist/site.css").write_text("a{b:d}", encoding="utf-8")
+            (root / "page.src").write_text("edited source", encoding="utf-8")
             payload = valid_papers_payload()
             payload["paper_chunks"] = [write_chunk(root, 0, [{"id": "a"}])]
             write_json(root / "papers.json", payload)
@@ -206,6 +212,8 @@ class AssetBudgetContractTests(unittest.TestCase):
         self.assertIn("index.html: does not reference the current assets/dist/app.js", violations)
         self.assertIn("sw.js: does not reference the current assets/dist/app.js", violations)
         self.assertIn("index.html: its first rows come from another catalog build", violations)
+        self.assertIn("index.html: does not carry the compiled styles", violations)
+        self.assertIn("assets/dist: built from other sources", violations)
 
     def test_rejects_an_oversized_thumbnail(self):
         """List previews stay small; a full-size page image must not slip in."""

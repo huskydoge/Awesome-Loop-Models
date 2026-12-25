@@ -12,6 +12,8 @@
   <meta property="og:image" content="https://huskydoge.github.io/Awesome-Loop-Models/assets/cover.png" />
   <meta name="twitter:card" content="summary_large_image" />
   <link rel="icon" type="image/png" href="assets/favicon.png" />
+  <base href="../" />
+  <meta name="robots" content="noindex" />
   <!-- This page is the source. scripts/build_site.mjs compiles it into the index.html that readers load. -->
   <script src="assets/reading-desk.js?v=8"></script>
   <script>
@@ -19,7 +21,7 @@
   (function(root) {
     try { root.dataset.theme = localStorage.getItem('loop-models-theme') === 'dark' ? 'dark' : 'light'; } catch (_) { root.dataset.theme = 'light'; }
     if (/^#(?:briefing|stats|graph|blogs|section-blogs)$/.test(location.hash)) root.dataset.boot = 'tab';
-    else if (location.search) root.dataset.boot = 'filtered';
+    else if (/[?&](?:q|section|from|to|loop_topology|sharing|depth_control|claims|comparison)=/.test(location.search)) root.dataset.boot = 'filtered';
   })(document.documentElement);
   </script>
   <style>
@@ -5335,11 +5337,10 @@ function renderStatsDistribution(container, distribution, options) {
     var item = isLink ? document.createElement('a') : listItem;
     item.className = 'stats-distribution-row';
     if (facetGroup) {
-      item.setAttribute('href', getFacetOnlyHref(facetGroup, row.key));
+      item.setAttribute('href', getFacetOnlyHref(facetGroup, row.key, settings.since));
       item.setAttribute('data-facet-group', facetGroup);
       item.setAttribute('data-facet-value', row.key);
       item.setAttribute('data-facet-reset', 'true');
-      if (settings.since) item.setAttribute('data-facet-since', settings.since);
       item.setAttribute('aria-label', 'View ' + row.count + ' papers with ' + getFacetGroupLabel(facetGroup) + ': ' + row.label
         + (settings.since ? ', published since ' + settings.since : ''));
     } else if (anchorFor) {
@@ -5671,8 +5672,13 @@ function highlightQuery(str, query) {
 }
 
 /** Render a source link; anything that is not http(s) is dropped. */
+/** Only web addresses become links; anything else in the data is ignored. */
+function isWebLink(url) {
+  return /^https?:\/\//i.test(String(url || ''));
+}
+
 function renderLink(type, url, labelOverride) {
-  if (!/^https?:\/\//i.test(String(url || ''))) return '';
+  if (!isWebLink(url)) return '';
   const cfg = LINK_CONFIG[type] || { label: type, cls: 'link-paper' };
   const label = labelOverride || cfg.label;
   return '<a class="link-btn ' + cfg.cls + '" href="' + escapeHtml(url) + '" target="_blank" rel="noopener">' + escapeHtml(label) + '</a>';
@@ -5680,7 +5686,8 @@ function renderLink(type, url, labelOverride) {
 
 function getPrimaryPaperUrl(paper) {
   if (!paper || !paper.links) return '';
-  return paper.links.blog || paper.links.arxiv || paper.links.paper || paper.links.openreview || paper.links.project || paper.links.github || paper.links.hf || paper.links.twitter || '';
+  const url = paper.links.blog || paper.links.arxiv || paper.links.paper || paper.links.openreview || paper.links.project || paper.links.github || paper.links.hf || paper.links.twitter || '';
+  return isWebLink(url) ? url : '';
 }
 
 function getCommunityComments(paper) {
@@ -5691,7 +5698,7 @@ function getCommunityComments(paper) {
       if (typeof comment === 'string') return { label: '', url: comment };
       return comment;
     })
-    .filter(function(comment) { return comment && comment.url; });
+    .filter(function(comment) { return comment && isWebLink(comment.url); });
 }
 
 /** Render comments as a compact disclosure, or a visible list inside full details. */
@@ -5932,7 +5939,7 @@ function renderTableRow(paper, query) {
   return '<tr class="paper-table-row' + (expanded ? ' is-expanded' : '') + '" data-paper-id="' + paperId + '">'
     + '<td class="paper-table-title-cell"><button type="button" class="paper-table-disclosure" data-paper-id="' + paperId + '" aria-expanded="' + (expanded ? 'true' : 'false') + '" aria-controls="' + detailRowId + '"><span class="paper-table-title-wrap"><span class="paper-table-caret">' + (expanded ? '⌄' : '▸') + '</span><span class="paper-table-title-text">' + mustReadMarkerHtml + '<span>' + highlightQuery(paper.title, query) + '</span>' + surveyCoreBadgeHtml + catalogFitBadgeHtml + '</span></span></button></td>'
     + '<td class="paper-table-number">' + formatTableText(formatRowDate(paperDisplayDate, true) || paperDisplayDate) + '</td>'
-    + '<td><span class="paper-venue ' + (paper.venueClass || 'venue-arxiv') + '">' + escapeHtml(getPaperVenueLabel(paper) || '—') + '</span></td>'
+    + '<td><span class="paper-venue ' + escapeHtml(paper.venueClass || 'venue-arxiv') + '">' + escapeHtml(getPaperVenueLabel(paper) || '—') + '</span></td>'
     + '<td class="paper-table-links-cell">' + compactLinksHtml + '</td>'
     + '<td class="paper-table-meta-cell">' + renderTableSectionHtml(paper) + '</td>'
     + '<td class="paper-table-meta-cell">' + renderTableAxesHtml(paper) + '</td>'
@@ -6113,6 +6120,7 @@ let STATS_TODAY_KEY = '';
 let STATS_DAY_ROLLOVER_TIMER = null;
 let CATALOG_GENERATED_AT = '';
 let CATALOG_KEY = '';
+let CATALOG_FILES = [];
 // Set once buildDOM has bound its listeners; a later Retry then reloads the page instead of binding twice.
 let CATALOG_BUILD_STARTED = false;
 // Signature of the inputs behind the list that is in the DOM; null until the first render.
@@ -6466,10 +6474,12 @@ function getActiveFacetCount() {
 }
 
 /** Serialize section, design-axis and query state as shareable URL parameters. */
-function buildFilterSearchParams(sectionFilter, facetFilters, query) {
+function buildFilterSearchParams(sectionFilter, facetFilters, query, dates) {
   const params = new URLSearchParams();
   if (query) params.set('q', query);
   if (sectionFilter) params.set('section', sectionFilter);
+  if (dates && dates.start) params.set('from', dates.start);
+  if (dates && dates.end) params.set('to', dates.end);
   FACET_GROUPS.forEach(function(group) {
     const selected = facetFilters[group];
     if (!selected) return;
@@ -6505,14 +6515,14 @@ function getFacetDrilldownHref(group, value) {
     facets[group].add(value);
   }
   const query = new URLSearchParams(window.location.search).get('q') || '';
-  return '?' + buildFilterSearchParams(section, facets, query).toString() + getCatalogTabHash();
+  return '?' + buildFilterSearchParams(section, facets, query, getPublicationDateFilter()).toString() + getCatalogTabHash();
 }
 
-/** Build a fresh Papers link carrying only one filter, used by Stats rows. */
-function getFacetOnlyHref(group, value) {
+/** Build a fresh Papers link carrying only one filter and the window Stats counted it in. */
+function getFacetOnlyHref(group, value, since) {
   const facets = {};
   if (group !== 'section') facets[group] = new Set([value]);
-  return '?' + buildFilterSearchParams(group === 'section' ? value : '', facets, '').toString() + '#papers';
+  return '?' + buildFilterSearchParams(group === 'section' ? value : '', facets, '', { start: since }).toString() + '#papers';
 }
 
 /** Read validated section, design-axis and query state from the current URL. */
@@ -6528,7 +6538,8 @@ function readFiltersFromUrl() {
   return {
     section: isValidSectionFilter(section) ? section : '',
     facets: facets,
-    query: params.get('q') || ''
+    query: params.get('q') || '',
+    dates: { start: normalizeDateInputValue(params.get('from')), end: normalizeDateInputValue(params.get('to')) }
   };
 }
 
@@ -6536,7 +6547,7 @@ function readFiltersFromUrl() {
 function syncFiltersToUrl(mode) {
   const nextUrl = new URL(window.location.href);
   const query = nextUrl.searchParams.get('q') || '';
-  nextUrl.search = buildFilterSearchParams(ACTIVE_SECTION_FILTER, ACTIVE_FACET_FILTERS, query).toString();
+  nextUrl.search = buildFilterSearchParams(ACTIVE_SECTION_FILTER, ACTIVE_FACET_FILTERS, query, getPublicationDateFilter()).toString();
   if (nextUrl.href === window.location.href) return;
   if (mode === 'push') window.history.pushState(window.history.state, '', nextUrl);
   else window.history.replaceState(window.history.state, '', nextUrl);
@@ -6550,6 +6561,8 @@ function restoreFiltersFromUrl() {
   ACTIVE_FACET_FILTERS = state.facets;
   const searchInput = document.getElementById('search');
   if (searchInput) searchInput.value = state.query;
+  document.getElementById('publication-date-start').value = state.dates.start || '';
+  document.getElementById('publication-date-end').value = state.dates.end || '';
   const sectionSelect = document.getElementById('section-filter');
   if (sectionSelect) sectionSelect.value = ACTIVE_SECTION_FILTER;
   updateFacetFilterUI();
@@ -6583,8 +6596,6 @@ function clearAllFilters() {
 function navigateToFacetLink(link) {
   const nextUrl = new URL(link.getAttribute('href'), window.location.href);
   if (link.dataset.facetReset === 'true') clearTransientFilters();
-  // Stats counts a recent window; the list opens on the same window so both numbers agree.
-  if (link.dataset.facetSince) document.getElementById('publication-date-start').value = link.dataset.facetSince;
   window.history.pushState(window.history.state, '', nextUrl);
   setTopLevelTab(getTopLevelTabFromHash(nextUrl.hash), { updateHash: false, userInitiated: true });
   if (CURRENT_VIEW === 'table' && link.dataset.facetReset === 'true') setView('list');
@@ -6702,6 +6713,11 @@ function restoreListScrollPosition() {
   }
 }
 
+/** Show what the first paint held back because the URL asked for another view. */
+function revealBootView() {
+  delete document.documentElement.dataset.boot;
+}
+
 /**
  * Activates a top-level tab and optionally reflects the selection in the URL.
  * @param {string} tab Requested tab identifier.
@@ -6715,7 +6731,8 @@ function setTopLevelTab(tab, options) {
   if (nextTab !== previousTab) rememberListScrollPosition(previousTab);
   ACTIVE_TOP_LEVEL_TAB = nextTab;
   applyTopLevelTab();
-  if (document.documentElement.dataset.boot === 'tab') delete document.documentElement.dataset.boot;
+  // Blogs share the paper list's container, so they stay hidden until their own rows replace it.
+  if (CATALOG_DATA_READY || CATALOG_DATA_ERROR || ACTIVE_TOP_LEVEL_TAB !== 'blogs') revealBootView();
 
   if (ACTIVE_TOP_LEVEL_TAB === 'stats' && !HAS_RENDERED_STATS) {
     renderStatsPanel();
@@ -7642,7 +7659,10 @@ function renderAllGrids(q) {
   const isList = CURRENT_VIEW !== 'table';
   const grid = document.getElementById('papers-grid');
   if (grid) {
-    if (isBlogs || !isList) grid.innerHTML = '';
+    if (isBlogs || !isList) {
+      grid.innerHTML = '';
+      delete grid.dataset.catalog;
+    }
     else renderSurveyList(grid, filteredPapers, query, publicationDateFilter);
   }
 
@@ -7685,6 +7705,7 @@ function renderAllGrids(q) {
   const researchDialog = document.getElementById('research-prompt-dialog');
   if (researchDialog && researchDialog.open) updateResearchPromptPreview();
   schedulePendingRows();
+  revealBootView();
   LAST_LIST_RENDER_SIGNATURE = getListRenderSignature(query);
 }
 
@@ -8134,6 +8155,7 @@ const LIST_SHELL_HTML = '<div class="paper-row-header" aria-hidden="true"><span>
 /** Take over a loaded catalog: records, taxonomy, blogs, briefing row and everything counted from them. */
 function setCatalogData(data) {
   CATALOG_KEY = getCatalogKey(data);
+  CATALOG_FILES = (data.paper_chunks || []).map(function(chunk) { return chunk.path + '?v=' + chunk.version; });
   CATALOG_GENERATED_AT = (data.meta && data.meta.generated) || '';
   setSurveyTaxonomy(data.survey_taxonomy);
   BLOG_SECTION_META = {
@@ -8187,6 +8209,7 @@ function buildDOM(data) {
   restoreFiltersFromUrl();
   restoreTopLevelTabAfterCatalogLoad();
   restoreSurveyHashPosition(window.location.hash);
+  openPaperClickedWhileLoading();
 }
 
 // ── Search ────────────────────────────────────────────────────────────────────
@@ -8235,6 +8258,7 @@ function initPublicationDateFilter() {
   function applyFilter() {
     clearTimeout(debounce);
     debounce = setTimeout(function() {
+      syncFiltersToUrl('replace');
       doSearch(document.getElementById("search").value || "");
     }, 120);
   }
@@ -8245,6 +8269,7 @@ function initPublicationDateFilter() {
     clearEl.addEventListener("click", function() {
       startEl.value = "";
       endEl.value = "";
+      syncFiltersToUrl('replace');
       doSearch(document.getElementById("search").value || "");
     });
   }
@@ -8563,11 +8588,35 @@ function refreshCatalog() {
       if (!manifest || (getCatalogKey(manifest) === CATALOG_KEY && manifest.meta.latest_briefing_version === LATEST_BRIEFING_VERSION)) return false;
       return Promise.all(manifest.paper_chunks.map(function(chunk) { return fetchPaperChunk(chunk); })).then(function(parts) {
         manifest.papers = [].concat.apply([], parts);
-        applyCatalogUpdate(manifest);
+        whenNoDialogIsOpen(function() { applyCatalogUpdate(manifest); });
         return true;
       });
     })
     .catch(function() { return false; /* Offline: the page keeps the catalog it has. */ });
+}
+
+/** Run now, or once the reader closes the dialog they are in: re-rendering the list would close it. */
+function whenNoDialogIsOpen(callback) {
+  const dialog = document.querySelector('dialog:modal');
+  if (!dialog) callback();
+  // The dialog's own close handlers return focus first.
+  else dialog.addEventListener('close', function() { setTimeout(function() { whenNoDialogIsOpen(callback); }); }, { once: true });
+}
+
+/** Return a function that puts keyboard focus back on the list row that has it now. */
+function rememberFocusedRow() {
+  const control = document.activeElement;
+  const row = control && control.closest && control.closest('.paper-card[data-id], .paper-table-row[data-paper-id]');
+  if (!row) return function() {};
+  const isCard = Boolean(row.dataset.id);
+  const id = row.dataset.id || row.dataset.paperId;
+  return function() {
+    const next = Array.prototype.find.call(document.querySelectorAll(isCard ? '.paper-card[data-id]' : '.paper-table-row[data-paper-id]'), function(candidate) {
+      return (candidate.dataset.id || candidate.dataset.paperId) === id;
+    });
+    const button = next && next.querySelector(isCard ? '.desk-paper-select' : '.paper-table-disclosure');
+    if (button) button.focus({ preventScroll: true });
+  };
 }
 
 /** Re-render the open page with newer records, keeping filters, selection and scroll position. */
@@ -8575,18 +8624,31 @@ function applyCatalogUpdate(data) {
   const main = document.getElementById('main');
   const listTop = main.scrollTop;
   const pageTop = window.scrollY;
+  const restoreFocus = rememberFocusedRow();
   setCatalogData(data);
   renderSurveyNav();
   renderSectionFilter();
   updateFacetFilterUI();
   renderAllGrids(document.getElementById('search').value || '');
   flushPendingRows();
+  restoreFocus();
   main.scrollTop = listTop;
   window.scrollTo(0, pageTop);
+  keepCatalogOffline(true);
   HAS_RENDERED_STATS = false;
   if (ACTIVE_TOP_LEVEL_TAB === 'stats') renderStatsPanel();
   if (BRIEFING_PAGE_STATE !== 'loading') BRIEFING_PAGE_STATE = 'idle';
   if (ACTIVE_TOP_LEVEL_TAB === 'briefing') loadBriefingPage();
+}
+
+/**
+ * Name the files of the catalog on screen to the service worker, which stores the missing ones and
+ * drops older ones. The first visit loads them before the worker exists, so it cannot see them itself.
+ */
+function keepCatalogOffline(pageIsOutdated) {
+  if (!window.SITE_ASSETS || !('serviceWorker' in navigator)) return;
+  const message = { type: 'keep-catalog', files: CATALOG_FILES, pageIsOutdated: Boolean(pageIsOutdated) };
+  navigator.serviceWorker.ready.then(function(registration) { registration.active.postMessage(message); }).catch(function() { /* The site works without it. */ });
 }
 
 /** Keep the site available offline and instant on repeat visits; see scripts/sw.template.js. */
@@ -8594,6 +8656,7 @@ function startBackgroundWork() {
   const idle = window.requestIdleCallback || function(callback) { return setTimeout(callback, 800); };
   idle(function() {
     if (window.SITE_ASSETS && 'serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(function() { /* The site works without it. */ });
+    keepCatalogOffline(false);
     refreshCatalog();
   });
   document.addEventListener('visibilitychange', function() { if (!document.hidden) refreshCatalog(); });
@@ -8639,6 +8702,7 @@ function startCatalogLoad() {
   .catch(function(err) {
     console.error("Failed to load papers.json:", err);
     CATALOG_DATA_ERROR = true;
+    revealBootView();
     document.getElementById('paper-detail-content').innerHTML =
       '<header class="desk-detail-header"><h2 id="paper-detail-title">Catalog unavailable</h2></header><div class="desk-detail-body" tabindex="0" role="region" aria-label="Resource details"><p>Use Retry in the list to load the reading desk again.</p></div>';
     restoreTopLevelTabAfterCatalogLoad();

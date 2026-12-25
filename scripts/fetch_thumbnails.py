@@ -14,7 +14,6 @@ from __future__ import annotations
 import io
 import re
 import sys
-import urllib.error
 import urllib.request
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
@@ -24,7 +23,9 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from scripts import build  # noqa: E402
 
 THUMB_SIZE = (144, 186)
-THUMB_QUALITY = 50
+THUMB_QUALITIES = (50, 35, 20)
+THUMB_MAX_BYTES = 8_000  # Matches the limit in scripts/check_asset_budgets.py.
+DOWNLOAD_MAX_BYTES = 5_000_000
 ARXIV_LINK_RE = re.compile(
     r"^https?://(?:www\.)?(?:arxiv\.org/(?:abs|pdf)|alphaxiv\.org/abs)/(\d{4}\.\d{4,5})(v[1-9]\d*)?(?:\.pdf)?/?(?:[?#].*)?$"
 )
@@ -49,14 +50,23 @@ def store_thumbnail(url: str, target: Path) -> str | None:
     try:
         request = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0 (compatible; catalog-thumbnails)"})
         with urllib.request.urlopen(request, timeout=30) as response:
-            raw = response.read()
+            raw = response.read(DOWNLOAD_MAX_BYTES + 1)
+        if len(raw) > DOWNLOAD_MAX_BYTES:
+            raise ValueError("preview is unexpectedly large")
         with Image.open(io.BytesIO(raw)) as image:
             page = image.convert("RGB").resize(THUMB_SIZE, Image.LANCZOS)
+        for quality in THUMB_QUALITIES:
+            encoded = io.BytesIO()
+            page.save(encoded, "WEBP", quality=quality, method=6)
+            if encoded.tell() <= THUMB_MAX_BYTES:
+                break
+        else:
+            raise ValueError("preview does not fit the size budget")
         temporary = target.with_suffix(".tmp")
-        page.save(temporary, "WEBP", quality=THUMB_QUALITY, method=6)
+        temporary.write_bytes(encoded.getvalue())
         temporary.replace(target)
-    except (urllib.error.URLError, OSError, ValueError) as error:
-        return f"{target.name}: {error}"
+    except Exception as error:  # noqa: BLE001 - one bad preview of any kind must not stop the metrics job.
+        return f"{target.name}: {type(error).__name__}: {error}"
     return None
 
 

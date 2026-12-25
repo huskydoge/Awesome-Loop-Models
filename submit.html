@@ -49,6 +49,8 @@
 
     * { box-sizing: border-box; }
     [hidden] { display: none !important; }
+    /* Keeps a focused field clear of the sticky header and status line. */
+    html { scroll-padding: 76px 0 96px; }
     html, body { margin: 0; padding: 0; }
     body {
       background: var(--bg);
@@ -942,6 +944,7 @@
             <label class="field field-span-2">
               <span class="field-label">Authors</span>
               <textarea class="field-textarea is-compact" id="authors-input" required placeholder="One author per line, or all on one line separated by commas."></textarea>
+              <span class="field-note" id="authors-note">The names found in your list appear here.</span>
                           </label>
 
             <label class="field">
@@ -1248,21 +1251,36 @@
       return String(value || '').replace(/\s+/g, ' ').trim();
     }
 
-    /** Turn "Last, First" into "First Last"; suffixes such as Jr. stay where they are. */
-    function orderAuthorName(name) {
-      const match = name.match(/^([^,]+),\s*([^,]+)$/);
-      if (!match || /^(?:jr|sr|ii|iii|iv)\.?$/i.test(match[2])) return name;
-      return match[2] + ' ' + match[1];
+    const NAME_SUFFIX = /^(?:jr|sr|ii|iii|iv)\.?$/i;
+    const SURNAME = /^(?:(?:van|von|der|den|de|del|della|di|da|dos|du|la|le|el|al|bin|ibn|ter|ten)\s+)*\S+$/i;
+    const ORGANIZATION = /\b(?:institute|university|department|cent(?:er|re)|school|college|laborator(?:y|ies)|team|group)\b/i;
+
+    /** Turn "Last, First" into "First Last", or return null when the text is not one such name. */
+    function reverseAuthorName(text) {
+      const halves = text.split(/\s*,\s*/);
+      return halves.length === 2 && halves[1] && !NAME_SUFFIX.test(halves[1]) && SURNAME.test(halves[0])
+        ? halves[1] + ' ' + halves[0] : null;
     }
 
-    /** Read an author list: one name per line (or between semicolons), or one comma-separated line. */
+    /** Read one line of authors: a "Last, First" name, a BibTeX "and" list, or a comma-separated list. */
+    function readAuthorLine(line) {
+      const reversed = line.split(/\s+and\s+/i).map(reverseAuthorName);
+      if (reversed.every(Boolean)) return reversed;
+      return line.split(',').flatMap(function(part) {
+        const name = part.trim().replace(/^(?:and|&)\s+/i, '');
+        return ORGANIZATION.test(name) ? [name] : name.split(/\s+(?:and|&)\s+/i);
+      }).reduce(function(names, name) {
+        if (NAME_SUFFIX.test(name) && names.length) names[names.length - 1] += ', ' + name;
+        else if (name) names.push(name);
+        return names;
+      }, []);
+    }
+
+    /** Read a pasted author list, one or more names per line. */
     function normalizeAuthors(rawValue) {
-      const parts = String(rawValue || '').split(/[\r\n;]+/).map(normalizeSingleLineText).filter(Boolean);
-      const onePerPart = parts.length > 1 && parts.every(function(part) { return /^[^,]+(?:,[^,]+)?$/.test(part); });
-      const names = onePerPart ? parts.map(orderAuthorName) : parts.flatMap(function(part) {
-        return part.split(/\s*,\s*(?:(?:and|&)\s+)?|\s+(?:and|&)\s+/i);
-      });
-      return names.map(function(author) { return author.trim(); }).filter(Boolean);
+      return String(rawValue || '').split(/[\r\n;]+/)
+        .map(function(line) { return normalizeSingleLineText(line).replace(/,$/, ''); })
+        .filter(Boolean).flatMap(readAuthorLine);
     }
 
     function slugifyFilenamePart(value) {
@@ -1332,12 +1350,18 @@
 
     /** Return whether a value is a complete web address, the only kind of link the catalog accepts. */
     function isWebUrl(value) {
-      try {
-        const url = new URL(value);
-        return (url.protocol === 'https:' || url.protocol === 'http:') && url.hostname.includes('.') && !/\s/.test(value);
-      } catch (_) {
-        return false;
-      }
+      if (!/^https?:\/\/[^/\s]+\.[^\s]+$/i.test(value)) return false;
+      try { return Boolean(new URL(value)); } catch (_) { return false; }
+    }
+
+    /** Link fields by form kind. An arXiv paper may leave out https://, because its link is rewritten anyway. */
+    const LINK_FIELDS = {
+      paper: { primaryLink: 'primary-link-input', code: 'code-input', openreview: 'openreview-input', project: 'project-input' },
+      blog: { primaryLink: 'primary-link-input', github: 'github-input', project: 'project-input', twitter: 'twitter-input' }
+    };
+
+    function isAcceptedLink(kind, controlId, value) {
+      return isWebUrl(value) || (kind === 'paper' && controlId === LINK_FIELDS.paper.primaryLink && Boolean(extractArxivId(value)));
     }
 
     function looksLikeOpenReview(url) {
@@ -1345,7 +1369,10 @@
     }
 
     function yamlQuote(value) {
-      return JSON.stringify(String(value));
+      // YAML forbids control characters that JSON leaves as they are; PDF pastes can carry them.
+      return JSON.stringify(String(value)).replace(/[\u007f-\u009f\u2028\u2029\ufeff]/g, function(character) {
+        return '\\u' + character.charCodeAt(0).toString(16).padStart(4, '0');
+      });
     }
 
     function renderYamlStringList(lines, key, items) {
@@ -1394,7 +1421,8 @@
         const value = String(control.value || '').trim();
         let isInvalid = isRequired && !value;
         if (value && control.id === 'published-date-input') isInvalid = !isIsoDateString(value);
-        if (value && !isHidden && control.type === 'url') isInvalid = !isWebUrl(value) && !extractArxivId(value);
+        if (value && !isHidden && control.type === 'url') isInvalid = !isAcceptedLink(STATE.formKind, control.id, value);
+        if (control.id === 'shortname-input') isInvalid = needsShortname(collectSubmissionValues());
         // An untouched form is unfinished, not wrong.
         isInvalid = isInvalid && (STATE.showAllErrors || STATE.touched.has(control.id));
 
@@ -1511,11 +1539,18 @@
 
     /** Mark required pickers that still need a value. */
     function syncPickerValidity() {
-      const primary = document.getElementById('primary-section-picker');
-      if (primary) primary.classList.toggle('is-invalid', STATE.showAllErrors && Boolean(STATE.taxonomy) && !STATE.primarySection);
+      function mark(picker, isMissing) {
+        if (!picker) return;
+        const isInvalid = STATE.showAllErrors && Boolean(STATE.taxonomy) && isMissing;
+        picker.classList.toggle('is-invalid', isInvalid);
+        const select = picker.querySelector('select');
+        if (!select) return;
+        select.setAttribute('aria-required', 'true');
+        select.setAttribute('aria-invalid', String(isInvalid));
+      }
+      mark(document.getElementById('primary-section-picker'), !STATE.primarySection);
       SCALAR_AXES.forEach(function(axis) {
-        const root = document.getElementById(axis + '-picker');
-        if (root) root.classList.toggle('is-invalid', STATE.showAllErrors && Boolean(STATE.taxonomy) && !STATE.scalar[axis]);
+        mark(document.getElementById(axis + '-picker'), !STATE.scalar[axis]);
       });
     }
 
@@ -1642,6 +1677,12 @@
       return slugifyFilenamePart(values.title);
     }
 
+    /** Return whether nothing entered so far can name the file. */
+    function needsShortname(values) {
+      const hasArxivId = values.kind === 'paper' && Boolean(extractArxivId(values.primaryLink));
+      return Boolean(values.title) && !hasArxivId && !computeShortname(values);
+    }
+
     function buildTargetPath(values) {
       if (!values.title || !isIsoDateString(values.publishedDate)) return '';
 
@@ -1717,13 +1758,12 @@
       if (!values.publishedDate || !isIsoDateString(values.publishedDate)) return 'Please enter published_date as YYYY-MM-DD.';
       if (!values.venue) return 'Please enter a venue / source.';
       if (!values.primaryLink) return 'Please enter the primary link.';
-      const linkFields = values.kind === 'paper' ? ['primaryLink', 'code', 'openreview', 'project'] : ['primaryLink', 'github', 'project', 'twitter'];
-      const badLink = linkFields.find(function(key) {
-        return values[key] && !isWebUrl(values[key]) && !(key === 'primaryLink' && extractArxivId(values[key]));
+      const badLink = Object.entries(LINK_FIELDS[values.kind]).find(function(field) {
+        return values[field[0]] && !isAcceptedLink(values.kind, field[1], values[field[0]]);
       });
       if (badLink) return 'Please enter links as full web addresses, starting with https://.';
       if (!values.description) return 'Please enter the one-line description.';
-      if (!computeShortname(values)) return 'Could not derive a valid shortname from the current inputs.';
+      if (needsShortname(values)) return 'Please enter a short name in Latin letters or digits; the title has none to name the file with.';
       if (!STATE.taxonomy) {
         return STATE.metadataLoading
           ? 'Loading the taxonomy…'
@@ -1755,6 +1795,9 @@
       const duplicate = targetFileExists(targetPath);
       const arxivId = extractArxivId(values.primaryLink);
       const effectiveShortname = computeShortname(values);
+      const count = values.authors.length;
+      document.getElementById('authors-note').textContent = count
+        ? count + (count === 1 ? ' author: ' : ' authors: ') + values.authors.join(' · ') : 'The names found in your list appear here.';
 
       document.getElementById('target-path-output').value = targetPath || '# Fill the required fields above to generate a file path.';
       document.getElementById('extracted-arxiv-id-output').value = arxivId || '# None';

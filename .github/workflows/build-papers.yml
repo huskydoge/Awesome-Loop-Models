@@ -25,8 +25,8 @@ jobs:
 
       - name: Install dependencies
         run: |
-          pip install pyyaml
-          npm ci --prefix web
+          pip install pyyaml pillow
+          npm ci --prefix web --ignore-scripts
 
       - name: Validate YAML files
         run: |
@@ -39,6 +39,9 @@ jobs:
           blogs = build.load_blogs()
           print(f"Validated {len(papers)} paper YAML files and {len(blogs)} blog YAML files")
           EOF
+
+      - name: Check that the committed site was built from the committed sources
+        run: python3 scripts/check_asset_budgets.py --site-sources-only
 
       - name: Build the catalog files and the served site
         run: python3 scripts/build.py

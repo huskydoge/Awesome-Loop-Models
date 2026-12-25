@@ -614,7 +614,7 @@ const grids = html.slice(html.indexOf('/** Count filtered papers by primary chap
 
 // The list groups by Part → Chapter → primary Section and keeps the sort inside each section; the table is one global order.
 const listElements = {
-  'papers-grid': { innerHTML: '' }, 'blogs-grid': { innerHTML: '' }, 'blogs-count': {},
+  'papers-grid': { innerHTML: '', dataset: {} }, 'blogs-grid': { innerHTML: '' }, 'blogs-count': {},
   'papers-table-body': { children: [], textContent: '' },
   'search-count': {}, 'no-results': { style: {} }, 'no-results-query': {},
   'search': { value: '' }, 'section-filter': sectionSelect,
@@ -639,6 +639,7 @@ vm.runInContext(html.slice(html.indexOf('function getPaperSortDateValue('), html
 vm.runInContext(html.slice(html.indexOf('function sortPapers('), html.indexOf('function setSort(')), categories);
 vm.runInContext(html.slice(html.indexOf('/** Split "Part III.'), html.indexOf('/** Return a record\'s controlled values')), categories);
 vm.runInContext(grids, categories);
+categories.revealBootView = () => {};
 const listOrder = () => listElements['papers-grid'].innerHTML.match(/\b[a-d];/g).join('');
 for (const [sort, order, grouped] of [
   ['date', 'a;c;b;d;', 'b;d;a;c;'], ['stars', 'b;c;a;d;', 'b;d;c;a;'],
@@ -667,9 +668,11 @@ assert.equal(listOrder(), 'a;c;');
 assert.doesNotMatch(listElements['papers-grid'].innerHTML, /part-foundations|section-4-1/, 'Empty groups are not rendered');
 categories.ACTIVE_SECTION_FILTER = '';
 categories.ACTIVE_TOP_LEVEL_TAB = 'blogs';
+listElements['papers-grid'].dataset.catalog = 'shipped';
 categories.renderAllGrids('');
 assert.equal(listElements['papers-grid'].innerHTML, '');
 assert.equal(listElements['blogs-grid'].innerHTML, 'b;');
+assert.equal(listElements['papers-grid'].dataset.catalog, undefined, 'Emptied rows must not pass for the shipped ones later');
 categories.ACTIVE_TOP_LEVEL_TAB = 'papers';
 categories.renderAllGrids('missing');
 assert.equal(listElements['papers-grid'].innerHTML, '');

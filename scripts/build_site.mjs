@@ -19,15 +19,22 @@ import vm from 'node:vm';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const DIST = 'assets/dist';
-const read = (file) => readFileSync(path.join(ROOT, file), 'utf8');
+// Files are written together at the end, so a failed build leaves the old site whole.
+const pending = new Map();
+// A Windows checkout may hold CRLF; hashes and patterns below expect \n.
+const read = (file) => pending.get(file) ?? readFileSync(path.join(ROOT, file), 'utf8').replace(/\r\n/g, '\n');
 const hash = (text) => createHash('sha256').update(text).digest('hex').slice(0, 12);
 
+const write = (file, text) => pending.set(file, text);
+
 /** Write only real changes, so an unchanged build leaves file times and git alone. */
-function write(file, text) {
-  const target = path.join(ROOT, file);
-  if (existsSync(target) && readFileSync(target, 'utf8') === text) return;
-  mkdirSync(path.dirname(target), { recursive: true });
-  writeFileSync(target, text);
+function writePending() {
+  for (const [file, text] of pending) {
+    const target = path.join(ROOT, file);
+    if (existsSync(target) && readFileSync(target, 'utf8') === text) continue;
+    mkdirSync(path.dirname(target), { recursive: true });
+    writeFileSync(target, text);
+  }
 }
 
 /** Replace exactly one occurrence; a source edit that breaks an assumption fails here, not in the browser. */
@@ -119,7 +126,7 @@ async function compile() {
   // No bundling: the scripts share one global scope, as they do in the source page.
   write(`${DIST}/app.js`, minify([...scriptParts, shellScript].join('\n;\n'), 'js'));
   write(`${DIST}/graph.js`, minify(graphScript, 'js'));
-  write(stampFile, `${JSON.stringify({ sources: sourceHash })}\n`);
+  write(stampFile, `${JSON.stringify({ sources: sourceHash, files: SOURCE_FILES })}\n`);
   console.log('✓ assets/dist — compiled');
 }
 
@@ -172,6 +179,7 @@ function buildPage() {
   const graphCss = versioned(`${DIST}/graph.css`);
 
   let html = page;
+  html = replaceOnce(html, '  <base href="../" />\n  <meta name="robots" content="noindex" />\n', '');
   html = replaceOnce(html, /  <!-- This page is the source\.[\s\S]*?-->\n  <script src="assets\/reading-desk\.js\?v=\d+"><\/script>\n/, '');
   html = replaceOnce(html, /<style>[\s\S]*?<\/style>\n(?:\s*<link rel="stylesheet"[^>]*>\n)+/, () => `<style>${read(`${DIST}/site.css`).trim()}</style>\n`);
   html = replaceOnce(html, APP_TAGS, () => `<script>window.SITE_ASSETS=${JSON.stringify({ graphJs, graphCss })}</script>\n<script src="${app}" defer></script>\n`);
@@ -184,7 +192,7 @@ function buildPage() {
   const shell = replaceOnce(view.shell, '<div class="survey-list" id="papers-grid"></div>',
     () => `<div class="survey-list" id="papers-grid" data-catalog="${view.key}">${list}</div>`);
   html = replaceOnce(html, /<div id="sections-container" aria-busy="true">[\s\S]*?<\/p><\/div>/, () => `<div id="sections-container">${shell}</div>`);
-  html = replaceOnce(html, /<div id="paper-detail-content">[\s\S]*?<\/p><\/div><\/div>/, () => `<div id="paper-detail-content" data-paper="${view.firstId}">${view.detail}</div>`);
+  html = replaceOnce(html, /<div id="paper-detail-content">[\s\S]*?<\/p><\/div><\/div>/, () => `<div id="paper-detail-content" data-paper="${view.firstId}" data-catalog="${view.key}">${view.detail}</div>`);
   html = replaceOnce(html, 'id="search-count" aria-live="polite"></span>', () => `id="search-count" aria-live="polite">${view.total} results</span>`);
   // Comments and indentation outside scripts and preformatted text carry nothing for readers.
   html = html.replace(/<!--[\s\S]*?-->/g, '').replace(/\n\s+(?=<)/g, '\n').replace(/\n{2,}/g, '\n');
@@ -200,3 +208,4 @@ function buildPage() {
 
 await compile();
 buildPage();
+writePending();
