@@ -26,10 +26,10 @@ desc: Introduces Floodgates, lossless self-speculative decoding in which one loo
 links:
   arxiv: https://arxiv.org/abs/2611.33896
   github: https://github.com/MisakiTaro0414/floodgates
-citation_source_best: openalex
+citation_source_best: semantic_scholar
 citations: 8
 citation_sources:
-  semantic_scholar: 7
+  semantic_scholar: 8
   openalex: 8
   opencitations: 0
 star_source_best: github_api

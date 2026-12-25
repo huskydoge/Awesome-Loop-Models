@@ -24,10 +24,10 @@ links:
   arxiv: https://arxiv.org/abs/2612.11533
   github: https://github.com/haiquanlu/LoopMax
   hf: https://huggingface.co/collections/haiquanlu/loopmax
-citation_source_best: openalex
+citation_source_best: semantic_scholar
 citations: 6
 citation_sources:
-  semantic_scholar: 5
+  semantic_scholar: 6
   opencitations: 0
   openalex: 6
 star_source_best: github_api

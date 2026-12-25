@@ -30,11 +30,11 @@ links:
   github: https://github.com/Intellindust-AI-Lab/LoopDVR
   project: https://siruuui.github.io/LoopDVR/
 citation_source_best: openalex
-citations: 2
+citations: 3
 citation_sources:
   semantic_scholar: 1
   opencitations: 0
-  openalex: 2
+  openalex: 3
 star_source_best: github_api
 github_stars: 77
 star_sources:

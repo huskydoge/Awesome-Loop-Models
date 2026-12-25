@@ -24,10 +24,10 @@ desc: Runs the last loop of a looped language model twice in parallel, from the 
   settings from 150M to 500M while decoding 14-29% faster.
 links:
   arxiv: https://arxiv.org/abs/2612.04683
-citation_source_best: semantic_scholar
-citations: 3
+citation_source_best: openalex
+citations: 4
 citation_sources:
   semantic_scholar: 3
-  openalex: 2
+  openalex: 4
   opencitations: 0
 metrics_updated: '2026-12-25'

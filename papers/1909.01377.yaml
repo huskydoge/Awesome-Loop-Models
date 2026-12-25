@@ -27,10 +27,10 @@ links:
   arxiv: https://arxiv.org/abs/1909.01377
   paper: https://proceedings.neurips.cc/paper/2019/hash/01386bd6d8e091c2ab4c7c7de644d37b-Abstract.html
   github: https://github.com/locuslab/deq
-citations: 1179
+citations: 1180
 citation_sources:
-  semantic_scholar: 1179
-  openalex: 477
+  semantic_scholar: 1180
+  openalex: 480
   opencitations: 0
 citation_source_best: semantic_scholar
 github_stars: 814

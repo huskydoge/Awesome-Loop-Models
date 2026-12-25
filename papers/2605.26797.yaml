@@ -36,10 +36,10 @@ links:
   arxiv: https://arxiv.org/abs/2605.26797
   github: https://github.com/OoDBag/Latent_recurrent_transformer
 citation_source_best: openalex
-citations: 18
+citations: 19
 citation_sources:
   semantic_scholar: 17
-  openalex: 18
+  openalex: 19
   opencitations: 0
 star_source_best: github_api
 github_stars: 59

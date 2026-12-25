@@ -30,14 +30,14 @@ links:
   arxiv: https://arxiv.org/abs/2608.09888
   alphaxiv: https://www.alphaxiv.org/abs/2608.09888
   github: https://github.com/pathwaycom/arc-task-gen
-citations: 2
+citations: 3
 citation_sources:
   semantic_scholar: 1
-  openalex: 2
+  openalex: 3
   opencitations: 0
 citation_source_best: openalex
 metrics_updated: '2026-12-25'
 star_source_best: github_api
-github_stars: 10749
+github_stars: 10747
 star_sources:
-  github_api: 10749
+  github_api: 10747

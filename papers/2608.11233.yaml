@@ -26,10 +26,10 @@ links:
   arxiv: https://arxiv.org/abs/2608.11233
   alphaxiv: https://www.alphaxiv.org/abs/2608.11233
   github: https://github.com/mshapiro123/recurrent-qwen-svgd
-citations: 17
+citations: 18
 citation_sources:
   semantic_scholar: 13
-  openalex: 17
+  openalex: 18
   opencitations: 0
 citation_source_best: openalex
 metrics_updated: '2026-12-25'

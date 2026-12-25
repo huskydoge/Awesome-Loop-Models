@@ -25,10 +25,10 @@ links:
   arxiv: https://arxiv.org/abs/2409.15647
   openreview: https://openreview.net/forum?id=2edigk8yoU
   github: https://github.com/UW-Madison-Lee-Lab/looped-tf
-citations: 160
+citations: 161
 citation_sources:
   semantic_scholar: 139
-  openalex: 160
+  openalex: 161
   opencitations: 0
 citation_source_best: openalex
 github_stars: 15

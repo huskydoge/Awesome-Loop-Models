@@ -29,7 +29,7 @@ citation_source_best: semantic_scholar
 citations: 5
 citation_sources:
   semantic_scholar: 5
-  openalex: 4
+  openalex: 5
   opencitations: 0
 star_source_best: github_api
 github_stars: 5

@@ -27,10 +27,10 @@ desc: Attributes overthinking in looped Transformers to an oversized first updat
   72.6 on ChartQA vs 14.7 unmodified.
 links:
   arxiv: https://arxiv.org/abs/2611.37814
-citation_source_best: semantic_scholar
-citations: 3
+citation_source_best: openalex
+citations: 4
 citation_sources:
   semantic_scholar: 3
   opencitations: 0
-  openalex: 3
+  openalex: 4
 metrics_updated: '2026-12-25'

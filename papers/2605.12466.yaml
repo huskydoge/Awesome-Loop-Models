@@ -30,10 +30,10 @@ links:
   github: https://github.com/jacobfa/Attractor
   hf: https://huggingface.co/jacobfa1/attractor-770m
   openreview: https://openreview.net/forum?id=AlZtpLVXKf
-citations: 28
+citations: 29
 citation_sources:
   semantic_scholar: 25
-  openalex: 28
+  openalex: 29
   opencitations: 0
 citation_source_best: openalex
 metrics_updated: '2026-12-25'

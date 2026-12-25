@@ -40,11 +40,11 @@ links:
   arxiv: https://arxiv.org/abs/2611.35712
   github: https://github.com/ngocdaobao/A-Literature-Review-of-Looped-Transformers
 citation_source_best: openalex
-citations: 3
+citations: 4
 citation_sources:
   semantic_scholar: 1
   opencitations: 0
-  openalex: 3
+  openalex: 4
 star_source_best: github_api
 github_stars: 138
 star_sources:

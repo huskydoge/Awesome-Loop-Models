@@ -38,11 +38,11 @@ links:
   - label: Blog version (IFM Research)
     url: https://ifm-research.notion.site/Towards-Looped-Models-Done-Right-3ade511912ec8128987dfeb7a5580043
 citation_source_best: openalex
-citations: 32
+citations: 33
 citation_sources:
-  semantic_scholar: 23
+  semantic_scholar: 24
   opencitations: 0
-  openalex: 32
+  openalex: 33
 star_source_best: github_api
 github_stars: 72
 star_sources:
