@@ -26,13 +26,13 @@ desc: Applies tiny-recursive-model training (deep supervision, truncated recursi
 links:
   arxiv: https://arxiv.org/abs/2610.18649
   github: https://github.com/rel-int/TRMP
-citations: 3
-citation_source_best: semantic_scholar
+citations: 4
+citation_source_best: openalex
 citation_sources:
   opencitations: 0
   semantic_scholar: 3
-  openalex: 3
-metrics_updated: '2026-12-16'
+  openalex: 4
+metrics_updated: '2026-12-25'
 star_source_best: github_api
 github_stars: 23
 star_sources:

@@ -1,25 +1,35 @@
 title: 'OptLoop: Joint Step-and-Loop Allocation for Looped Diffusion Transformers'
 authors:
-  - Jin Li
-  - Yueye Yang
-  - Tao Chen
-  - Saikun Sun
-  - Chenhui Wu
+- Jin Li
+- Yueye Yang
+- Tao Chen
+- Saikun Sun
+- Chenhui Wu
 year: 2026
-published_date: "2026-12-17"
-added_date: "2026-12-20"
+published_date: '2026-12-17'
+added_date: '2026-12-20'
 venue: arXiv
 survey_section:
-  - architecture/depth-control
-  - open-problems/diffusion
-  - applications/vision
+- architecture/depth-control
+- open-problems/diffusion
+- applications/vision
 loop_topology: prelude-core-coda
 sharing: full
 depth_control: fixed
 claims:
-  - compute-efficiency
+- compute-efficiency
 comparison: []
 survey_core: false
-desc: "Introduces OptLoop, a training-free offline scheduler that solves a Markov dynamic program over skipping denoising steps and choosing loop counts of a looped DiT's shared core; on Looped-DiT B/16 it reaches 87.16% GenEval at 4.08x speedup, matching full depth (86.89%)."
+desc: Introduces OptLoop, a training-free offline scheduler that solves a Markov dynamic
+  program over skipping denoising steps and choosing loop counts of a looped DiT's
+  shared core; on Looped-DiT B/16 it reaches 87.16% GenEval at 4.08x speedup, matching
+  full depth (86.89%).
 links:
   arxiv: https://arxiv.org/abs/2612.28420
+citation_source_best: semantic_scholar
+citations: 0
+citation_sources:
+  semantic_scholar: 0
+  openalex: 0
+  opencitations: 0
+metrics_updated: '2026-12-25'

@@ -27,13 +27,13 @@ desc: Shows that MoE-style sparse layers can make looped language models scale b
 links:
   arxiv: https://arxiv.org/abs/2605.09165
   github: https://github.com/ml-ryanlee/looped-moe-scaling
-citations: 26
+citations: 28
 citation_sources:
-  semantic_scholar: 26
-  openalex: 24
+  semantic_scholar: 27
+  openalex: 28
   opencitations: 0
-citation_source_best: semantic_scholar
-metrics_updated: '2026-12-18'
+citation_source_best: openalex
+metrics_updated: '2026-12-25'
 star_source_best: github_api
 github_stars: 2
 star_sources:

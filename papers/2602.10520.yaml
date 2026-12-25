@@ -21,14 +21,14 @@ desc: Introduces RLTT, a reinforcement-learning objective that assigns reward ac
 links:
   arxiv: https://arxiv.org/abs/2602.10520
   github: https://github.com/jonwill8/RLTT
-citations: 23
+citations: 25
 citation_sources:
   semantic_scholar: 23
-  openalex: 21
+  openalex: 25
   opencitations: 0
-citation_source_best: semantic_scholar
-metrics_updated: '2026-12-18'
-github_stars: 20
+citation_source_best: openalex
+metrics_updated: '2026-12-25'
+github_stars: 21
 star_sources:
-  github_api: 20
+  github_api: 21
 star_source_best: github_api

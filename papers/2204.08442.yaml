@@ -7,7 +7,7 @@ authors:
 year: 2022
 published_date: '2022-04-18'
 added_date: '2026-09-06'
-venue: CVPR
+venue: "CVPR"
 survey_section:
 - applications/flow-3d
 loop_topology: implicit-fixed-point
@@ -26,13 +26,15 @@ links:
   arxiv: https://arxiv.org/abs/2204.08442
   github: https://github.com/locuslab/deq-flow
 citation_source_best: openalex
-citations: 116
+citations: 118
 citation_sources:
-  semantic_scholar: 102
-  openalex: 116
+  semantic_scholar: 103
+  openalex: 118
   opencitations: 0
 star_source_best: github_api
 github_stars: 180
 star_sources:
   github_api: 180
-metrics_updated: '2026-12-16'
+metrics_updated: '2026-12-25'
+peer_reviewed: true
+venue_source: "https://openaccess.thecvf.com/content/CVPR2022/html/Bai_Deep_Equilibrium_Optical_Flow_Estimation_CVPR_2022_paper.html"

@@ -1,0 +1,10 @@
+{
+  "private": true,
+  "description": "Compiler for the site shell. Only needed after editing web/index.html or the scripts and styles in assets/.",
+  "scripts": { "build": "node ../scripts/build_site.mjs" },
+  "devDependencies": {
+    "esbuild": "0.28.2",
+    "postcss": "8.5.35",
+    "postcss-selector-parser": "7.2.1"
+  }
+}

@@ -1,26 +1,40 @@
-title: 'Looping Can Improve LLM Self-Assessment'
+title: Looping Can Improve LLM Self-Assessment
 authors:
-  - Shiyu Ni
-  - Minghao Tang
-  - Sunhao Dai
-  - Jiafeng Guo
-  - Keping Bi
+- Shiyu Ni
+- Minghao Tang
+- Sunhao Dai
+- Jiafeng Guo
+- Keping Bi
 year: 2026
-published_date: "2026-12-22"
-added_date: "2026-12-23"
+published_date: '2026-12-22'
+added_date: '2026-12-23'
 venue: arXiv
 survey_section:
-  - scaling/test-time
-  - understanding/why
+- scaling/test-time
+- understanding/why
 loop_topology: prelude-core-coda
 sharing: full
 depth_control: unspecified
 claims:
-  - test-time-scaling
-  - compute-efficiency
+- test-time-scaling
+- compute-efficiency
 comparison: []
 survey_core: false
-desc: "Studies verbalized confidence in a variable-depth looped MoE LLM across six QA and reasoning benchmarks, finding that extra loops mainly lower confidence on wrong answers (GPQA accuracy +16.7 points, ECE 22.0 to 7.5 from one to five loops) and calibrate more cheaply than longer explicit reasoning."
+desc: Studies verbalized confidence in a variable-depth looped MoE LLM across six
+  QA and reasoning benchmarks, finding that extra loops mainly lower confidence on
+  wrong answers (GPQA accuracy +16.7 points, ECE 22.0 to 7.5 from one to five loops)
+  and calibrate more cheaply than longer explicit reasoning.
 links:
   arxiv: https://arxiv.org/abs/2612.36998
   github: https://github.com/ShiyuNee/LoopConf
+citation_source_best: semantic_scholar
+citations: 0
+citation_sources:
+  semantic_scholar: 0
+  openalex: 0
+  opencitations: 0
+star_source_best: github_api
+github_stars: 11
+star_sources:
+  github_api: 11
+metrics_updated: '2026-12-25'

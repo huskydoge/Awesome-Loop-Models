@@ -35,14 +35,14 @@ desc: Introduces LoopRes, which retrofits pretrained LLMs into looped models who
 links:
   arxiv: https://arxiv.org/abs/2611.31094
   github: https://github.com/NUS-HPC-AI-Lab/LoopRes
-citation_source_best: semantic_scholar
-citations: 2
+citation_source_best: openalex
+citations: 6
 citation_sources:
-  semantic_scholar: 2
+  semantic_scholar: 4
   opencitations: 0
-  openalex: 2
+  openalex: 6
 star_source_best: github_api
-github_stars: 127
+github_stars: 134
 star_sources:
-  github_api: 127
-metrics_updated: '2026-12-19'
+  github_api: 134
+metrics_updated: '2026-12-25'

@@ -28,10 +28,10 @@ desc: Loops the encoder of a causal encoder-decoder under Poisson-sampled depth 
   global KV.
 links:
   arxiv: https://arxiv.org/abs/2611.13378
-citation_source_best: semantic_scholar
-citations: 3
+citation_source_best: openalex
+citations: 6
 citation_sources:
-  semantic_scholar: 3
-  openalex: 2
+  semantic_scholar: 5
+  openalex: 6
   opencitations: 0
-metrics_updated: '2026-12-16'
+metrics_updated: '2026-12-25'

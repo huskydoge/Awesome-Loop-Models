@@ -1,22 +1,32 @@
 title: Optimal All-Time Approximation and Width Separation in Fixed ReLU Recurrences
 authors:
-  - Lei Huang
-  - Lingyou Pang
-  - Chenglong Ye
+- Lei Huang
+- Lingyou Pang
+- Chenglong Ye
 year: 2026
-published_date: "2026-12-18"
-added_date: "2026-12-21"
+published_date: '2026-12-18'
+added_date: '2026-12-21'
 venue: arXiv
 survey_section:
-  - capabilities/expressivity
+- capabilities/expressivity
 loop_topology: prelude-core-coda
 sharing: full
 depth_control: unspecified
 claims:
-  - expressivity
+- expressivity
 comparison:
-  - iso-depth
+- iso-depth
 survey_core: false
-desc: "Proves that one fixed ReLU layer, iterated on its own state after a single input, can give a valid estimate at every step with the sharp rate (1+t)^(-s/d) on Hölder balls, versus L^(-2s/d) for untied depth, and that width k+1 cannot converge to some k-output targets."
+desc: Proves that one fixed ReLU layer, iterated on its own state after a single input,
+  can give a valid estimate at every step with the sharp rate (1+t)^(-s/d) on Hölder
+  balls, versus L^(-2s/d) for untied depth, and that width k+1 cannot converge to
+  some k-output targets.
 links:
   arxiv: https://arxiv.org/abs/2612.30035
+citation_source_best: semantic_scholar
+citations: 0
+citation_sources:
+  semantic_scholar: 0
+  openalex: 0
+  opencitations: 0
+metrics_updated: '2026-12-25'

@@ -28,13 +28,13 @@ desc: Stabilizes looped transformers with parameter-free fully looped signal rou
 links:
   arxiv: https://arxiv.org/abs/2605.18797
   github: https://github.com/FuRuF-11/FullyLoopedTransformer
-citations: 14
+citations: 16
 citation_sources:
-  semantic_scholar: 14
-  openalex: 14
+  semantic_scholar: 15
+  openalex: 16
   opencitations: 0
-citation_source_best: semantic_scholar
-metrics_updated: '2026-12-09'
+citation_source_best: openalex
+metrics_updated: '2026-12-25'
 github_stars: 2
 star_sources:
   github_api: 2

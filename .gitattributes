@@ -1,0 +1,4 @@
+# Generated files are compared by content hash, so line endings must not depend on the checkout.
+* text=auto eol=lf
+*.webp binary
+*.png binary

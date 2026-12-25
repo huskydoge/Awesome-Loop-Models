@@ -19,10 +19,10 @@ desc: Introduces ELPSD, which distills a looped language model's last loop towar
   Ouro-1.4B-Thinking's average math avg@8 from 61.15 to 63.69, ahead of GRPO at 62.32.
 links:
   arxiv: https://arxiv.org/abs/2611.32452
-citation_source_best: semantic_scholar
-citations: 0
+citation_source_best: openalex
+citations: 2
 citation_sources:
-  semantic_scholar: 0
+  semantic_scholar: 1
   opencitations: 0
-  openalex: 0
-metrics_updated: '2026-11-26'
+  openalex: 2
+metrics_updated: '2026-12-25'

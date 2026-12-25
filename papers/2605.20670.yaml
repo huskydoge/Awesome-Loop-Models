@@ -30,13 +30,13 @@ links:
   arxiv: https://arxiv.org/abs/2605.20670
   github: https://github.com/chili-lab/LT2
   hf: https://huggingface.co/chili-lab/Ouro-hybrid-1.4B
-citations: 21
+citations: 25
 citation_sources:
-  semantic_scholar: 21
-  openalex: 20
+  semantic_scholar: 22
+  openalex: 25
   opencitations: 0
-citation_source_best: semantic_scholar
-metrics_updated: '2026-12-17'
+citation_source_best: openalex
+metrics_updated: '2026-12-25'
 star_source_best: github_api
 github_stars: 72
 star_sources:

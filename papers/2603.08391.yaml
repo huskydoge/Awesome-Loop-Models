@@ -30,10 +30,10 @@ desc: Introduces transformers with adaptive per-layer looping and gated memory b
 links:
   arxiv: https://arxiv.org/abs/2603.08391
   openreview: https://openreview.net/forum?id=F87X9c107e
-citations: 18
+citations: 19
 citation_sources:
   semantic_scholar: 18
-  openalex: 15
+  openalex: 19
   opencitations: 0
-citation_source_best: semantic_scholar
-metrics_updated: '2026-12-09'
+citation_source_best: openalex
+metrics_updated: '2026-12-25'

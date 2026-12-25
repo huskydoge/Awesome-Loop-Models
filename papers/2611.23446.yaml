@@ -23,9 +23,9 @@ desc: Ties repeated MBConv blocks of a trained EfficientNet-B0 to shared kernels
 links:
   arxiv: https://arxiv.org/abs/2611.23446
 citation_source_best: semantic_scholar
-citations: 0
+citations: 1
 citation_sources:
-  semantic_scholar: 0
+  semantic_scholar: 1
   opencitations: 0
-  openalex: 0
-metrics_updated: '2026-11-21'
+  openalex: 1
+metrics_updated: '2026-12-25'

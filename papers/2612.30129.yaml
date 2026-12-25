@@ -1,23 +1,37 @@
-title: 'Depth Is a Privacy Surface: Auditing, Unlearning, and Controlling Privacy in Looped Language Models'
+title: 'Depth Is a Privacy Surface: Auditing, Unlearning, and Controlling Privacy
+  in Looped Language Models'
 authors:
-  - Mingchen Li
-  - Xufeng Yang
-  - Zifan Peng
+- Mingchen Li
+- Xufeng Yang
+- Zifan Peng
 year: 2026
-published_date: "2026-12-18"
-added_date: "2026-12-21"
+published_date: '2026-12-18'
+added_date: '2026-12-21'
 venue: arXiv
 survey_section:
-  - open-problems/monitorability-safety
-  - architecture/depth-control
+- open-problems/monitorability-safety
+- architecture/depth-control
 loop_topology: unspecified
 sharing: full
 depth_control: adaptive-halting
 claims:
-  - failure-mode
+- failure-mode
 comparison: []
 survey_core: false
-desc: "Audits privacy at every loop step of Ouro, Huginn, Parcae and BeNice, finding membership signal beyond the best single step, shallow residual memorization after final-step unlearning, and refusals lost to early exit; a step-1 Halting Floor cuts lost refusals from up to 37 to at most 2."
+desc: Audits privacy at every loop step of Ouro, Huginn, Parcae and BeNice, finding
+  membership signal beyond the best single step, shallow residual memorization after
+  final-step unlearning, and refusals lost to early exit; a step-1 Halting Floor cuts
+  lost refusals from up to 37 to at most 2.
 links:
   arxiv: https://arxiv.org/abs/2612.30129
   github: https://github.com/FatShion-FTD/Depth-Is-a-Privacy-Surface
+citation_source_best: semantic_scholar
+citations: 0
+citation_sources:
+  semantic_scholar: 0
+  openalex: 0
+star_source_best: github_api
+github_stars: 0
+star_sources:
+  github_api: 0
+metrics_updated: '2026-12-25'

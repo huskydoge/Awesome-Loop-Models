@@ -29,13 +29,13 @@ links:
   project: https://ubc-vision.github.io/solv3r/
   github: https://github.com/ubc-vision/solv3r
 citation_source_best: semantic_scholar
-citations: 10
+citations: 13
 citation_sources:
-  semantic_scholar: 10
+  semantic_scholar: 13
   opencitations: 0
-  openalex: 9
-metrics_updated: '2026-12-18'
+  openalex: 12
+metrics_updated: '2026-12-25'
 star_source_best: github_api
-github_stars: 374
+github_stars: 376
 star_sources:
-  github_api: 374
+  github_api: 376

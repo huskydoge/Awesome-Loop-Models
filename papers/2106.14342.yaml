@@ -25,15 +25,15 @@ links:
   paper: https://proceedings.mlr.press/v139/bai21b.html
   github: https://github.com/locuslab/deq
 citation_source_best: openalex
-citations: 120
+citations: 129
 citation_sources:
   semantic_scholar: 117
-  openalex: 120
+  openalex: 129
   opencitations: 0
 star_source_best: github_api
 github_stars: 814
 star_sources:
   github_api: 814
-metrics_updated: '2026-12-16'
+metrics_updated: '2026-12-25'
 peer_reviewed: true
 venue_source: https://proceedings.mlr.press/v139/bai21b.html

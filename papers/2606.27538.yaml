@@ -1,23 +1,33 @@
 title: The Context-Ready Transformer
 authors:
-  - Mahesh Godavarti
+- Mahesh Godavarti
 year: 2026
-published_date: "2026-06-25"
-added_date: "2026-12-17"
+published_date: '2026-06-25'
+added_date: '2026-12-17'
 venue: arXiv
 survey_section:
-  - open-problems/depth-into-time
-  - capabilities/expressivity
-  - training/retrofitting
+- open-problems/depth-into-time
+- capabilities/expressivity
+- training/retrofitting
 loop_topology: shifted-parallel
 sharing: full
 depth_control: sampled-train
 claims:
-  - expressivity
-  - compute-efficiency
+- expressivity
+- compute-efficiency
 comparison:
-  - iso-flop
+- iso-flop
 survey_core: false
-desc: "Feeds the previous token's block output through a correction network into the next token's input, trained in parallel by unrolling the shared block K times; a 5-layer model beats a 12-layer Transformer (36.38 vs 37.83 perplexity) and generates 1.7x faster."
+desc: Feeds the previous token's block output through a correction network into the
+  next token's input, trained in parallel by unrolling the shared block K times; a
+  5-layer model beats a 12-layer Transformer (36.38 vs 37.83 perplexity) and generates
+  1.7x faster.
 links:
   arxiv: https://arxiv.org/abs/2606.27538
+citation_source_best: semantic_scholar
+citations: 0
+citation_sources:
+  semantic_scholar: 0
+  openalex: 0
+  opencitations: 0
+metrics_updated: '2026-12-25'

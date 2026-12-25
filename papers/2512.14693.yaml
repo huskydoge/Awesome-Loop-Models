@@ -26,13 +26,13 @@ desc: Proposes URM, a Universal Transformer-based architecture with weight tying
 links:
   arxiv: https://arxiv.org/abs/2512.14693
   github: https://github.com/UbiquantAI/URM
-citations: 27
+citations: 29
 citation_sources:
-  semantic_scholar: 17
-  openalex: 27
+  semantic_scholar: 18
+  openalex: 29
   opencitations: 0
 citation_source_best: openalex
-metrics_updated: '2026-12-16'
+metrics_updated: '2026-12-25'
 github_stars: 140
 star_sources:
   github_api: 140

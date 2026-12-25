@@ -2,63 +2,72 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <title>Submit to Awesome Loop Models</title>
+  <link rel="icon" type="image/png" href="assets/favicon.png" />
   <style>
+    /* Same palette, type and radii as the reading desk (assets/reading-desk.css). */
     :root {
-      --bg: #ffffff;
-      --surface: #ffffff;
-      --surface-2: #f7f7f5;
-      --border: rgba(17, 17, 17, 0.11);
-      --text: #111111;
-      --muted: #555555;
-      --accent: #315f78;
-      --accent-2: #4f6f5b;
-      --warning: #8a6840;
-      --danger: #8a4040;
-      --shadow: none;
-      --radius: 4px;
-      --radius-sm: 2px;
+      color-scheme: light;
+      --bg: #fcfcfa;
+      --surface: #fcfcfa;
+      --surface-2: #f4f4f0;
+      --border: #dde1da;
+      --text: #242724;
+      --muted: #62665f;
+      --accent: #32665c;
+      --accent-text: #ffffff;
+      --accent-2: #32665c;
+      --warning: #7d5c22;
+      --danger: #9a3b36;
+      --radius: 8px;
+      --radius-sm: 6px;
       --space-1: 8px;
       --space-2: 12px;
       --space-3: 16px;
-      --space-4: 20px;
-      --space-5: 28px;
-      --max-width: 1180px;
-      --font-display: Charter, Georgia, "Times New Roman", "Songti SC", STSong, serif;
-      --font-body: Charter, Georgia, "Times New Roman", "Songti SC", STSong, serif;
+      --space-4: 24px;
+      --space-5: 32px;
+      --max-width: 880px;
+      --font-body: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+      --font-display: var(--font-body);
     }
 
-    @media (prefers-color-scheme: dark) {
-      :root {
-        --bg: #1d1e20;
-        --surface: #1d1e20;
-        --surface-2: #2b2c2f;
-        --border: rgba(255,255,255,0.12);
-        --text: #dadadb;
-        --muted: #c4c4c5;
-        --accent: #9eb9ca;
-        --accent-2: #a8c1ae;
-        --warning: #d0b78d;
-        --danger: #d8a2a2;
-      }
+    :root[data-theme="dark"] {
+      color-scheme: dark;
+      --bg: #171a1d;
+      --surface: #171a1d;
+      --surface-2: #131619;
+      --border: #303639;
+      --text: #e7eaeb;
+      --muted: #b2b9bc;
+      --accent: #92c6b5;
+      --accent-text: #12201c;
+      --accent-2: #92c6b5;
+      --warning: #d9b777;
+      --danger: #e5a09b;
     }
 
     * { box-sizing: border-box; }
+    [hidden] { display: none !important; }
+    /* Keeps a focused field clear of the sticky header and status line. */
+    html { scroll-padding: 76px 0 96px; }
     html, body { margin: 0; padding: 0; }
     body {
       background: var(--bg);
       color: var(--text);
       font-family: var(--font-body);
-      font-size: 16px;
-      line-height: 1.68;
+      font-size: 15px;
+      line-height: 1.6;
+      -webkit-text-size-adjust: 100%;
     }
+
+    button, input, select, textarea { font: inherit; color: inherit; }
 
     .site-header {
       position: sticky;
       top: 0;
       z-index: 20;
-      min-height: 64px;
+      min-height: 56px;
       border-bottom: 1px solid var(--border);
       background: color-mix(in srgb, var(--bg) 92%, transparent);
       backdrop-filter: saturate(180%) blur(18px);
@@ -67,7 +76,7 @@
     .site-header-inner {
       display: flex;
       width: min(var(--max-width), calc(100% - 48px));
-      min-height: 64px;
+      min-height: 56px;
       align-items: center;
       justify-content: space-between;
       gap: 24px;
@@ -90,16 +99,10 @@
     }
 
     .site-brand-mark {
-      display: inline-flex;
-      width: 32px;
-      height: 32px;
-      align-items: center;
-      justify-content: center;
-      border: 1px solid color-mix(in srgb, var(--text) 24%, transparent);
-      border-radius: var(--radius);
-      font-family: var(--font-body);
-      font-size: 11px;
-      letter-spacing: 0.06em;
+      width: 24px;
+      height: 24px;
+      flex: none;
+      color: var(--accent);
     }
 
     .site-nav {
@@ -113,8 +116,8 @@
       display: inline-flex;
       align-items: center;
       color: var(--muted);
-      font-size: 15px;
-      font-weight: 600;
+      font-size: 14px;
+      font-weight: 500;
       text-underline-offset: 0.38em;
     }
 
@@ -134,21 +137,23 @@
     .hero {
       border-bottom: 1px solid var(--border);
       background: transparent;
-      padding: 56px 20px 34px;
+      padding: 40px 0 28px;
     }
 
     .hero-inner,
     .shell {
-      width: min(var(--max-width), calc(100% - 32px));
+      width: min(var(--max-width), calc(100% - 48px));
       margin: 0 auto;
     }
 
     h1 {
       margin: 0 0 10px;
       font-family: var(--font-display);
-      font-size: clamp(34px, 4vw, 52px);
+      font-size: clamp(26px, 3.4vw, 32px);
       font-weight: 700;
-      letter-spacing: -0.03em;
+      line-height: 1.2;
+      letter-spacing: -0.02em;
+      text-wrap: balance;
     }
 
     .hero-kicker {
@@ -161,7 +166,7 @@
     }
 
     .hero-sub {
-      max-width: 960px;
+      max-width: 64ch;
       margin: 0;
       color: var(--muted);
       font-size: 15px;
@@ -178,21 +183,25 @@
       display: inline-flex;
       align-items: center;
       gap: 6px;
-      padding: 8px 12px;
+      padding: 6px 12px;
       border: 1px solid var(--border);
       border-radius: var(--radius);
       background: transparent;
-      color: var(--muted);
+      color: var(--text);
       font-size: 13px;
       font-weight: 600;
       text-decoration: none;
     }
 
     .shell {
-      padding: var(--space-5) 0 42px;
+      padding: 0 0 48px;
       display: grid;
       gap: var(--space-4);
     }
+
+    .shell > .panel:first-child { border-top: 0; }
+    .grid { min-width: 0; }
+    .panel > * { min-width: 0; }
 
     .panel {
       background: transparent;
@@ -209,7 +218,9 @@
     .panel h2 {
       margin: 0;
       font-family: var(--font-display);
-      font-size: 24px;
+      font-size: 20px;
+      line-height: 1.3;
+      letter-spacing: -0.01em;
     }
 
     .panel > h3,
@@ -217,7 +228,8 @@
       margin: 0;
     }
 
-    .panel > h3 {
+    .panel h3 {
+      margin: 0;
       font-size: 16px;
       color: var(--text);
     }
@@ -228,6 +240,9 @@
       color: var(--muted);
       font-size: 14px;
     }
+
+    .panel > p,
+    .kind-only > p { max-width: 68ch; text-wrap: pretty; }
 
     .workflow-list {
       margin: var(--space-2) 0 0 20px;
@@ -284,19 +299,27 @@
       margin-top: var(--space-2);
     }
 
+    /* Stays at the bottom edge while the form is filled in, so the next missing step is always in view. */
     .status {
-      margin-top: var(--space-3);
-      padding: var(--space-2) 14px;
+      position: sticky;
+      bottom: max(12px, env(safe-area-inset-bottom, 0px));
+      z-index: 10;
+      min-height: 40px;
+      padding: 8px 16px;
       border: 1px solid var(--border);
-      border-radius: var(--radius-sm);
-      background: var(--bg);
-      color: var(--muted);
+      border-left: 3px solid var(--muted);
+      border-radius: var(--radius);
+      background: var(--surface-2);
+      box-shadow: 0 6px 20px rgba(16, 24, 23, 0.08);
+      color: var(--text);
       font-size: 13px;
+      line-height: 1.5;
+      overflow-wrap: anywhere;
     }
 
-    .status.is-success { color: var(--accent-2); border-color: rgba(63,185,80,0.3); }
-    .status.is-warning { color: var(--warning); }
-    .status.is-danger { color: var(--danger); border-color: rgba(255,123,114,0.28); }
+    .status.is-success { border-left-color: var(--accent); }
+    .status.is-warning { border-left-color: var(--warning); }
+    .status.is-danger { border-left-color: var(--danger); }
 
     .grid {
       display: grid;
@@ -328,7 +351,9 @@
     .picker,
     .field {
       display: grid;
-      gap: var(--space-2);
+      gap: 6px;
+      align-content: start;
+      min-width: 0;
     }
 
     .picker {
@@ -353,7 +378,7 @@
     .field.is-required .field-label::after {
       content: ' *';
       color: var(--danger);
-      font-weight: 800;
+      font-weight: 600;
     }
 
     .field.is-invalid .field-label,
@@ -365,15 +390,13 @@
     .field.is-invalid .field-select,
     .field.is-invalid .field-textarea {
       border-color: var(--danger);
-      background: rgba(207, 34, 46, 0.04);
-      box-shadow: 0 0 0 1px rgba(207, 34, 46, 0.12);
+      background: color-mix(in srgb, var(--danger) 5%, transparent);
     }
 
     .field.is-invalid .datebox-btn {
       border-color: var(--danger);
       color: var(--danger);
-      background: rgba(207, 34, 46, 0.04);
-      box-shadow: 0 0 0 1px rgba(207, 34, 46, 0.12);
+      background: color-mix(in srgb, var(--danger) 5%, transparent);
     }
 
     .picker-head,
@@ -388,7 +411,7 @@
     .field-label,
     .preview-title {
       font-size: 14px;
-      font-weight: 700;
+      font-weight: 600;
       color: var(--text);
     }
 
@@ -413,10 +436,24 @@
       font-size: 14px;
     }
 
+    .field-input::placeholder,
+    .field-textarea::placeholder { color: color-mix(in srgb, var(--muted) 72%, transparent); }
+
     .field-input,
     .field-select {
-      padding: 10px 12px;
+      min-height: 40px;
+      padding: 8px 12px;
+      text-overflow: ellipsis;
     }
+
+    .field-select {
+      appearance: none;
+      padding-right: 34px;
+      background: var(--bg) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' fill='none' stroke='%23808680' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m2.5 4.5 3.5 3.5 3.5-3.5'/%3E%3C/svg%3E") no-repeat right 12px center;
+    }
+
+    .field-input[readonly],
+    .snippet-box[readonly] { background: var(--surface-2); }
 
     .datebox {
       display: flex;
@@ -433,7 +470,7 @@
     .datebox-btn {
       flex: 0 0 auto;
       min-width: 64px;
-      padding-inline: 12px;
+      padding: 0 12px;
     }
 
     .datebox-native {
@@ -448,9 +485,14 @@
     .snippet-box {
       min-height: 120px;
       resize: vertical;
-      padding: 12px;
-      font: 13px/1.5 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      padding: 10px 12px;
+      line-height: 1.5;
     }
+
+    .snippet-box,
+    #target-path-output { font: 13px/1.6 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+
+    #yaml-preview-output { min-height: 300px; field-sizing: content; white-space: pre-wrap; }
 
     .snippet-box.is-compact,
     .field-textarea.is-compact {
@@ -567,36 +609,35 @@
       border-radius: var(--radius);
       background: transparent;
       color: var(--text);
-      font-size: 13px;
-      font-weight: 700;
+      font-size: 14px;
+      font-weight: 600;
       cursor: pointer;
       text-decoration: none;
     }
 
     .kind-toggle-btn.is-active,
     .btn-primary {
-      border-color: var(--text);
-      background: var(--text);
-      color: var(--bg);
+      border-color: var(--accent);
+      background: var(--accent);
+      color: var(--accent-text);
     }
 
     .btn-success {
-      border-color: rgba(63,185,80,0.34);
-      background: rgba(63,185,80,0.08);
-      color: var(--accent-2);
+      border-color: var(--accent);
+      background: var(--accent);
+      color: var(--accent-text);
     }
 
     .btn:hover,
     .kind-toggle-btn:hover {
-      opacity: 0.94;
+      border-color: var(--accent);
       text-decoration: none;
     }
 
-    .btn:disabled,
-    .kind-toggle-btn:disabled {
-      cursor: not-allowed;
-      opacity: 0.6;
-    }
+    .btn-success:hover { background: color-mix(in srgb, var(--accent) 88%, var(--text)); }
+
+    /* Not ready yet: still clickable, and a click points at the first field that needs attention. */
+    .btn[aria-disabled="true"] { color: var(--muted); }
 
     .form-grid {
       display: grid;
@@ -630,7 +671,7 @@
 
     .github-branch-callout {
       border: 0;
-      border-left: 3px solid rgba(9, 105, 218, 0.28);
+      border-left: 3px solid var(--border);
       border-radius: 0;
       background: none;
       padding: 0 0 0 var(--space-3);
@@ -673,17 +714,8 @@
     @media (max-width: 640px) {
       .site-header-inner {
         width: calc(100% - 24px);
-        min-height: 58px;
+        min-height: 52px;
         gap: 10px;
-      }
-
-      .site-brand-link > span:last-child {
-        display: none;
-      }
-
-      .site-brand-mark {
-        width: 30px;
-        height: 30px;
       }
 
       .site-nav {
@@ -696,7 +728,7 @@
       }
 
       .hero {
-        padding: 24px 12px 18px;
+        padding: 24px 0 18px;
       }
 
       .hero-inner,
@@ -705,13 +737,12 @@
       }
 
       h1 {
-        font-size: clamp(26px, 9vw, 34px);
-        line-height: 1.08;
-        letter-spacing: -0.02em;
+        font-size: 26px;
+        line-height: 1.15;
       }
 
       .hero-sub {
-        font-size: 13px;
+        font-size: 15px;
         line-height: 1.5;
       }
 
@@ -723,11 +754,11 @@
         flex: 1 1 100%;
         justify-content: center;
         padding: 9px 10px;
-        font-size: 12.5px;
+        font-size: 14px;
       }
 
       .shell {
-        padding: 20px 0 32px;
+        padding: 0 0 32px;
         gap: var(--space-3);
       }
 
@@ -737,7 +768,7 @@
       }
 
       .wizard-step {
-        padding: 14px;
+        padding: 14px 0 0;
       }
 
       .kind-toggle {
@@ -800,10 +831,14 @@
       .hero-link,
       .btn,
       .datebox-btn,
+      .kind-toggle-btn,
+      .option-row,
       .field-input,
       .field-select {
         min-height: 44px;
       }
+
+      .option-row { align-items: center; }
 
       .field-input,
       .field-select,
@@ -823,31 +858,17 @@
     }
   </style>
   <script>
-    /* Follow the theme chosen on the reading desk (same storage key). The dark palette above lives in a
-       prefers-color-scheme block, so a stored choice re-targets that block before first paint; with no
-       stored choice the block is left alone and the OS preference applies. */
-    (function() {
-      var choice = null;
-      try { choice = localStorage.getItem('loop-models-theme'); } catch (_) { /* Storage may be denied; keep the OS preference. */ }
-      if (choice !== 'dark' && choice !== 'light') return;
-      document.documentElement.dataset.theme = choice;
-      Array.prototype.forEach.call(document.styleSheets, function(sheet) {
-        var rules;
-        try { rules = sheet.cssRules; } catch (_) { return; }
-        Array.prototype.forEach.call(rules, function(rule) {
-          if (rule.media && /prefers-color-scheme:\s*dark/.test(rule.media.mediaText)) {
-            rule.media.mediaText = choice === 'dark' ? 'all' : 'not all';
-          }
-        });
-      });
-    })();
+    /* Follow the theme chosen on the reading desk (same storage key, same light default), before first paint. */
+    try {
+      if (localStorage.getItem('loop-models-theme') === 'dark') document.documentElement.dataset.theme = 'dark';
+    } catch (_) { /* Storage may be denied; keep the light theme. */ }
   </script>
 </head>
 <body>
   <header class="site-header">
     <div class="site-header-inner">
       <a class="site-brand-link" href="index.html">
-        <span class="site-brand-mark" aria-hidden="true">LM</span>
+        <svg class="site-brand-mark" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 12c-2.5-3.5-4-5-6-5a5 5 0 0 0 0 10c2 0 3.5-1.5 6-5s4-5 6-5a5 5 0 0 1 0 10c-2 0-3.5-1.5-6-5Z"/></svg>
         <span>Awesome Loop Models</span>
       </a>
       <nav class="site-nav" aria-label="Site sections">
@@ -863,7 +884,7 @@
       <div class="hero-kicker">Catalog contribution</div>
       <h1>Submit to Awesome Loop Models</h1>
       <p class="hero-sub">
-        Fill the metadata once, place the entry in the topic map and describe its loop with the controlled design axes, review the generated YAML, then copy the path and YAML into your own fork / branch for the final pull request step.
+        Describe a paper or blog once. The page writes its catalog file, and you add that file in a pull request.
       </p>
       <div class="hero-links">
         <a class="hero-link" href="index.html">← Back to the browser</a>
@@ -876,32 +897,31 @@
 
   <main class="shell">
     <section class="panel">
-      <h2>PR Submission Wizard</h2>
+      <h2>How it works</h2>
       <div class="wizard-grid">
         <article class="wizard-step">
           <div class="wizard-step-kicker">Step 1</div>
           <h3>Pick what you are submitting</h3>
-          <p>Choose Paper or Blog first. Papers must fit the loop-model scope. Blogs stay in the flat Blogs section.</p>
+          <p>Choose Paper or Blog. Papers must fit the loop-model scope; blogs have a list of their own.</p>
         </article>
         <article class="wizard-step">
           <div class="wizard-step-kicker">Step 2</div>
           <h3>Fill metadata once</h3>
-          <p>Pick the taxonomy sections (primary first) and, for papers, the loop topology, sharing, depth control, claims and comparison. Every value comes from a closed list; then review the generated path and YAML.</p>
+          <p>Enter the title, authors and links, then pick the sections and, for papers, the design axes from closed lists.</p>
         </article>
         <article class="wizard-step">
           <div class="wizard-step-kicker">Step 3</div>
           <h3>Fork on GitHub and finish the PR</h3>
-          <p>Copy the generated path and YAML, fork the repository on GitHub, create a branch in your fork, add the file at that path, then open a pull request back to this repo.</p>
+          <p>Copy the generated path and YAML, add the file to a branch in your fork, and open a pull request.</p>
         </article>
       </div>
-      <div class="status" id="status-box">Loading the taxonomy and existing filenames from submission metadata…</div>
     </section>
 
     <section class="grid">
       <section class="panel">
         <h2>Generate YAML and prepare your fork / PR</h2>
         <p>
-          The form below generates the final YAML file path and content. GitHub does not provide a public no-auth link that can automatically fork this repo and create the file in your account, so the final step is manual: fork the repo, create a branch in your fork, create the file at the generated path, paste the YAML, and open a pull request.
+          The form writes the file path and its content. Nothing is sent anywhere: the last step happens in your own fork.
         </p>
 
         <div class="resource-kind-toggle" id="resource-kind-toggle">
@@ -916,19 +936,19 @@
         <form id="submission-form" class="submission-form" novalidate>
           <div class="form-grid">
             <label class="field field-span-2">
-              <span class="field-label" id="resource-title-label">Paper Title</span>
+              <span class="field-label" id="resource-title-label">Paper title</span>
               <input class="field-input" id="resource-title-input" type="text" required placeholder="e.g. Scaling up Test-Time Compute with Latent Reasoning: A Recurrent Depth Approach" />
               <span class="field-note" id="resource-title-note">Used in the YAML title field and for shortname fallback if needed.</span>
             </label>
 
             <label class="field field-span-2">
               <span class="field-label">Authors</span>
-              <textarea class="field-textarea is-compact" id="authors-input" required placeholder="One author per line, or comma-separated on one line."></textarea>
-              <span class="field-note">The YAML generator will normalize this into an authors list.</span>
-            </label>
+              <textarea class="field-textarea is-compact" id="authors-input" required placeholder="One author per line, or all on one line separated by commas."></textarea>
+              <span class="field-note" id="authors-note">The names found in your list appear here.</span>
+                          </label>
 
             <label class="field">
-              <span class="field-label">published_date</span>
+              <span class="field-label">Published date</span>
               <div class="datebox">
                 <input class="field-input" id="published-date-input" type="text" required placeholder="YYYY-MM-DD" inputmode="numeric" autocapitalize="off" spellcheck="false" />
                 <button class="btn datebox-btn" id="published-date-picker-btn" type="button" aria-label="Open calendar" title="Open calendar">Pick</button>
@@ -938,48 +958,48 @@
             </label>
 
             <label class="field">
-              <span class="field-label" id="venue-label">Venue / Source</span>
+              <span class="field-label" id="venue-label">Venue or source</span>
               <input class="field-input" id="venue-input" type="text" required placeholder="e.g. NeurIPS 2025, arXiv, X Article, Lab Blog" />
             </label>
 
             <label class="field">
-              <span class="field-label">shortname (optional)</span>
+              <span class="field-label">Short name (optional)</span>
               <input class="field-input" id="shortname-input" type="text" placeholder="e.g. looplm-depth-scaling" />
-              <span class="field-note">If omitted, the page will derive a slug from the title. For non-arXiv papers, this becomes the filename.</span>
+              <span class="field-note">Names the file when there is no arXiv ID. Taken from the title if you leave it empty.</span>
             </label>
 
             <label class="field">
-              <span class="field-label" id="primary-link-label">arXiv / Paper Link</span>
+              <span class="field-label" id="primary-link-label">arXiv or paper link</span>
               <input class="field-input" id="primary-link-input" type="url" required placeholder="https://arxiv.org/abs/XXXX.XXXXX" />
             </label>
 
             <label class="field kind-only" id="paper-code-field">
-              <span class="field-label">Code Link (optional)</span>
+              <span class="field-label">Code link (optional)</span>
               <input class="field-input" id="code-input" type="url" placeholder="https://github.com/..." />
             </label>
 
             <label class="field kind-only" id="paper-openreview-field">
-              <span class="field-label">OpenReview Link (optional)</span>
+              <span class="field-label">OpenReview link (optional)</span>
               <input class="field-input" id="openreview-input" type="url" placeholder="https://openreview.net/forum?id=..." />
             </label>
 
             <label class="field">
-              <span class="field-label" id="project-label">Project Page (optional)</span>
+              <span class="field-label" id="project-label">Project page (optional)</span>
               <input class="field-input" id="project-input" type="url" placeholder="https://..." />
             </label>
 
             <label class="field kind-only" id="blog-github-field" hidden>
-              <span class="field-label">Related GitHub Link (optional)</span>
+              <span class="field-label">Related GitHub link (optional)</span>
               <input class="field-input" id="github-input" type="url" placeholder="https://github.com/..." />
             </label>
 
             <label class="field field-span-2 kind-only" id="blog-twitter-field" hidden>
-              <span class="field-label">Related Discussion / Thread Link (optional)</span>
+              <span class="field-label">Related discussion or thread (optional)</span>
               <input class="field-input" id="twitter-input" type="url" placeholder="https://x.com/..." />
             </label>
 
             <label class="field field-span-2">
-              <span class="field-label" id="description-label">One-line Description</span>
+              <span class="field-label" id="description-label">One-line description</span>
               <textarea class="field-textarea is-compact" id="description-input" required placeholder="Proposes X, which achieves Y by doing Z."></textarea>
               <span class="field-note" id="description-note">This becomes the YAML <code>desc</code> field.</span>
             </label>
@@ -988,7 +1008,7 @@
 
         <h3>Topic-map placement</h3>
         <p>
-          Every entry lists the taxonomy sections it belongs to, primary first. The browser files the entry under its primary section; the other sections make it findable from their filters. GitHub pull requests do not support structured form fields, so these pickers stay local before handing you off to the manual fork / branch / PR flow.
+          Every entry lists the taxonomy sections it belongs to, primary first. The browser files the entry under its primary section; the other sections make it findable from their filters.
         </p>
 
         <div class="survey-pickers">
@@ -1034,7 +1054,7 @@
 
         <div class="preview-box">
           <div class="preview-title">Generated target path</div>
-          <input class="field-input" id="target-path-output" type="text" readonly value="# Fill the required fields above to generate a file path." />
+          <input class="field-input" id="target-path-output" type="text" readonly aria-label="Generated target path" value="# Fill the required fields above to generate a file path." />
           <div class="preview-meta">
             <label class="field">
               <span class="field-label">Extracted arXiv ID</span>
@@ -1054,10 +1074,12 @@
 
         <div class="preview-box">
           <div class="preview-title">Generated YAML</div>
-          <textarea class="snippet-box" id="yaml-preview-output" readonly># Fill the required fields above to generate YAML.</textarea>
+          <textarea class="snippet-box" id="yaml-preview-output" readonly aria-label="Generated YAML" spellcheck="false"># Fill the required fields above to generate YAML.</textarea>
         </div>
+
+        <div class="preview-box">
           <div class="preview-title">GitHub fork / PR handoff</div>
-          <textarea class="snippet-box is-compact" id="github-repo-url-output" readonly># Upstream GitHub repo URL will appear here.</textarea>
+          <input class="field-input" id="github-repo-url-output" type="text" readonly aria-label="Upstream repository" value="" />
           <div class="preview-note">Fork this upstream repo first. Then create the generated file path inside your own fork and paste the YAML shown above.</div>
           <div class="github-branch-callout">
             <div class="preview-title">Manual GitHub step</div>
@@ -1074,6 +1096,8 @@
             <button class="btn" id="copy-yaml-btn" type="button">Copy YAML</button>
             <button class="btn" id="reset-form-btn" type="button">Reset form</button>
           </div>
+        </div>
+        <div class="status" id="status-box" role="status">Loading the taxonomy and the existing file names…</div>
       </section>
     </section>
 
@@ -1124,7 +1148,9 @@
       scalar: { loop_topology: '', sharing: '', depth_control: '' },
       lists: { claims: new Set(), comparison: new Set() },
       existingPaths: new Set(),
-      metadataLoading: true
+      metadataLoading: true,
+      touched: new Set(),   // Controls the reader has left; only those may show an error.
+      showAllErrors: false  // Set by a copy attempt.
     };
 
     function escapeHtml(value) {
@@ -1139,7 +1165,8 @@
     function setStatus(text, tone) {
       const box = document.getElementById('status-box');
       if (!box) return;
-      box.textContent = text;
+      // A live region: rewriting the same text would be announced again on every keystroke.
+      if (box.textContent !== text) box.textContent = text;
       box.className = 'status' + (tone ? ' is-' + tone : '');
     }
 
@@ -1224,15 +1251,36 @@
       return String(value || '').replace(/\s+/g, ' ').trim();
     }
 
+    const NAME_SUFFIX = /^(?:jr|sr|ii|iii|iv)\.?$/i;
+    const SURNAME = /^(?:(?:van|von|der|den|de|del|della|di|da|dos|du|la|le|el|al|bin|ibn|ter|ten)\s+)*\S+$/i;
+    const ORGANIZATION = /\b(?:institute|university|department|cent(?:er|re)|school|college|laborator(?:y|ies)|team|group)\b/i;
+
+    /** Turn "Last, First" into "First Last", or return null when the text is not one such name. */
+    function reverseAuthorName(text) {
+      const halves = text.split(/\s*,\s*/);
+      return halves.length === 2 && halves[1] && !NAME_SUFFIX.test(halves[1]) && SURNAME.test(halves[0])
+        ? halves[1] + ' ' + halves[0] : null;
+    }
+
+    /** Read one line of authors: a "Last, First" name, a BibTeX "and" list, or a comma-separated list. */
+    function readAuthorLine(line) {
+      const reversed = line.split(/\s+and\s+/i).map(reverseAuthorName);
+      if (reversed.every(Boolean)) return reversed;
+      return line.split(',').flatMap(function(part) {
+        const name = part.trim().replace(/^(?:and|&)\s+/i, '');
+        return ORGANIZATION.test(name) ? [name] : name.split(/\s+(?:and|&)\s+/i);
+      }).reduce(function(names, name) {
+        if (NAME_SUFFIX.test(name) && names.length) names[names.length - 1] += ', ' + name;
+        else if (name) names.push(name);
+        return names;
+      }, []);
+    }
+
+    /** Read a pasted author list, one or more names per line. */
     function normalizeAuthors(rawValue) {
-      const normalized = String(rawValue || '').replace(/\r/g, '\n');
-      const roughParts = normalized.split(/\n|;/).flatMap(function(part) {
-        return part.split(',');
-      });
-      const authors = roughParts
-        .map(function(author) { return author.trim(); })
-        .filter(Boolean);
-      return authors.length ? authors : [];
+      return String(rawValue || '').split(/[\r\n;]+/)
+        .map(function(line) { return normalizeSingleLineText(line).replace(/,$/, ''); })
+        .filter(Boolean).flatMap(readAuthorLine);
     }
 
     function slugifyFilenamePart(value) {
@@ -1284,9 +1332,36 @@
       nativeInput.click();
     }
 
+    /** Split an arXiv, ar5iv, alphaXiv or Hugging Face paper link into [link, ID, version], or null. */
+    function matchArxivLink(url) {
+      return String(url || '').trim().match(/^(?:https?:\/\/)?(?:[a-z0-9-]+\.)*(?:arxiv\.org|alphaxiv\.org|ar5iv\.org|huggingface\.co)\/(?:[a-z]+\/)+([0-9]{4}\.[0-9]{4,5})(v\d+)?(?:\.pdf)?(?:[/?#]|$)/i);
+    }
+
     function extractArxivId(url) {
-      const match = String(url || '').match(/arxiv\.org\/(?:abs|pdf)\/([0-9]{4}\.[0-9]{4,5})(?:v\d+)?/i);
+      const match = matchArxivLink(url);
       return match ? match[1] : '';
+    }
+
+    /** Return the abstract page of a paper, at the version the link names. */
+    function getArxivAbstractUrl(url) {
+      const match = matchArxivLink(url);
+      return 'https://arxiv.org/abs/' + match[1] + (match[2] || '');
+    }
+
+    /** Return whether a value is a complete web address, the only kind of link the catalog accepts. */
+    function isWebUrl(value) {
+      if (!/^https?:\/\/[^/\s]+\.[^\s]+$/i.test(value)) return false;
+      try { return Boolean(new URL(value)); } catch (_) { return false; }
+    }
+
+    /** Link fields by form kind. An arXiv paper may leave out https://, because its link is rewritten anyway. */
+    const LINK_FIELDS = {
+      paper: { primaryLink: 'primary-link-input', code: 'code-input', openreview: 'openreview-input', project: 'project-input' },
+      blog: { primaryLink: 'primary-link-input', github: 'github-input', project: 'project-input', twitter: 'twitter-input' }
+    };
+
+    function isAcceptedLink(kind, controlId, value) {
+      return isWebUrl(value) || (kind === 'paper' && controlId === LINK_FIELDS.paper.primaryLink && Boolean(extractArxivId(value)));
     }
 
     function looksLikeOpenReview(url) {
@@ -1294,7 +1369,10 @@
     }
 
     function yamlQuote(value) {
-      return JSON.stringify(String(value));
+      // YAML forbids control characters that JSON leaves as they are; PDF pastes can carry them.
+      return JSON.stringify(String(value)).replace(/[\u007f-\u009f\u2028\u2029\ufeff]/g, function(character) {
+        return '\\u' + character.charCodeAt(0).toString(16).padStart(4, '0');
+      });
     }
 
     function renderYamlStringList(lines, key, items) {
@@ -1340,15 +1418,13 @@
 
         const isHidden = field.hidden || control.closest('[hidden]') !== null;
         const isRequired = !isHidden && Boolean(control.required);
-        let isInvalid = false;
-
-        if (isRequired) {
-          const value = String(control.value || '').trim();
-          isInvalid = !value;
-          if (!isInvalid && control.id === 'published-date-input') {
-            isInvalid = !isIsoDateString(value);
-          }
-        }
+        const value = String(control.value || '').trim();
+        let isInvalid = isRequired && !value;
+        if (value && control.id === 'published-date-input') isInvalid = !isIsoDateString(value);
+        if (value && !isHidden && control.type === 'url') isInvalid = !isAcceptedLink(STATE.formKind, control.id, value);
+        if (control.id === 'shortname-input') isInvalid = needsShortname(collectSubmissionValues());
+        // An untouched form is unfinished, not wrong.
+        isInvalid = isInvalid && (STATE.showAllErrors || STATE.touched.has(control.id));
 
         field.classList.toggle('is-required', isRequired);
         field.classList.toggle('is-invalid', isInvalid);
@@ -1463,11 +1539,18 @@
 
     /** Mark required pickers that still need a value. */
     function syncPickerValidity() {
-      const primary = document.getElementById('primary-section-picker');
-      if (primary) primary.classList.toggle('is-invalid', Boolean(STATE.taxonomy) && !STATE.primarySection);
+      function mark(picker, isMissing) {
+        if (!picker) return;
+        const isInvalid = STATE.showAllErrors && Boolean(STATE.taxonomy) && isMissing;
+        picker.classList.toggle('is-invalid', isInvalid);
+        const select = picker.querySelector('select');
+        if (!select) return;
+        select.setAttribute('aria-required', 'true');
+        select.setAttribute('aria-invalid', String(isInvalid));
+      }
+      mark(document.getElementById('primary-section-picker'), !STATE.primarySection);
       SCALAR_AXES.forEach(function(axis) {
-        const root = document.getElementById(axis + '-picker');
-        if (root) root.classList.toggle('is-invalid', Boolean(STATE.taxonomy) && !STATE.scalar[axis]);
+        mark(document.getElementById(axis + '-picker'), !STATE.scalar[axis]);
       });
     }
 
@@ -1478,6 +1561,19 @@
       LIST_AXES.forEach(function(axis) { STATE.lists[axis].clear(); });
       renderAllPickers();
       updateGeneratedOutputs();
+    }
+
+    /** Re-render a checkbox list without losing the keyboard focus or the scroll position inside it. */
+    function rerenderKeepingPlace(input, render) {
+      const selector = input.dataset.extraSection
+        ? 'input[data-extra-section="' + input.dataset.extraSection + '"]'
+        : 'input[data-list-axis="' + input.dataset.listAxis + '"][value="' + input.value + '"]';
+      const scrollTop = input.closest('.option-list').scrollTop;
+      render();
+      const next = document.querySelector(selector);
+      if (!next) return;
+      next.closest('.option-list').scrollTop = scrollTop;
+      next.focus({ preventScroll: true });
     }
 
     /** Route picker changes into state; one delegated listener survives re-rendering. */
@@ -1494,7 +1590,7 @@
         if (!sectionId) return;
         STATE.extraSections = STATE.extraSections.filter(function(id) { return id !== sectionId; });
         if (event.target.checked) STATE.extraSections.push(sectionId);
-        renderExtraSectionList();
+        rerenderKeepingPlace(event.target, renderExtraSectionList);
         updateGeneratedOutputs();
       });
       document.getElementById('paper-axes-section').addEventListener('change', function(event) {
@@ -1505,7 +1601,7 @@
         } else if (listAxis) {
           if (event.target.checked) STATE.lists[listAxis].add(event.target.value);
           else STATE.lists[listAxis].delete(event.target.value);
-          renderAxisPicker(listAxis);
+          rerenderKeepingPlace(event.target, function() { renderAxisPicker(listAxis); });
         } else {
           return;
         }
@@ -1535,13 +1631,13 @@
         ? 'Paper submissions use <code>papers/&lt;arxiv_id&gt;.yaml</code> when possible, otherwise <code>papers/&lt;shortname&gt;.yaml</code>, and need taxonomy sections plus every design axis.'
         : 'Blog submissions stay in the flat Blogs section, list taxonomy sections only, and use filenames of the form <code>blogs/YYYY-MM-DD-shortname.yaml</code>.';
 
-      document.getElementById('resource-title-label').textContent = isPaper ? 'Paper Title' : 'Blog Title';
+      document.getElementById('resource-title-label').textContent = isPaper ? 'Paper title' : 'Blog title';
       document.getElementById('resource-title-note').textContent = isPaper
         ? 'Used in the YAML title field. If the link is non-arXiv and no shortname is given, the title slug becomes the filename.'
         : 'Used in the YAML title field. If no shortname is given, the title slug becomes the filename suffix.';
-      document.getElementById('venue-label').textContent = isPaper ? 'Venue' : 'Source / Venue';
-      document.getElementById('primary-link-label').textContent = isPaper ? 'arXiv / Paper Link' : 'Blog Link';
-      document.getElementById('project-label').textContent = isPaper ? 'Project Page (optional)' : 'Related Project Page (optional)';
+      document.getElementById('venue-label').textContent = isPaper ? 'Venue' : 'Source or venue';
+      document.getElementById('primary-link-label').textContent = isPaper ? 'arXiv or paper link' : 'Blog link';
+      document.getElementById('project-label').textContent = isPaper ? 'Project page (optional)' : 'Related project page (optional)';
       document.getElementById('description-note').textContent = isPaper
         ? 'This becomes the YAML desc field for the paper entry.'
         : 'This becomes the YAML desc field for the blog entry.';
@@ -1581,6 +1677,12 @@
       return slugifyFilenamePart(values.title);
     }
 
+    /** Return whether nothing entered so far can name the file. */
+    function needsShortname(values) {
+      const hasArxivId = values.kind === 'paper' && Boolean(extractArxivId(values.primaryLink));
+      return Boolean(values.title) && !hasArxivId && !computeShortname(values);
+    }
+
     function buildTargetPath(values) {
       if (!values.title || !isIsoDateString(values.publishedDate)) return '';
 
@@ -1601,7 +1703,7 @@
     function buildPrimaryPaperLinks(values) {
       const links = [];
       if (extractArxivId(values.primaryLink)) {
-        links.push(['arxiv', values.primaryLink]);
+        links.push(['arxiv', getArxivAbstractUrl(values.primaryLink)]);
       } else if (looksLikeOpenReview(values.primaryLink)) {
         links.push(['openreview', values.primaryLink]);
       } else {
@@ -1656,8 +1758,12 @@
       if (!values.publishedDate || !isIsoDateString(values.publishedDate)) return 'Please enter published_date as YYYY-MM-DD.';
       if (!values.venue) return 'Please enter a venue / source.';
       if (!values.primaryLink) return 'Please enter the primary link.';
+      const badLink = Object.entries(LINK_FIELDS[values.kind]).find(function(field) {
+        return values[field[0]] && !isAcceptedLink(values.kind, field[1], values[field[0]]);
+      });
+      if (badLink) return 'Please enter links as full web addresses, starting with https://.';
       if (!values.description) return 'Please enter the one-line description.';
-      if (!computeShortname(values)) return 'Could not derive a valid shortname from the current inputs.';
+      if (needsShortname(values)) return 'Please enter a short name in Latin letters or digits; the title has none to name the file with.';
       if (!STATE.taxonomy) {
         return STATE.metadataLoading
           ? 'Loading the taxonomy…'
@@ -1674,8 +1780,9 @@
     }
 
     function setActionDisabled(disabled) {
-      document.getElementById('copy-target-path-btn').disabled = disabled;
-      document.getElementById('copy-yaml-btn').disabled = disabled;
+      ['copy-target-path-btn', 'copy-yaml-btn'].forEach(function(id) {
+        document.getElementById(id).setAttribute('aria-disabled', String(disabled));
+      });
     }
 
     function updateGeneratedOutputs() {
@@ -1688,6 +1795,9 @@
       const duplicate = targetFileExists(targetPath);
       const arxivId = extractArxivId(values.primaryLink);
       const effectiveShortname = computeShortname(values);
+      const count = values.authors.length;
+      document.getElementById('authors-note').textContent = count
+        ? count + (count === 1 ? ' author: ' : ' authors: ') + values.authors.join(' · ') : 'The names found in your list appear here.';
 
       document.getElementById('target-path-output').value = targetPath || '# Fill the required fields above to generate a file path.';
       document.getElementById('extracted-arxiv-id-output').value = arxivId || '# None';
@@ -1698,15 +1808,18 @@
         : yamlPreview;
 
       if (duplicate) {
-        document.getElementById('path-status-output').value = 'Duplicate path — choose a different shortname';
-        setStatus('The generated target path already exists: ' + targetPath + '. Adjust the shortname or choose a different resource.', 'danger');
+        document.getElementById('path-status-output').value = 'Already in the catalog';
+        // An arXiv ID names one paper, so another short name would only add it twice.
+        setStatus(arxivId && values.kind === 'paper'
+          ? 'This paper is already in the catalog as ' + targetPath + '. To correct it, edit that file.'
+          : targetPath + ' already exists. If yours is a different resource, give it another short name.', 'danger');
         setActionDisabled(true);
         return;
       }
 
       if (validationError) {
         document.getElementById('path-status-output').value = 'Waiting for required fields';
-        setStatus(validationError, 'warning');
+        setStatus(validationError, STATE.showAllErrors ? 'warning' : '');
         setActionDisabled(true);
         return;
       }
@@ -1731,32 +1844,26 @@
       return copyTextValue(buildSnippet(), 'Copied the generated taxonomy fields.');
     }
 
+    /** Show every remaining problem and move to the first one; returns whether the entry is ready to copy. */
+    function confirmReadyToCopy() {
+      STATE.showAllErrors = true;
+      syncPickerValidity();
+      updateGeneratedOutputs();
+      if (document.getElementById('copy-yaml-btn').getAttribute('aria-disabled') !== 'true') return true;
+      const problem = document.querySelector('.field.is-invalid, .picker.is-invalid');
+      const control = problem && problem.querySelector('input, textarea, select');
+      if (control) control.focus();
+      return false;
+    }
+
     async function copyYamlPreview() {
-      const yamlPreview = document.getElementById('yaml-preview-output').value;
-      if (yamlPreview.startsWith('# ')) {
-        setStatus('Fill the required fields first so the YAML can be generated.', 'warning');
-        return false;
-      }
-      return copyTextValue(yamlPreview, 'Copied the generated YAML.');
+      if (!confirmReadyToCopy()) return false;
+      return copyTextValue(document.getElementById('yaml-preview-output').value, 'Copied the generated YAML.');
     }
 
     async function copyTargetPath() {
-      const form = document.getElementById('submission-form');
-      if (form && !form.reportValidity()) {
-        return false;
-      }
-
-      const values = collectSubmissionValues();
-      const validationError = getValidationError(values);
-      const targetPath = buildTargetPath(values);
-      if (validationError || !targetPath || targetFileExists(targetPath)) {
-        updateGeneratedOutputs();
-        setStatus('Fill the required fields and resolve any duplicate path before copying the target path.', 'warning');
-        return false;
-      }
-
-      document.getElementById('target-path-output').value = targetPath;
-      return copyTextValue(targetPath, 'Copied the generated target path.');
+      if (!confirmReadyToCopy()) return false;
+      return copyTextValue(document.getElementById('target-path-output').value, 'Copied the generated target path.');
     }
 
     function openGitHubRepoForFork() {
@@ -1774,6 +1881,8 @@
     function resetSubmissionForm() {
       const form = document.getElementById('submission-form');
       if (form) form.reset();
+      STATE.touched.clear();
+      STATE.showAllErrors = false;
       clearTaxonomySelections();
       setResourceKind('paper');
       document.getElementById('yaml-preview-output').value = '# Fill the required fields above to generate YAML.';
@@ -1783,7 +1892,7 @@
       document.getElementById('path-status-output').value = '# Waiting for required fields';
       document.getElementById('github-repo-url-output').value = GITHUB_REPO_BASE;
       setActionDisabled(true);
-      setStatus('Reset the form and cleared every section selection.', 'warning');
+      setStatus('Cleared the form.', '');
     }
 
     function wireForm() {
@@ -1804,7 +1913,10 @@
 
       document.querySelectorAll('#submission-form input, #submission-form textarea, #submission-form select').forEach(function(element) {
         element.addEventListener('input', updateGeneratedOutputs);
-        element.addEventListener('change', updateGeneratedOutputs);
+        element.addEventListener('change', function() {
+          STATE.touched.add(element.id);
+          updateGeneratedOutputs();
+        });
       });
     }
 
@@ -1833,7 +1945,6 @@
         STATE.metadataLoading = false;
         renderAllPickers();
         updateGeneratedOutputs();
-        setStatus('Loaded the taxonomy and existing filenames from submission metadata. Fill the form to generate a YAML draft, then copy the path and YAML into your fork for the PR flow.', 'success');
       } catch (error) {
         const reason = error instanceof Error ? error.message : 'unknown error';
         try {

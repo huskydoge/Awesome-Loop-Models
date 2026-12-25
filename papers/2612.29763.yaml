@@ -1,23 +1,33 @@
-title: Short-term multi-region electricity demand forecasting using multitasking weight-tied recursive networks with deep ensembling
+title: Short-term multi-region electricity demand forecasting using multitasking weight-tied
+  recursive networks with deep ensembling
 authors:
-  - Ammar Kamoona
-  - Hui Song
-  - Mahdi Jalili
-  - Peter McTaggart
-  - Xinghuo Yu
+- Ammar Kamoona
+- Hui Song
+- Mahdi Jalili
+- Peter McTaggart
+- Xinghuo Yu
 year: 2026
-published_date: "2026-12-17"
-added_date: "2026-12-21"
+published_date: '2026-12-17'
+added_date: '2026-12-21'
 venue: arXiv
 survey_section:
-  - applications/embodied-other
+- applications/embodied-other
 loop_topology: partial
 sharing: full
 depth_control: fixed
 claims:
-  - param-efficiency
+- param-efficiency
 comparison: []
 survey_core: false
-desc: "Introduces Rec.MTR, which applies one weight-tied gated residual block one to three times after a shared LSTM encoder, with per-region FiLM conditioning; a 17,500-parameter model cuts per-region baseline error by 52% on five Australian electricity regions."
+desc: Introduces Rec.MTR, which applies one weight-tied gated residual block one to
+  three times after a shared LSTM encoder, with per-region FiLM conditioning; a 17,500-parameter
+  model cuts per-region baseline error by 52% on five Australian electricity regions.
 links:
   arxiv: https://arxiv.org/abs/2612.29763
+citation_source_best: semantic_scholar
+citations: 0
+citation_sources:
+  semantic_scholar: 0
+  openalex: 0
+  opencitations: 0
+metrics_updated: '2026-12-25'

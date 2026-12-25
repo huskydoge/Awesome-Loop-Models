@@ -1,22 +1,32 @@
-title: 'Rate-Optimal All-Time Wasserstein Generation by Fixed ReLU Recurrences'
+title: Rate-Optimal All-Time Wasserstein Generation by Fixed ReLU Recurrences
 authors:
-  - Lei Huang
-  - Lingyou Pang
-  - Tianyu Wang
-  - Jianyu Lin
+- Lei Huang
+- Lingyou Pang
+- Tianyu Wang
+- Jianyu Lin
 year: 2026
-published_date: "2026-12-22"
-added_date: "2026-12-23"
+published_date: '2026-12-22'
+added_date: '2026-12-23'
 venue: arXiv
 survey_section:
-  - capabilities/expressivity
+- capabilities/expressivity
 loop_topology: prelude-core-coda
 sharing: full
 depth_control: unspecified
 claims:
-  - expressivity
+- expressivity
 comparison: []
 survey_core: false
-desc: "Proves that a generator repeatedly applying one fixed ReLU layer of width 4k+29 to its own state, from a single scalar uniform input, attains W_p error O((1+t)^(-1/k)) for any law on [0,1]^k at every step t, with a matching lower bound and the optimal Lipschitz growth exponent."
+desc: Proves that a generator repeatedly applying one fixed ReLU layer of width 4k+29
+  to its own state, from a single scalar uniform input, attains W_p error O((1+t)^(-1/k))
+  for any law on [0,1]^k at every step t, with a matching lower bound and the optimal
+  Lipschitz growth exponent.
 links:
   arxiv: https://arxiv.org/abs/2612.36284
+citation_source_best: semantic_scholar
+citations: 0
+citation_sources:
+  semantic_scholar: 0
+  openalex: 0
+  opencitations: 0
+metrics_updated: '2026-12-25'

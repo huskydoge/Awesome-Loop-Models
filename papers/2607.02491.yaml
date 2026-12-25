@@ -25,10 +25,10 @@ desc: Integrates symbol-equivariant Recurrent Reasoning Models with symbolic sol
 links:
   arxiv: https://arxiv.org/abs/2607.02491
   alphaxiv: https://www.alphaxiv.org/abs/2607.02491
-citations: 0
-metrics_updated: '2026-07-20'
+citations: 1
+metrics_updated: '2026-12-25'
 citation_sources:
   semantic_scholar: 0
-  openalex: 0
+  openalex: 1
   opencitations: 0
-citation_source_best: semantic_scholar
+citation_source_best: openalex

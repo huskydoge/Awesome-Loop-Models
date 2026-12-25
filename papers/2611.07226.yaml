@@ -31,13 +31,13 @@ links:
   github: https://github.com/yancyou/Loopback
   project: https://yancyou.github.io/Loopback_page/
 citation_source_best: openalex
-citations: 4
+citations: 5
 citation_sources:
-  semantic_scholar: 3
-  openalex: 4
+  semantic_scholar: 4
+  openalex: 5
   opencitations: 0
 star_source_best: github_api
 github_stars: 23
 star_sources:
   github_api: 23
-metrics_updated: '2026-12-17'
+metrics_updated: '2026-12-25'

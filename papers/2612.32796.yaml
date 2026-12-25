@@ -1,26 +1,35 @@
-title: 'How Should We Loop a Video Diffusion Transformer?'
+title: How Should We Loop a Video Diffusion Transformer?
 authors:
-  - Haomin Zuo
-  - Qiyang Zhou
-  - Li Shen
+- Haomin Zuo
+- Qiyang Zhou
+- Li Shen
 year: 2026
-published_date: "2026-12-20"
-added_date: "2026-12-22"
+published_date: '2026-12-20'
+added_date: '2026-12-22'
 venue: arXiv
 survey_section:
-  - applications/vision
-  - architecture/topology
-  - open-problems/diffusion
-  - training/supervision-optimization
+- applications/vision
+- architecture/topology
+- open-problems/diffusion
+- training/supervision-optimization
 loop_topology: prelude-core-coda
 sharing: full
 depth_control: fixed
 claims:
-  - param-efficiency
+- param-efficiency
 comparison:
-  - iso-param
-  - iso-depth
+- iso-param
+- iso-depth
 survey_core: false
-desc: "Compares orders for revisiting six shared blocks twice inside one denoising step of a video diffusion transformer and introduces Second-Pass Scaling, which rebalances the shared text cross-attention gradient between passes; at 954M parameters it gains 2.2 VBench and 1.4 VBench-I2V points over two-exit training."
+desc: Compares orders for revisiting six shared blocks twice inside one denoising
+  step of a video diffusion transformer and introduces Second-Pass Scaling, which
+  rebalances the shared text cross-attention gradient between passes; at 954M parameters
+  it gains 2.2 VBench and 1.4 VBench-I2V points over two-exit training.
 links:
   arxiv: https://arxiv.org/abs/2612.32796
+citation_source_best: semantic_scholar
+citations: 0
+citation_sources:
+  semantic_scholar: 0
+  openalex: 0
+metrics_updated: '2026-12-25'

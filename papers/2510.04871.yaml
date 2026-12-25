@@ -24,14 +24,14 @@ desc: Proposes Tiny Recursive Model (TRM), which reuses one two-layer network to
 links:
   arxiv: https://arxiv.org/abs/2510.04871
   github: https://github.com/SamsungSAILMontreal/TinyRecursiveModels
-citations: 307
+citations: 367
 citation_sources:
-  openalex: 307
+  openalex: 367
   opencitations: 0
-  semantic_scholar: 230
+  semantic_scholar: 238
 citation_source_best: openalex
-metrics_updated: '2026-12-19'
-github_stars: 6535
+metrics_updated: '2026-12-25'
+github_stars: 6536
 star_sources:
-  github_api: 6535
+  github_api: 6536
 star_source_best: github_api

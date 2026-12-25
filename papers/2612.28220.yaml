@@ -1,25 +1,40 @@
-title: 'SelfLoop-RL: Separating Accuracy Gains from Token Savings in Looped Language Models'
+title: 'SelfLoop-RL: Separating Accuracy Gains from Token Savings in Looped Language
+  Models'
 authors:
-  - Ming Xu
-  - Yiding Sun
-  - Lingxiang Hu
-  - Linfang Shang
-  - Ning Zheng
-  - Wei Xu
+- Ming Xu
+- Yiding Sun
+- Lingxiang Hu
+- Linfang Shang
+- Ning Zheng
+- Wei Xu
 year: 2026
-published_date: "2026-12-17"
-added_date: "2026-12-20"
+published_date: '2026-12-17'
+added_date: '2026-12-20'
 venue: arXiv
 survey_section:
-  - training/post-training
+- training/post-training
 loop_topology: whole-stack
 sharing: full
 depth_control: fixed
 claims: []
 comparison: []
 survey_core: false
-desc: "Applies length-shaping RL to Ouro at a fixed four recurrent passes and shows accuracy gains and token savings come from different problems: on MATH-500 at 4K tokens, 110 frequent-cap problems gain 18.64 points while the other 390 supply 72% of the savings; at 16K, 31.7% fewer tokens cost 1.8 points."
+desc: 'Applies length-shaping RL to Ouro at a fixed four recurrent passes and shows
+  accuracy gains and token savings come from different problems: on MATH-500 at 4K
+  tokens, 110 frequent-cap problems gain 18.64 points while the other 390 supply 72%
+  of the savings; at 16K, 31.7% fewer tokens cost 1.8 points.'
 links:
   arxiv: https://arxiv.org/abs/2612.28220
   github: https://github.com/shibing624/selfloop-rl
   hf: https://huggingface.co/shibing624/SelfLoop-Ouro-2.6B
+citation_source_best: semantic_scholar
+citations: 0
+citation_sources:
+  semantic_scholar: 0
+  openalex: 0
+  opencitations: 0
+star_source_best: github_api
+github_stars: 1
+star_sources:
+  github_api: 1
+metrics_updated: '2026-12-25'

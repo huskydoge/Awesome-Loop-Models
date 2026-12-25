@@ -30,10 +30,10 @@ desc: Characterizes recurrent operators as settling, marginal, or drifting, deri
 links:
   arxiv: https://arxiv.org/abs/2608.18222
   alphaxiv: https://www.alphaxiv.org/abs/2608.18222
-citations: 10
+citations: 12
 citation_sources:
   semantic_scholar: 10
-  openalex: 10
+  openalex: 12
   opencitations: 0
-citation_source_best: semantic_scholar
-metrics_updated: '2026-12-16'
+citation_source_best: openalex
+metrics_updated: '2026-12-25'

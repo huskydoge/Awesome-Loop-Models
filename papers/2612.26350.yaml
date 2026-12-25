@@ -1,23 +1,38 @@
-title: 'LoopFlash: Multi-Token Self-Drafting and History Reuse for Looped Language Models'
+title: 'LoopFlash: Multi-Token Self-Drafting and History Reuse for Looped Language
+  Models'
 authors:
-  - Wenshuai Yao
-  - Yuannuo Feng
-  - Yizhe Chen
-  - Wenyong Zhou
+- Wenshuai Yao
+- Yuannuo Feng
+- Yizhe Chen
+- Wenyong Zhou
 year: 2026
-published_date: "2026-12-16"
-added_date: "2026-12-17"
+published_date: '2026-12-16'
+added_date: '2026-12-17'
 venue: arXiv
 survey_section:
-  - systems/batching-parallel
+- systems/batching-parallel
 loop_topology: unspecified
 sharing: full
 depth_control: fixed
 claims:
-  - compute-efficiency
+- compute-efficiency
 comparison: []
 survey_core: false
-desc: "Introduces LoopFlash, a self-speculative decoder in which a looped model's own early loops, with LoRA active only at temporary noise positions, draft several tokens at once or copy repeated text, reaching 5.56-13.24x mean speedups over greedy decoding on five models."
+desc: Introduces LoopFlash, a self-speculative decoder in which a looped model's own
+  early loops, with LoRA active only at temporary noise positions, draft several tokens
+  at once or copy repeated text, reaching 5.56-13.24x mean speedups over greedy decoding
+  on five models.
 links:
   arxiv: https://arxiv.org/abs/2612.26350
   github: https://github.com/PKU-wsyao/LoopFlash
+citation_source_best: semantic_scholar
+citations: 1
+citation_sources:
+  semantic_scholar: 1
+  openalex: 1
+  opencitations: 0
+star_source_best: github_api
+github_stars: 1
+star_sources:
+  github_api: 1
+metrics_updated: '2026-12-25'

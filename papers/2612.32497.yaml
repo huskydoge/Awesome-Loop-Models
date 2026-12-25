@@ -1,24 +1,34 @@
 title: 'Infinite from finite: Recursive basis networks'
 authors:
-  - Yuting He
-  - Shuo Li
+- Yuting He
+- Shuo Li
 year: 2026
-published_date: "2026-12-19"
-added_date: "2026-12-23"
+published_date: '2026-12-19'
+added_date: '2026-12-23'
 venue: arXiv
 survey_section:
-  - architecture/sharing
-  - capabilities/efficiency
-  - architecture/depth-control
+- architecture/sharing
+- capabilities/efficiency
+- architecture/depth-control
 loop_topology: whole-stack
 sharing: expert-routed
 depth_control: sampled-train
 claims:
-  - param-efficiency
-  - expressivity
+- param-efficiency
+- expressivity
 comparison:
-  - iso-depth
+- iso-depth
 survey_core: false
-desc: "Introduces Recursive Basis Networks, which unroll one shared cell that mixes a learnable spline-basis dictionary through state-conditioned softmax weights; a 0.42M-parameter model beats a KAN of over 42M parameters on a 2-D benchmark, and its vision variant reaches 54.82% average linear-probe accuracy at eight steps."
+desc: Introduces Recursive Basis Networks, which unroll one shared cell that mixes
+  a learnable spline-basis dictionary through state-conditioned softmax weights; a
+  0.42M-parameter model beats a KAN of over 42M parameters on a 2-D benchmark, and
+  its vision variant reaches 54.82% average linear-probe accuracy at eight steps.
 links:
   arxiv: https://arxiv.org/abs/2612.32497
+citation_source_best: semantic_scholar
+citations: 0
+citation_sources:
+  semantic_scholar: 0
+  openalex: 0
+  opencitations: 0
+metrics_updated: '2026-12-25'

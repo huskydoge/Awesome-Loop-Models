@@ -1,24 +1,34 @@
-title: 'When Does Looping Help? Adaptive Depth and Risk Reversal in Neural Networks'
+title: When Does Looping Help? Adaptive Depth and Risk Reversal in Neural Networks
 authors:
-  - Xinyu Tian
-  - Xiaotong Shen
+- Xinyu Tian
+- Xiaotong Shen
 year: 2026
-published_date: "2026-12-22"
-added_date: "2026-12-23"
+published_date: '2026-12-22'
+added_date: '2026-12-23'
 venue: arXiv
 survey_section:
-  - capabilities/expressivity
-  - understanding/failure-modes
-  - architecture/depth-control
+- capabilities/expressivity
+- understanding/failure-modes
+- architecture/depth-control
 loop_topology: prelude-core-coda
 sharing: full
 depth_control: fixed
 claims:
-  - expressivity
-  - failure-mode
+- expressivity
+- failure-mode
 comparison:
-  - iso-param
+- iso-param
 survey_core: false
-desc: "Proves that, under a shared budget on distinct parameters, a looped residual ReLU network reaches the minimax rate on Hölder balls but overfits affine targets, so looped and untied networks swap ranks at a sharp interaction-strength threshold, and choosing loop depth by validation keeps the looped advantage."
+desc: Proves that, under a shared budget on distinct parameters, a looped residual
+  ReLU network reaches the minimax rate on Hölder balls but overfits affine targets,
+  so looped and untied networks swap ranks at a sharp interaction-strength threshold,
+  and choosing loop depth by validation keeps the looped advantage.
 links:
   arxiv: https://arxiv.org/abs/2612.36453
+citation_source_best: semantic_scholar
+citations: 0
+citation_sources:
+  semantic_scholar: 0
+  openalex: 0
+  opencitations: 0
+metrics_updated: '2026-12-25'
