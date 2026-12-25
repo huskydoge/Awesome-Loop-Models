@@ -1,0 +1,26 @@
+title: 'Looping Can Improve LLM Self-Assessment'
+authors:
+  - Shiyu Ni
+  - Minghao Tang
+  - Sunhao Dai
+  - Jiafeng Guo
+  - Keping Bi
+year: 2026
+published_date: "2026-12-22"
+added_date: "2026-12-23"
+venue: arXiv
+survey_section:
+  - scaling/test-time
+  - understanding/why
+loop_topology: prelude-core-coda
+sharing: full
+depth_control: unspecified
+claims:
+  - test-time-scaling
+  - compute-efficiency
+comparison: []
+survey_core: false
+desc: "Studies verbalized confidence in a variable-depth looped MoE LLM across six QA and reasoning benchmarks, finding that extra loops mainly lower confidence on wrong answers (GPQA accuracy +16.7 points, ECE 22.0 to 7.5 from one to five loops) and calibrate more cheaply than longer explicit reasoning."
+links:
+  arxiv: https://arxiv.org/abs/2612.36998
+  github: https://github.com/ShiyuNee/LoopConf

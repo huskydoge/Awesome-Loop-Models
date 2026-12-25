@@ -21,19 +21,19 @@ List every section the entry belongs to; the first entry is its primary section.
 
 **§3 Capabilities, Benefits and Trade-offs**
 
-- `capabilities/efficiency` — §3.1 Parameter, data, and compute efficiency (10 / 85)
-- `capabilities/expressivity` — §3.2 Expressivity and reasoning capacity (23 / 31)
+- `capabilities/efficiency` — §3.1 Parameter, data, and compute efficiency (10 / 87)
+- `capabilities/expressivity` — §3.2 Expressivity and reasoning capacity (25 / 33)
 - `capabilities/generalization` — §3.3 Length, easy-to-hard, and compositional generalization (15 / 34)
 
 ### Part III. Building, Training and Deploying
 
 **§4 Architecture and Design**
 
-- `architecture/topology` — §4.1 Loop topology (17 / 48)
+- `architecture/topology` — §4.1 Loop topology (17 / 49)
 - `architecture/residual-init` — §4.2 Residual manipulation and initialization (20 / 60)
 - `architecture/state-memory` — §4.3 Recurrent state and loop-time memory (18 / 44)
-- `architecture/sharing` — §4.4 Weight-sharing schemes and iteration-dependent computation (9 / 43)
-- `architecture/depth-control` — §4.5 Controlling recurrence depth (35 / 110)
+- `architecture/sharing` — §4.4 Weight-sharing schemes and iteration-dependent computation (10 / 44)
+- `architecture/depth-control` — §4.5 Controlling recurrence depth (35 / 112)
 - `architecture/hybrid` — §4.6 Hybrid looped architectures (21 / 39)
 
 **§5 Learning Algorithms**
@@ -45,7 +45,7 @@ List every section the entry belongs to; the first entry is its primary section.
 **§6 Scaling Laws**
 
 - `scaling/compute-optimal` — §6.1 Parameter, depth, and compute-optimal scaling (13 / 35)
-- `scaling/test-time` — §6.2 Test-time scaling (16 / 70)
+- `scaling/test-time` — §6.2 Test-time scaling (17 / 71)
 
 **§7 Systems and Infrastructure**
 
@@ -57,14 +57,14 @@ List every section the entry belongs to; the first entry is its primary section.
 
 **§8 Understanding Why Looped Models Work**
 
-- `understanding/why` — §8.1 Why looped models work (9 / 29)
-- `understanding/interpretability` — §8.2 Mechanistic interpretability (29 / 50)
-- `understanding/failure-modes` — §8.3 When looping does not help: limits and failure modes (19 / 59)
+- `understanding/why` — §8.1 Why looped models work (9 / 30)
+- `understanding/interpretability` — §8.2 Mechanistic interpretability (29 / 51)
+- `understanding/failure-modes` — §8.3 When looping does not help: limits and failure modes (19 / 60)
 
 **§9 Applications**
 
 - `applications/language-speech-multimodal` — §9.1 Language, code, speech, and multimodal tasks (34 / 44)
-- `applications/vision` — §9.2 Visual recognition, restoration, and generation (31 / 52)
+- `applications/vision` — §9.2 Visual recognition, restoration, and generation (32 / 53)
 - `applications/flow-3d` — §9.3 Flow, stereo, and 3D geometry (16 / 19)
 - `applications/graphs-science` — §9.4 Graphs, structured data, and scientific modeling (27 / 38)
 - `applications/embodied-other` — §9.5 Embodied AI and other domains (34 / 40)
@@ -75,58 +75,58 @@ List every section the entry belongs to; the first entry is its primary section.
 
 - `open-problems/diffusion` — §10.1 Unification with diffusion models (7 / 29)
 - `open-problems/depth-into-time` — §10.2 Folding depth into time (16 / 25)
-- `open-problems/monitorability-safety` — §10.3 Monitorability and safety (6 / 10)
+- `open-problems/monitorability-safety` — §10.3 Monitorability and safety (7 / 11)
 
 ## Loop topology (`loop_topology`)
 
 Where the loop sits in the network (one value, papers only).
 
-- `whole-stack` (203)
-- `prelude-core-coda` (125)
-- `partial` (57)
+- `whole-stack` (204)
+- `prelude-core-coda` (128)
+- `partial` (58)
 - `hierarchical` (45)
 - `shifted-parallel` (28)
 - `implicit-fixed-point` (42)
-- `unspecified` (78)
+- `unspecified` (79)
 
 ## Sharing (`sharing`)
 
 How parameters are shared across iterations (one value, papers only).
 
-- `full` (499)
+- `full` (504)
 - `partial-adapter` (53)
-- `expert-routed` (13)
+- `expert-routed` (14)
 - `unspecified` (13)
 
 ## Depth control (`depth_control`)
 
 How the number of iterations is decided (one value, papers only).
 
-- `fixed` (307)
-- `sampled-train` (57)
+- `fixed` (309)
+- `sampled-train` (58)
 - `adaptive-halting` (95)
 - `convergence` (56)
-- `unspecified` (63)
+- `unspecified` (66)
 
 ## Claims (`claims`)
 
 What the paper argues looping buys or costs (list, papers only).
 
-- `param-efficiency` (164)
-- `compute-efficiency` (211)
+- `param-efficiency` (166)
+- `compute-efficiency` (212)
 - `memory-efficiency` (78)
 - `data-efficiency` (26)
-- `expressivity` (43)
+- `expressivity` (46)
 - `length-generalization` (43)
-- `test-time-scaling` (100)
+- `test-time-scaling` (101)
 - `stability` (57)
-- `failure-mode` (81)
+- `failure-mode` (83)
 
 ## Looped-vs-untied comparison (`comparison`)
 
 Which quantity is held fixed when the paper compares looped and untied models (list; empty when there is no such comparison).
 
-- `iso-param` (96)
+- `iso-param` (98)
 - `iso-flop` (59)
-- `iso-depth` (58)
+- `iso-depth` (60)
 - `unclear` (64)
