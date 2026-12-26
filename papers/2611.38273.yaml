@@ -40,9 +40,9 @@ desc: Has an LLM agent diagnose and edit the frozen weights of Ouro-1.4B, findin
 links:
   arxiv: https://arxiv.org/abs/2611.38273
 citation_source_best: semantic_scholar
-citations: 0
+citations: 1
 citation_sources:
-  semantic_scholar: 0
+  semantic_scholar: 1
   opencitations: 0
-  openalex: 0
-metrics_updated: '2026-12-02'
+  openalex: 1
+metrics_updated: '2026-12-26'

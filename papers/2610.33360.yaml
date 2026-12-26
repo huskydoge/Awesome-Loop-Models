@@ -28,9 +28,9 @@ desc: Adds an LSTM-style gated carry across iterations of a looped transformer c
 links:
   arxiv: https://arxiv.org/abs/2610.33360
 citation_source_best: semantic_scholar
-citations: 2
+citations: 3
 citation_sources:
-  semantic_scholar: 2
+  semantic_scholar: 3
   opencitations: 0
-  openalex: 2
-metrics_updated: '2026-12-25'
+  openalex: 3
+metrics_updated: '2026-12-26'

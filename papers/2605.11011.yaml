@@ -30,11 +30,11 @@ links:
   hf: https://huggingface.co/Thrillcrazyer/Qwen3_1.7B_LoopUS
 citations: 29
 citation_sources:
-  semantic_scholar: 28
+  semantic_scholar: 29
   openalex: 29
   opencitations: 0
-citation_source_best: openalex
-metrics_updated: '2026-12-25'
+citation_source_best: semantic_scholar
+metrics_updated: '2026-12-26'
 github_stars: 19
 star_sources:
   github_api: 19

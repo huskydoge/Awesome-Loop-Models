@@ -35,9 +35,9 @@ links:
   arxiv: https://arxiv.org/abs/2610.00673
   alphaxiv: https://www.alphaxiv.org/abs/2610.00673
 citation_source_best: openalex
-citations: 22
+citations: 23
 citation_sources:
   opencitations: 0
   semantic_scholar: 0
-  openalex: 22
-metrics_updated: '2026-12-25'
+  openalex: 23
+metrics_updated: '2026-12-26'

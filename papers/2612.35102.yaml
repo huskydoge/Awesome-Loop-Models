@@ -35,9 +35,9 @@ desc: Retrofits pretrained 9B and 27B hybrid Gated DeltaNet/attention LLMs to ru
 links:
   arxiv: https://arxiv.org/abs/2612.35102
 citation_source_best: semantic_scholar
-citations: 0
+citations: 1
 citation_sources:
-  semantic_scholar: 0
-  openalex: 0
+  semantic_scholar: 1
+  openalex: 1
   opencitations: 0
-metrics_updated: '2026-12-25'
+metrics_updated: '2026-12-26'

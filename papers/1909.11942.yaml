@@ -31,13 +31,13 @@ links:
   github: https://github.com/google-research/ALBERT
   openreview: https://openreview.net/forum?id=H1eA7AEtvS
 citation_source_best: openalex
-citations: 9302
+citations: 9308
 citation_sources:
-  semantic_scholar: 8158
-  openalex: 9302
+  semantic_scholar: 8162
+  openalex: 9308
   opencitations: 125
 star_source_best: github_api
 github_stars: 3274
 star_sources:
   github_api: 3274
-metrics_updated: '2026-12-25'
+metrics_updated: '2026-12-26'

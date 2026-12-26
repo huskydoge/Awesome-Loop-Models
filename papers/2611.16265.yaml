@@ -27,12 +27,12 @@ links:
   github: https://github.com/Liusuthu/Rectified-Looped-Transformer
   hf: https://huggingface.co/collections/Liusuthu/rectified-looped-transformer-rlt
 citation_source_best: openalex
-citations: 5
+citations: 6
 citation_sources:
-  semantic_scholar: 2
-  openalex: 5
+  semantic_scholar: 3
+  openalex: 6
   opencitations: 0
-metrics_updated: '2026-12-25'
+metrics_updated: '2026-12-26'
 star_source_best: github_api
 github_stars: 1
 star_sources:
