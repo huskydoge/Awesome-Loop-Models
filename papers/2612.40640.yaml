@@ -1,0 +1,29 @@
+title: 'ACE Music v1 Flash: Loop Is All You Need for SOTA Music Generation'
+authors:
+- Junmin Gong
+- Junyan Jiang
+- Shengyuan Xu
+- Sen Wang
+- Yulin Song
+- Wenxiao Zhao
+- Jing Guo
+- Ruibin Yuan
+year: 2026
+published_date: "2026-12-24"
+added_date: "2026-12-27"
+venue: arXiv
+survey_section:
+- applications/language-speech-multimodal
+- architecture/depth-control
+- training/retrofitting
+loop_topology: prelude-core-coda
+sharing: full
+depth_control: sampled-train
+claims:
+- param-efficiency
+comparison: []
+survey_core: false
+desc: Loops the middle eight layers of a 1.95B language model that writes song plans and music tokens, and trains over a learned distribution of loop counts so that one checkpoint works at one, two or three loops.
+links:
+  arxiv: https://arxiv.org/abs/2612.40640
+  project: https://acemusic.ai/acemusic-v1-flash/

@@ -1,0 +1,21 @@
+title: Loop or Ask? Where Decision Models Should Spend Extra Compute
+authors:
+- Peize Ding
+year: 2026
+published_date: "2026-12-22"
+added_date: "2026-12-27"
+venue: arXiv
+survey_section:
+- scaling/test-time
+- understanding/failure-modes
+loop_topology: whole-stack
+sharing: unspecified
+depth_control: fixed
+claims:
+- test-time-scaling
+- failure-mode
+comparison: []
+survey_core: false
+desc: Compares extra loops, explicit decomposition and token reasoning in looped decision models, finding that eight loops raise single-fact reading on chains from 45% to 88% but combine facts poorly and lower FrozenLake accuracy.
+links:
+  arxiv: https://arxiv.org/abs/2612.40766
