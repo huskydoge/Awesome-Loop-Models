@@ -3,8 +3,8 @@ authors:
 - Valiyeh A. Nezhad
 - Tolga Çukur
 year: 2026
-published_date: "2026-12-23"
-added_date: "2026-12-27"
+published_date: '2026-12-23'
+added_date: '2026-12-27'
 venue: arXiv
 survey_section:
 - applications/vision
@@ -15,7 +15,17 @@ claims:
 - param-efficiency
 comparison: []
 survey_core: false
-desc: Attaches adapters that iterate a shared correction head to a fixed point at several decoder stages of a frozen foundation model, improving in-domain MRI reconstruction by 2.9 dB PSNR on average over foundation-model baselines with under 1% of its parameters trainable.
+desc: Attaches adapters that iterate a shared correction head to a fixed point at
+  several decoder stages of a frozen foundation model, improving in-domain MRI reconstruction
+  by 2.9 dB PSNR on average over foundation-model baselines with under 1% of its parameters
+  trainable.
 links:
   arxiv: https://arxiv.org/abs/2612.39993
   github: https://github.com/icon-lab/LEAF-MRI
+citation_source_best: semantic_scholar
+citations: 0
+citation_sources:
+  semantic_scholar: 0
+  openalex: 0
+  opencitations: 0
+metrics_updated: '2026-12-28'

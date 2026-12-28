@@ -9,8 +9,8 @@ authors:
 - Jing Guo
 - Ruibin Yuan
 year: 2026
-published_date: "2026-12-24"
-added_date: "2026-12-27"
+published_date: '2026-12-24'
+added_date: '2026-12-27'
 venue: arXiv
 survey_section:
 - applications/language-speech-multimodal
@@ -23,7 +23,16 @@ claims:
 - param-efficiency
 comparison: []
 survey_core: false
-desc: Loops the middle eight layers of a 1.95B language model that writes song plans and music tokens, and trains over a learned distribution of loop counts so that one checkpoint works at one, two or three loops.
+desc: Loops the middle eight layers of a 1.95B language model that writes song plans
+  and music tokens, and trains over a learned distribution of loop counts so that
+  one checkpoint works at one, two or three loops.
 links:
   arxiv: https://arxiv.org/abs/2612.40640
   project: https://acemusic.ai/acemusic-v1-flash/
+citation_source_best: semantic_scholar
+citations: 0
+citation_sources:
+  semantic_scholar: 0
+  openalex: 0
+  opencitations: 0
+metrics_updated: '2026-12-28'
