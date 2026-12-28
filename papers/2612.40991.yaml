@@ -1,0 +1,29 @@
+title: 'EmoLoop: A Looped Vision-Language Model for Emotion Recognition and Understanding'
+authors:
+- Zijia Song
+- Zhengyi Ma
+- Yelin Wang
+- Haomiao Qiu
+- Zitong Yu
+- Yan Li
+- Miao Zhang
+year: 2026
+published_date: "2026-12-24"
+added_date: "2026-12-27"
+venue: arXiv
+survey_section:
+- applications/language-speech-multimodal
+- training/retrofitting
+- architecture/depth-control
+loop_topology: prelude-core-coda
+sharing: partial-adapter
+depth_control: adaptive-halting
+claims:
+- param-efficiency
+- compute-efficiency
+comparison:
+- unclear
+survey_core: false
+desc: Loops later encoder and middle decoder layers of a pretrained 2B vision-language model with loop adapters, gates and token-level early exit, raising emotion recognition accuracy from 66.70% to 69.90% over the same backbone without loops.
+links:
+  arxiv: https://arxiv.org/abs/2612.40991

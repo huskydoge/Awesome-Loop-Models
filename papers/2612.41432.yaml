@@ -1,0 +1,27 @@
+title: 'Looped Weight-Space Programming: LLM-Written Transformers for Long Algorithmic Reasoning'
+authors:
+- Abdelrahman Elsayed
+- Ahmed Heakl
+- Abdelrahman Shaker
+- Fahad Khan
+- Salman Khan
+year: 2026
+published_date: "2026-12-24"
+added_date: "2026-12-27"
+venue: arXiv
+survey_section:
+- capabilities/expressivity
+- capabilities/generalization
+- training/supervision-optimization
+loop_topology: whole-stack
+sharing: full
+depth_control: fixed
+claims:
+- expressivity
+- length-generalization
+comparison: []
+survey_core: false
+desc: Has an LLM write one algorithm step into the weights of a looped Transformer block, solving 100% of Maze-Hard with about 20K weights and mazes up to 100,000 x 100,000, while gradient descent on the same architecture solves 0%.
+links:
+  arxiv: https://arxiv.org/abs/2612.41432
+  github: https://github.com/mbzuai-oryx/LoopedWSP

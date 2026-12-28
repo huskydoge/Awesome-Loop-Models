@@ -1,0 +1,25 @@
+title: 'Good Readers Can Be Poor Writers: KV Cache Reuse in Looped Language Models'
+authors:
+- Mengqi Li
+- Xiao Li
+year: 2026
+published_date: "2026-12-24"
+added_date: "2026-12-27"
+venue: arXiv
+survey_section:
+- systems/kv-memory
+- systems/batching-parallel
+- scaling/test-time
+loop_topology: whole-stack
+sharing: full
+depth_control: fixed
+claims:
+- memory-efficiency
+- compute-efficiency
+- failure-mode
+comparison: []
+survey_core: false
+desc: Shows that KV-reuse policies for looped LMs can reverse rank once each builds its own cache, derives which policies may share prefixes, and shares one four-pass prefix across depths, cutting 12-pass cache from 72 to 24 GiB.
+links:
+  arxiv: https://arxiv.org/abs/2612.41143
+  github: https://github.com/ElementQi/looped-kv
