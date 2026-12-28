@@ -22,10 +22,10 @@ desc: Trains a lightweight predictor that maps the first native loop's state to 
   lower WikiText-2 loss.
 links:
   arxiv: https://arxiv.org/abs/2611.37142
-citation_source_best: semantic_scholar
-citations: 1
+citation_source_best: openalex
+citations: 2
 citation_sources:
   semantic_scholar: 1
   opencitations: 0
-  openalex: 1
-metrics_updated: '2026-12-09'
+  openalex: 2
+metrics_updated: '2026-12-28'
