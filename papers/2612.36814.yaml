@@ -1,4 +1,4 @@
-title: 'Morphogenesis as Attractor Dynamics in a Learned Cellular Medium'
+title: Morphogenesis as Attractor Dynamics in a Learned Cellular Medium
 authors:
 - Claus Metzner
 - Achim Schilling
@@ -7,7 +7,7 @@ authors:
 - Patrick Krauss
 year: 2026
 published_date: '2026-12-22'
-added_date: "2026-12-28"
+added_date: '2026-12-28'
 venue: arXiv
 survey_section:
 - applications/graphs-science
@@ -19,6 +19,16 @@ claims:
 - stability
 comparison: []
 survey_core: false
-desc: 'Trains a neural cellular automaton to grow a letter shape by repeating one shared update rule for 128 steps, then shows that further iteration settles into two locally stable fixed points and that the grid responds to the growth signal only during its first few updates.'
+desc: Trains a neural cellular automaton to grow a letter shape by repeating one shared
+  update rule for 128 steps, then shows that further iteration settles into two locally
+  stable fixed points and that the grid responds to the growth signal only during
+  its first few updates.
 links:
   arxiv: https://arxiv.org/abs/2612.36814
+citation_source_best: semantic_scholar
+citations: 0
+citation_sources:
+  semantic_scholar: 0
+  openalex: 0
+  opencitations: 0
+metrics_updated: '2026-12-29'

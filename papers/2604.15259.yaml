@@ -28,11 +28,11 @@ links:
   github: https://github.com/ashlab11/generalization
 citations: 25
 citation_sources:
-  semantic_scholar: 20
+  semantic_scholar: 21
   openalex: 25
   opencitations: 0
 citation_source_best: openalex
-metrics_updated: '2026-12-27'
+metrics_updated: '2026-12-29'
 github_stars: 2
 star_sources:
   github_api: 2

@@ -1,9 +1,9 @@
-title: 'Bringing Back State to State-Space Models'
+title: Bringing Back State to State-Space Models
 authors:
 - Po-Han Chiang
 year: 2026
 published_date: '2026-12-24'
-added_date: "2026-12-28"
+added_date: '2026-12-28'
 venue: arXiv
 survey_section:
 - architecture/hybrid
@@ -20,6 +20,15 @@ claims:
 comparison:
 - iso-param
 survey_core: false
-desc: 'Feeds a state-space layer''s output back into the same layer after a delay and trains it by repeating the layer over the whole sequence; one looped layer tracks the A5 group at 2-32 times the training length in seven of eight architectures, where stacks of up to nine untied layers do not.'
+desc: Feeds a state-space layer's output back into the same layer after a delay and
+  trains it by repeating the layer over the whole sequence; one looped layer tracks
+  the A5 group at 2-32 times the training length in seven of eight architectures,
+  where stacks of up to nine untied layers do not.
 links:
   arxiv: https://arxiv.org/abs/2612.41031
+citation_source_best: semantic_scholar
+citations: 0
+citation_sources:
+  semantic_scholar: 0
+  opencitations: 0
+metrics_updated: '2026-12-29'

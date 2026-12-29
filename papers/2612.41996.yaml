@@ -9,7 +9,7 @@ authors:
 - Xing Li
 year: 2026
 published_date: '2026-12-25'
-added_date: "2026-12-28"
+added_date: '2026-12-28'
 venue: arXiv
 survey_section:
 - systems/batching-parallel
@@ -20,7 +20,19 @@ claims:
 - compute-efficiency
 comparison: []
 survey_core: false
-desc: 'Benchmarks nine speculative decoders on Ouro and Inkling 2 Mini and finds that trained parallel drafters built for ordinary transformers beat five loop-aware methods in every tested setting, with mean greedy speedups of 4.66x on Ouro-1.4B and 5.41x on Ouro-2.6B.'
+desc: Benchmarks nine speculative decoders on Ouro and Inkling 2 Mini and finds that
+  trained parallel drafters built for ordinary transformers beat five loop-aware methods
+  in every tested setting, with mean greedy speedups of 4.66x on Ouro-1.4B and 5.41x
+  on Ouro-2.6B.
 links:
   arxiv: https://arxiv.org/abs/2612.41996
   github: https://github.com/sunshy-1/LoopedSpec-Bench
+citation_source_best: opencitations
+citations: 0
+citation_sources:
+  opencitations: 0
+star_source_best: github_api
+github_stars: 0
+star_sources:
+  github_api: 0
+metrics_updated: '2026-12-29'

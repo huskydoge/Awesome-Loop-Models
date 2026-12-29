@@ -1,4 +1,5 @@
-title: 'APUS-Reflex4-10M: A Unified Foundation Architecture for Zero-CoT Multimodal Decision Modeling at 10M-Token Scale'
+title: 'APUS-Reflex4-10M: A Unified Foundation Architecture for Zero-CoT Multimodal
+  Decision Modeling at 10M-Token Scale'
 authors:
 - Yipeng Cheng
 - Chuanqi Zhu
@@ -6,7 +7,7 @@ authors:
 - Xiaobo Deng
 year: 2026
 published_date: '2026-12-25'
-added_date: "2026-12-28"
+added_date: '2026-12-28'
 venue: arXiv
 survey_section:
 - applications/language-speech-multimodal
@@ -18,6 +19,14 @@ claims:
 - compute-efficiency
 comparison: []
 survey_core: false
-desc: 'Runs a frozen 35B backbone once, then refines a decision for up to three passes in a small shared six-slot memory loop and decision head, reaching 59.63% on its own decision benchmark against 51.63% for the base model, though extra passes add at most 0.24 points over the first.'
+desc: Runs a frozen 35B backbone once, then refines a decision for up to three passes
+  in a small shared six-slot memory loop and decision head, reaching 59.63% on its
+  own decision benchmark against 51.63% for the base model, though extra passes add
+  at most 0.24 points over the first.
 links:
   arxiv: https://arxiv.org/abs/2612.41873
+citation_source_best: opencitations
+citations: 0
+citation_sources:
+  opencitations: 0
+metrics_updated: '2026-12-29'

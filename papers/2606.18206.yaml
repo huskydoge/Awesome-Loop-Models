@@ -37,7 +37,7 @@ links:
   hf: https://huggingface.co/fixed-point-reasoners/fprm
 citations: 65
 citation_sources:
-  semantic_scholar: 59
+  semantic_scholar: 60
   openalex: 65
   opencitations: 0
 citation_source_best: openalex
@@ -45,4 +45,4 @@ github_stars: 38
 star_sources:
   github_api: 38
 star_source_best: github_api
-metrics_updated: '2026-12-27'
+metrics_updated: '2026-12-29'
