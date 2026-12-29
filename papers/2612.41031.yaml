@@ -1,0 +1,25 @@
+title: 'Bringing Back State to State-Space Models'
+authors:
+- Po-Han Chiang
+year: 2026
+published_date: '2026-12-24'
+added_date: "2026-12-28"
+venue: arXiv
+survey_section:
+- architecture/hybrid
+- capabilities/expressivity
+- capabilities/generalization
+- open-problems/depth-into-time
+loop_topology: shifted-parallel
+sharing: full
+depth_control: fixed
+claims:
+- expressivity
+- length-generalization
+- param-efficiency
+comparison:
+- iso-param
+survey_core: false
+desc: 'Feeds a state-space layer''s output back into the same layer after a delay and trains it by repeating the layer over the whole sequence; one looped layer tracks the A5 group at 2-32 times the training length in seven of eight architectures, where stacks of up to nine untied layers do not.'
+links:
+  arxiv: https://arxiv.org/abs/2612.41031

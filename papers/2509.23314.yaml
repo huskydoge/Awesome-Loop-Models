@@ -6,7 +6,9 @@ authors:
 year: 2025
 published_date: '2025-09-27'
 added_date: '2026-04-24'
-venue: arXiv
+venue: UniReps Workshop @ NeurIPS
+peer_reviewed: true
+venue_source: https://neurips.cc/virtual/2025/loc/san-diego/127222
 survey_section:
 - understanding/interpretability
 - architecture/depth-control
