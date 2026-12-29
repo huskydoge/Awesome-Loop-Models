@@ -8,7 +8,9 @@ authors:
 year: 2026
 published_date: '2026-03-02'
 added_date: '2026-10-01'
-venue: arXiv
+venue: ICML
+peer_reviewed: true
+venue_source: https://icml.cc/virtual/2026/poster/66669
 survey_section:
 - capabilities/generalization
 - architecture/topology

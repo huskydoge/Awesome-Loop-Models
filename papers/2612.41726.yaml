@@ -1,0 +1,23 @@
+title: 'U-Loop: Rethinking Recurrent Computation in Looped Transformers'
+authors:
+- Yanzuo Jiang
+- Tonghan Wang
+year: 2026
+published_date: '2026-12-25'
+added_date: "2026-12-28"
+venue: arXiv
+survey_section:
+- training/retrofitting
+- architecture/topology
+- scaling/test-time
+loop_topology: prelude-core-coda
+sharing: full
+depth_control: fixed
+claims:
+- compute-efficiency
+- test-time-scaling
+comparison: []
+survey_core: false
+desc: 'Loops a mid-stack block of a frozen language model with a different number of layers on each pass and picks the schedule offline from probability gains on uncertain tokens, giving the best nine-benchmark average on four models with 5 instead of 8 extra layer calls on three of them.'
+links:
+  arxiv: https://arxiv.org/abs/2612.41726

@@ -7,7 +7,9 @@ authors:
 year: 2026
 published_date: '2026-08-12'
 added_date: '2026-09-27'
-venue: arXiv
+venue: Learning on Graphs Conference
+peer_reviewed: true
+venue_source: https://logconference.org/accepted-papers/
 survey_section:
 - applications/graphs-science
 - training/supervision-optimization
