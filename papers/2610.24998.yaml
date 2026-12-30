@@ -30,12 +30,12 @@ desc: Splits a recursive Transformer's core into contiguous blocks that are each
 links:
   arxiv: https://arxiv.org/abs/2610.24998
   project: https://aim-skku.github.io/BRT/
-citation_source_best: semantic_scholar
-citations: 3
+citation_source_best: openalex
+citations: 4
 citation_sources:
   semantic_scholar: 3
   opencitations: 0
-  openalex: 3
+  openalex: 4
 metrics_updated: '2026-12-30'
 peer_reviewed: true
 venue_source: https://aclanthology.org/2026.findings-emnlp.1868/

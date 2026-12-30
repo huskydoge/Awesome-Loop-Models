@@ -21,10 +21,10 @@ desc: Introduces Looped Latent Attention, a cross-loop KV-cache compression meth
 links:
   arxiv: https://arxiv.org/abs/2607.15456
   alphaxiv: https://www.alphaxiv.org/abs/2607.15456
-citations: 34
+citations: 35
 citation_sources:
   semantic_scholar: 32
-  openalex: 34
+  openalex: 35
   opencitations: 0
 citation_source_best: openalex
 metrics_updated: '2026-12-30'

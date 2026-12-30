@@ -28,11 +28,11 @@ links:
   github: https://github.com/OSU-NLP-Group/ARLoop
   hf: https://huggingface.co/osunlp/ARLoop-1.2B
 citation_source_best: openalex
-citations: 14
+citations: 15
 citation_sources:
   semantic_scholar: 13
   opencitations: 0
-  openalex: 14
+  openalex: 15
 star_source_best: github_api
 github_stars: 55
 star_sources:

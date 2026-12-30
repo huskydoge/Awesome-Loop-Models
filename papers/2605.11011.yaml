@@ -28,12 +28,12 @@ links:
   project: https://thrillcrazyer.github.io/LoopUS
   github: https://github.com/Thrillcrazyer/LoopUS
   hf: https://huggingface.co/Thrillcrazyer/Qwen3_1.7B_LoopUS
-citations: 31
+citations: 33
 citation_sources:
-  semantic_scholar: 31
-  openalex: 31
+  semantic_scholar: 32
+  openalex: 33
   opencitations: 0
-citation_source_best: semantic_scholar
+citation_source_best: openalex
 metrics_updated: '2026-12-30'
 github_stars: 19
 star_sources:

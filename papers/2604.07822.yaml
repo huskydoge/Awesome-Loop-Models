@@ -29,10 +29,10 @@ desc: Studies implicit reasoning in recurrent-depth transformers, showing that i
 links:
   arxiv: https://arxiv.org/abs/2604.07822
   github: https://github.com/OSU-NLP-Group/Loop-Think-Generalize
-citations: 64
+citations: 65
 citation_sources:
   semantic_scholar: 61
-  openalex: 64
+  openalex: 65
   opencitations: 0
 citation_source_best: openalex
 metrics_updated: '2026-12-30'

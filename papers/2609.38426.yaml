@@ -39,13 +39,13 @@ links:
   github: https://github.com/Tier-Flow/LoopVL
   hf: https://huggingface.co/TierFlow/LoopVL
 citation_source_best: openalex
-citations: 12
+citations: 13
 citation_sources:
-  semantic_scholar: 10
-  openalex: 12
+  semantic_scholar: 11
+  openalex: 13
   opencitations: 0
 star_source_best: github_api
-github_stars: 230
+github_stars: 231
 star_sources:
-  github_api: 230
-metrics_updated: '2026-12-29'
+  github_api: 231
+metrics_updated: '2026-12-30'

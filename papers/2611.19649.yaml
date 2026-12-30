@@ -24,9 +24,9 @@ desc: Introduces LoopFill, a training-free decoder for looped LLMs that merges s
 links:
   arxiv: https://arxiv.org/abs/2611.19649
 citation_source_best: semantic_scholar
-citations: 10
+citations: 11
 citation_sources:
-  semantic_scholar: 10
+  semantic_scholar: 11
   opencitations: 0
   openalex: 10
 metrics_updated: '2026-12-30'

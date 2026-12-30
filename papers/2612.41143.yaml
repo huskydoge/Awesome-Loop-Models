@@ -25,14 +25,14 @@ desc: Shows that KV-reuse policies for looped LMs can reverse rank once each bui
 links:
   arxiv: https://arxiv.org/abs/2612.41143
   github: https://github.com/ElementQi/looped-kv
-citation_source_best: semantic_scholar
-citations: 0
+citation_source_best: openalex
+citations: 1
 citation_sources:
   semantic_scholar: 0
-  openalex: 0
+  openalex: 1
   opencitations: 0
 star_source_best: github_api
 github_stars: 0
 star_sources:
   github_api: 0
-metrics_updated: '2026-12-28'
+metrics_updated: '2026-12-30'

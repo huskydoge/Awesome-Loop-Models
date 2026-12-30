@@ -31,8 +31,10 @@ desc: Controls games with a 1B looped vision-language-action model that locks co
   win rate on easy real-time GameDojo at 141.9 ms per step, against 6.4% for GameDojo-4B.
 links:
   arxiv: https://arxiv.org/abs/2612.44595
-citation_source_best: opencitations
+citation_source_best: semantic_scholar
 citations: 0
 citation_sources:
   opencitations: 0
+  semantic_scholar: 0
+  openalex: 0
 metrics_updated: '2026-12-30'

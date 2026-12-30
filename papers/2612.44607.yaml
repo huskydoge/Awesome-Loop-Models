@@ -22,8 +22,10 @@ desc: Proves that a graph network with shared non-negative weights and min aggre
   16,384-node graphs where many of the networks fail.
 links:
   arxiv: https://arxiv.org/abs/2612.44607
-citation_source_best: opencitations
+citation_source_best: semantic_scholar
 citations: 0
 citation_sources:
   opencitations: 0
+  semantic_scholar: 0
+  openalex: 0
 metrics_updated: '2026-12-30'

@@ -26,11 +26,11 @@ links:
   arxiv: https://arxiv.org/abs/2612.38938
   github: https://github.com/i-Qbu/singul
 citation_source_best: openalex
-citations: 4
+citations: 5
 citation_sources:
-  semantic_scholar: 2
+  semantic_scholar: 3
   opencitations: 0
-  openalex: 4
+  openalex: 5
 star_source_best: github_api
 github_stars: 1
 star_sources:

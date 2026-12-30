@@ -26,12 +26,12 @@ desc: Introduces LoopQuant, a post-training quantization method for looped langu
 links:
   arxiv: https://arxiv.org/abs/2610.16368
   github: https://github.com/Kishon-zzx/LoopQuant
-citations: 9
-citation_source_best: semantic_scholar
+citations: 11
+citation_source_best: openalex
 citation_sources:
   opencitations: 0
   semantic_scholar: 9
-  openalex: 8
+  openalex: 11
 star_source_best: github_api
 github_stars: 4
 star_sources:

@@ -33,10 +33,10 @@ links:
   arxiv: https://arxiv.org/abs/2605.26733
   alphaxiv: https://www.alphaxiv.org/abs/2605.26733
   github: https://github.com/njuyxw/STARS
-citations: 44
+citations: 45
 citation_sources:
-  semantic_scholar: 44
-  openalex: 42
+  semantic_scholar: 45
+  openalex: 45
   opencitations: 0
 citation_source_best: semantic_scholar
 metrics_updated: '2026-12-30'
