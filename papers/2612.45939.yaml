@@ -1,0 +1,36 @@
+title: Does Looping Really Reduce Chain-of-Thought Length in Reasoning LLMs?
+authors:
+- Xiaoyang Chen
+- Zefeng He
+- Xinyu Zhang
+- Yunkai Chai
+- Dehong Zheng
+- Jingyi Yang
+- Tong Zhu
+- Yafu Li
+- Yun Luo
+- Yu Cheng
+year: 2026
+published_date: '2026-12-29'
+added_date: "2026-12-29"
+venue: arXiv
+survey_section:
+- understanding/failure-modes
+- capabilities/efficiency
+- understanding/why
+loop_topology: whole-stack
+sharing: full
+depth_control: fixed
+claims:
+- memory-efficiency
+- failure-mode
+comparison:
+- iso-flop
+- iso-depth
+survey_core: false
+desc: Fine-tunes looped models and copies with the loop unrolled into separate layers
+  at equal compute; the untied copies score higher in all seven pairs with shorter
+  outputs on average, so accuracy gains and shorter chains of thought come from extra
+  compute, and sharing itself saves only memory.
+links:
+  arxiv: https://arxiv.org/abs/2612.45939

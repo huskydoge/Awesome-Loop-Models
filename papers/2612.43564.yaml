@@ -1,0 +1,28 @@
+title: 'FastLoop: Accelerating Inference of Looped Language Models'
+authors:
+- David Berghaus
+- Rafet Sifa
+- Volkan Cevher
+- Arber Zela
+year: 2026
+published_date: '2026-12-27'
+added_date: "2026-12-29"
+venue: arXiv
+survey_section:
+- systems/batching-parallel
+- systems/kv-memory
+loop_topology: prelude-core-coda
+sharing: full
+depth_control: fixed
+claims:
+- compute-efficiency
+- memory-efficiency
+comparison: []
+survey_core: false
+desc: Speeds up pretrained looped language models by running different loops of consecutive
+  tokens together, keeping per-loop caches only for recent tokens and reading the
+  prompt with one loop; on Dory1.0-4B it decodes 2.1-2.3 times faster than four-loop
+  decoding at close to one-loop memory.
+links:
+  arxiv: https://arxiv.org/abs/2612.43564
+  github: https://github.com/David-Berghaus/fastloop

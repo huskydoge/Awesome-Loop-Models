@@ -1,0 +1,27 @@
+title: Recursive Inference for Test-Time Compute Allocation in Time-Series Foundation
+  Models
+authors:
+- Hui Chen
+- Shen Xu
+- Vikas Singh
+year: 2026
+published_date: '2026-12-28'
+added_date: "2026-12-29"
+venue: arXiv
+survey_section:
+- scaling/test-time
+- training/retrofitting
+- applications/graphs-science
+loop_topology: partial
+sharing: full
+depth_control: fixed
+claims:
+- test-time-scaling
+comparison: []
+survey_core: false
+desc: Repeats selected consecutive blocks of a frozen time-series foundation model,
+  with a language model proposing which blocks and how often from errors on past windows;
+  test error (MSE) falls 4.02% on average over 56 tasks at 1.28 times the block evaluations
+  per forecast.
+links:
+  arxiv: https://arxiv.org/abs/2612.45532

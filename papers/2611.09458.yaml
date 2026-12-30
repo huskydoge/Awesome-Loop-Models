@@ -7,7 +7,7 @@ authors:
 year: 2026
 published_date: '2026-11-06'
 added_date: '2026-11-09'
-venue: arXiv
+venue: WACV 2027
 survey_section:
 - applications/flow-3d
 - architecture/residual-init
@@ -35,3 +35,5 @@ star_source_best: github_api
 github_stars: 2
 star_sources:
   github_api: 2
+peer_reviewed: true
+venue_source: https://wacv.thecvf.com/Conferences/2027/AcceptedPapers

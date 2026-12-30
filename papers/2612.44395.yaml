@@ -1,0 +1,24 @@
+title: Shortcut Learning Across Recurrent Depths in Language Models
+authors:
+- Qunbo Zhou
+year: 2026
+published_date: '2026-12-28'
+added_date: "2026-12-29"
+venue: arXiv
+survey_section:
+- understanding/interpretability
+- understanding/failure-modes
+- training/post-training
+loop_topology: whole-stack
+sharing: full
+depth_control: fixed
+claims:
+- failure-mode
+comparison: []
+survey_core: false
+desc: Shows that fine-tuned looped language models with similar standard accuracy
+  can differ widely in whether they follow answer labels or their definitions, traces
+  this to the shared backbone, and narrows accuracy under conflicting labels from
+  31.3-90.8% to 88.6-92.7% with neutral labels and random option order.
+links:
+  arxiv: https://arxiv.org/abs/2612.44395

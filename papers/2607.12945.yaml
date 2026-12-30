@@ -12,7 +12,7 @@ authors:
 year: 2026
 published_date: '2026-07-14'
 added_date: '2026-07-16'
-venue: arXiv
+venue: RecSys
 survey_section:
 - applications/embodied-other
 - training/supervision-optimization
@@ -35,3 +35,5 @@ citation_sources:
   opencitations: 0
 citation_source_best: semantic_scholar
 metrics_updated: '2026-12-09'
+peer_reviewed: true
+venue_source: https://recsys.acm.org/recsys26/contributions/

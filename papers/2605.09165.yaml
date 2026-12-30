@@ -7,7 +7,7 @@ authors:
 year: 2026
 published_date: '2026-05-09'
 added_date: '2026-05-12'
-venue: arXiv
+venue: NeurIPS
 survey_section:
 - architecture/hybrid
 - scaling/compute-optimal
@@ -38,3 +38,5 @@ star_source_best: github_api
 github_stars: 2
 star_sources:
   github_api: 2
+peer_reviewed: true
+venue_source: https://neurips.cc/virtual/2026/loc/sydney/poster/148156

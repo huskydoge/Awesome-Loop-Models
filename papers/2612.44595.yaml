@@ -1,0 +1,33 @@
+title: 'GameLoop: Recurrent Decision Model for Real-Time Visual Game Control'
+authors:
+- Jiacheng Sui
+- Zhongxu Sun
+- Zhicheng Liu
+- Wenlin Liu
+- Ting-Bing Xu
+- Huilin Deng
+- Kangning Niu
+- Junjun Hu
+- Zhongliang Zhang
+- Hongyu Pan
+- Fan Jiang
+- Mu Xu
+year: 2026
+published_date: '2026-12-28'
+added_date: "2026-12-29"
+venue: arXiv
+survey_section:
+- applications/embodied-other
+- architecture/depth-control
+loop_topology: hierarchical
+sharing: full
+depth_control: adaptive-halting
+claims:
+- compute-efficiency
+comparison: []
+survey_core: false
+desc: Controls games with a 1B looped vision-language-action model that locks confident
+  actions after its first loop and refines the rest in a second, reaching a 41.7%
+  win rate on easy real-time GameDojo at 141.9 ms per step, against 6.4% for GameDojo-4B.
+links:
+  arxiv: https://arxiv.org/abs/2612.44595

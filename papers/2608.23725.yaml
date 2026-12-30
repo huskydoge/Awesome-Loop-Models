@@ -4,7 +4,7 @@ authors:
 year: 2026
 published_date: '2026-08-24'
 added_date: '2026-08-26'
-venue: arXiv
+venue: NeurReps Workshop @ NeurIPS
 survey_section:
 - training/supervision-optimization
 loop_topology: implicit-fixed-point
@@ -27,3 +27,5 @@ citation_sources:
   opencitations: 0
 citation_source_best: semantic_scholar
 metrics_updated: '2026-11-08'
+peer_reviewed: true
+venue_source: https://neurips.cc/virtual/2026/loc/sydney/157455
