@@ -4,7 +4,7 @@ authors:
 - Muhammad Saim
 year: 2026
 published_date: '2026-12-23'
-added_date: "2026-12-29"
+added_date: '2026-12-29'
 venue: arXiv
 survey_section:
 - systems/quantization-edge
@@ -23,3 +23,13 @@ desc: Compresses the looped mixture-of-experts model Inkling-2-Mini by ranking e
 links:
   arxiv: https://arxiv.org/abs/2612.43567
   github: https://github.com/saim-x/inkling-prune
+citation_source_best: semantic_scholar
+citations: 0
+citation_sources:
+  semantic_scholar: 0
+  opencitations: 0
+star_source_best: github_api
+github_stars: 2
+star_sources:
+  github_api: 2
+metrics_updated: '2026-12-30'

@@ -12,7 +12,7 @@ authors:
 - Yu Cheng
 year: 2026
 published_date: '2026-12-29'
-added_date: "2026-12-29"
+added_date: '2026-12-29'
 venue: arXiv
 survey_section:
 - understanding/failure-modes
@@ -34,3 +34,8 @@ desc: Fine-tunes looped models and copies with the loop unrolled into separate l
   compute, and sharing itself saves only memory.
 links:
   arxiv: https://arxiv.org/abs/2612.45939
+citation_source_best: opencitations
+citations: 0
+citation_sources:
+  opencitations: 0
+metrics_updated: '2026-12-30'

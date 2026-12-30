@@ -32,8 +32,8 @@ links:
   openreview: https://openreview.net/forum?id=F87X9c107e
 citations: 19
 citation_sources:
-  semantic_scholar: 18
+  semantic_scholar: 19
   openalex: 19
   opencitations: 0
-citation_source_best: openalex
-metrics_updated: '2026-12-25'
+citation_source_best: semantic_scholar
+metrics_updated: '2026-12-30'

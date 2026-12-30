@@ -4,7 +4,7 @@ authors:
 - Abdelhak Bentaleb
 year: 2026
 published_date: '2026-12-26'
-added_date: "2026-12-29"
+added_date: '2026-12-29'
 venue: arXiv
 survey_section:
 - training/retrofitting
@@ -26,3 +26,9 @@ desc: Folds pretrained tabular foundation models into a prelude, a looped core a
   about as well on two of them.
 links:
   arxiv: https://arxiv.org/abs/2612.42556
+citation_source_best: semantic_scholar
+citations: 0
+citation_sources:
+  semantic_scholar: 0
+  opencitations: 0
+metrics_updated: '2026-12-30'

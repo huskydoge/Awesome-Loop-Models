@@ -32,9 +32,9 @@ desc: Introduces RELOAD, which fine-tunes pretrained 0.4B-4B encoders and decode
 links:
   arxiv: https://arxiv.org/abs/2611.07736
 citation_source_best: semantic_scholar
-citations: 3
+citations: 4
 citation_sources:
-  semantic_scholar: 3
+  semantic_scholar: 4
   openalex: 3
   opencitations: 0
-metrics_updated: '2026-12-26'
+metrics_updated: '2026-12-30'

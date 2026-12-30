@@ -14,7 +14,7 @@ authors:
 - Mu Xu
 year: 2026
 published_date: '2026-12-28'
-added_date: "2026-12-29"
+added_date: '2026-12-29'
 venue: arXiv
 survey_section:
 - applications/embodied-other
@@ -31,3 +31,8 @@ desc: Controls games with a 1B looped vision-language-action model that locks co
   win rate on easy real-time GameDojo at 141.9 ms per step, against 6.4% for GameDojo-4B.
 links:
   arxiv: https://arxiv.org/abs/2612.44595
+citation_source_best: opencitations
+citations: 0
+citation_sources:
+  opencitations: 0
+metrics_updated: '2026-12-30'

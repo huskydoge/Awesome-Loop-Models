@@ -25,10 +25,10 @@ desc: Tests Ouro and Huginn on 52,827 real-fact two-hop queries and finds that e
   instead of reusing the previous loop's last-position state.
 links:
   arxiv: https://arxiv.org/abs/2612.17704
-citation_source_best: openalex
-citations: 3
+citation_source_best: semantic_scholar
+citations: 4
 citation_sources:
-  semantic_scholar: 1
+  semantic_scholar: 4
   openalex: 3
   opencitations: 0
-metrics_updated: '2026-12-28'
+metrics_updated: '2026-12-30'

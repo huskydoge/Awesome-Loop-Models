@@ -4,7 +4,7 @@ authors:
 - Athanasios Zeris
 year: 2026
 published_date: '2026-12-28'
-added_date: "2026-12-29"
+added_date: '2026-12-29'
 venue: arXiv
 survey_section:
 - architecture/residual-init
@@ -21,3 +21,8 @@ desc: Steers a frozen Ouro-1.4B by adjusting its attention and feed-forward resi
   82.33% on 300 ARC-Challenge questions, a difference that is not statistically significant.
 links:
   arxiv: https://arxiv.org/abs/2612.45637
+citation_source_best: opencitations
+citations: 0
+citation_sources:
+  opencitations: 0
+metrics_updated: '2026-12-30'

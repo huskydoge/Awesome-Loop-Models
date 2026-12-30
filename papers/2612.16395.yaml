@@ -24,9 +24,9 @@ links:
   arxiv: https://arxiv.org/abs/2612.16395
   github: https://github.com/llisnotavailable/Thinking-is-Talking
 citation_source_best: semantic_scholar
-citations: 0
+citations: 1
 citation_sources:
-  semantic_scholar: 0
+  semantic_scholar: 1
   openalex: 0
   opencitations: 0
-metrics_updated: '2026-12-16'
+metrics_updated: '2026-12-30'

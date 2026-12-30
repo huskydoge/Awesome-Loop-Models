@@ -29,9 +29,9 @@ links:
 citation_source_best: openalex
 citations: 51
 citation_sources:
-  semantic_scholar: 37
+  semantic_scholar: 38
   openalex: 51
   opencitations: 0
-metrics_updated: '2026-12-29'
+metrics_updated: '2026-12-30'
 peer_reviewed: true
 venue_source: https://proceedings.mlr.press/v258/chen25i.html
