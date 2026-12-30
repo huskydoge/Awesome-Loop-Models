@@ -5,7 +5,7 @@ authors:
 year: 2026
 published_date: '2026-07-01'
 added_date: '2026-09-06'
-venue: arXiv
+venue: WACV 2027
 survey_section:
 - applications/vision
 - architecture/state-memory
@@ -30,3 +30,5 @@ citation_sources:
   openalex: 4
   opencitations: 0
 metrics_updated: '2026-12-25'
+peer_reviewed: true
+venue_source: https://wacv.thecvf.com/Conferences/2027/AcceptedPapers

@@ -1,0 +1,24 @@
+title: Approximate Graph Networks Contain Exact Dynamic Programs
+authors:
+- Danilo Numeroso
+year: 2026
+published_date: '2026-12-28'
+added_date: "2026-12-29"
+venue: arXiv
+survey_section:
+- foundations/algorithmic
+- capabilities/generalization
+- understanding/interpretability
+loop_topology: whole-stack
+sharing: full
+depth_control: fixed
+claims:
+- length-generalization
+comparison: []
+survey_core: false
+desc: Proves that a graph network with shared non-negative weights and min aggregation
+  that is accurate on finitely many instances of a dynamic program contains the exact
+  algorithm in its parameters; programs read out of trained networks stay exact on
+  16,384-node graphs where many of the networks fail.
+links:
+  arxiv: https://arxiv.org/abs/2612.44607

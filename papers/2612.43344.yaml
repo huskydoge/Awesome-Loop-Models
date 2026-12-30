@@ -1,0 +1,24 @@
+title: Equivariance and Minimum Head Counts in Looped Self-Attention
+authors:
+- Yihang Chen
+- Jiahe Wang
+year: 2026
+published_date: '2026-12-27'
+added_date: "2026-12-29"
+venue: arXiv
+survey_section:
+- capabilities/expressivity
+loop_topology: whole-stack
+sharing: full
+depth_control: fixed
+claims:
+- expressivity
+comparison: []
+survey_core: false
+desc: Proves that, for one self-attention layer applied repeatedly, the input-output
+  map determines the effective layer even at unknown depth, and uses this to characterize
+  when a loop is equivariant to a symmetry group and the fewest attention heads it
+  needs.
+links:
+  arxiv: https://arxiv.org/abs/2612.43344
+  github: https://github.com/yhangchen/looped-equivariance

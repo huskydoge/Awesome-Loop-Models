@@ -1,0 +1,27 @@
+title: 'ReDAPT: Recurrent Depth Adaptation for Large Reasoning Models'
+authors:
+- Yecheng Wu
+- Song Han
+- Han Cai
+year: 2026
+published_date: '2026-12-28'
+added_date: "2026-12-29"
+venue: arXiv
+survey_section:
+- training/retrofitting
+- training/post-training
+loop_topology: prelude-core-coda
+sharing: partial-adapter
+depth_control: fixed
+claims:
+- param-efficiency
+comparison:
+- iso-param
+survey_core: false
+desc: Converts six post-trained reasoning models into looped ones that run their middle
+  layers three times, using supervised fine-tuning and then on-policy distillation;
+  accuracy rises by 13.4 points on competition math and 19.3 on code, ahead of non-looped
+  models trained the same way.
+links:
+  arxiv: https://arxiv.org/abs/2612.44397
+  github: https://github.com/jet-ai-projects/ReDAPT

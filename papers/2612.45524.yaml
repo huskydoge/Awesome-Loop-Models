@@ -1,0 +1,31 @@
+title: 'Looping in Context: Node Classification with Looped Prior-Fitted Networks'
+authors:
+- Jeongwhan Choi
+- Jonghyeok Shin
+- Jongwoo Kim
+- Woosung Kang
+- Noseong Park
+year: 2026
+published_date: '2026-12-28'
+added_date: "2026-12-29"
+venue: arXiv
+survey_section:
+- applications/graphs-science
+- architecture/depth-control
+- understanding/why
+loop_topology: whole-stack
+sharing: full
+depth_control: adaptive-halting
+claims:
+- param-efficiency
+- compute-efficiency
+comparison:
+- iso-depth
+- iso-param
+survey_core: false
+desc: Replaces the 12 layers of a graph foundation model with one looped block and
+  picks the loop count per graph from held-out labels, scoring 64.0% on average over
+  23 benchmarks against 64.6% for the 12-layer model with one-tenth of the parameters.
+links:
+  arxiv: https://arxiv.org/abs/2612.45524
+  github: https://github.com/jeongwhanchoi/looped-nodepfn

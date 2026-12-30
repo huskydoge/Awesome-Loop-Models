@@ -23,6 +23,7 @@ desc: Introduces a parameter-free KV memory that re-embeds a mid-loop state and 
   looped LMs from 0% to 95.5-99.6% after brief fine-tuning.
 links:
   arxiv: https://arxiv.org/abs/2612.39723
+  github: https://github.com/simeronAI/marlin
 citation_source_best: semantic_scholar
 citations: 0
 citation_sources:

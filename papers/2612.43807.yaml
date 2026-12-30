@@ -1,0 +1,23 @@
+title: 'The Watermelon Game: Can Looped Transformers Compose What They Learn Apart?'
+authors:
+- Jiaheng Chen
+year: 2026
+published_date: '2026-12-27'
+added_date: "2026-12-29"
+venue: arXiv
+survey_section:
+- capabilities/generalization
+- architecture/state-memory
+loop_topology: whole-stack
+sharing: full
+depth_control: fixed
+claims:
+- compute-efficiency
+comparison: []
+survey_core: false
+desc: Passes hidden states between separately fine-tuned copies of a looped transformer
+  at loop boundaries; mixed four-loop schedules come close to eight-loop ensembles
+  at half the compute, but combining facts stored in different copies works only after
+  converting predictions to input embeddings.
+links:
+  arxiv: https://arxiv.org/abs/2612.43807

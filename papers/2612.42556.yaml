@@ -1,0 +1,28 @@
+title: Folding Pretrained Tabular Foundation Models
+authors:
+- Abdoul Majid Ousseini Thiombiano
+- Abdelhak Bentaleb
+year: 2026
+published_date: '2026-12-26'
+added_date: "2026-12-29"
+venue: arXiv
+survey_section:
+- training/retrofitting
+- applications/graphs-science
+- systems/quantization-edge
+loop_topology: prelude-core-coda
+sharing: partial-adapter
+depth_control: sampled-train
+claims:
+- param-efficiency
+- memory-efficiency
+- compute-efficiency
+comparison:
+- iso-param
+survey_core: false
+desc: Folds pretrained tabular foundation models into a prelude, a looped core and
+  a coda with a learned norm correction before the coda; at 4x compression three models
+  keep 97.6-98.6% of the teacher's binary ROC-AUC, though a one-pass control does
+  about as well on two of them.
+links:
+  arxiv: https://arxiv.org/abs/2612.42556

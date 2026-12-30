@@ -1,0 +1,25 @@
+title: 'Loop-Aware Compression for Looped Mixture-of-Experts: Pass-Stratified Expert
+  Pruning and L2-Anchored Differentiable GGUF Block-Scale Distillation'
+authors:
+- Muhammad Saim
+year: 2026
+published_date: '2026-12-23'
+added_date: "2026-12-29"
+venue: arXiv
+survey_section:
+- systems/quantization-edge
+- architecture/hybrid
+loop_topology: prelude-core-coda
+sharing: expert-routed
+depth_control: fixed
+claims:
+- memory-efficiency
+comparison: []
+survey_core: false
+desc: Compresses the looped mixture-of-experts model Inkling-2-Mini by ranking experts
+  separately for each pass and tuning quantization through all three passes; a 7.74
+  GB version solves 140 of 164 HumanEval problems against 146 for the 27.82 GB eight-bit
+  model.
+links:
+  arxiv: https://arxiv.org/abs/2612.43567
+  github: https://github.com/saim-x/inkling-prune
