@@ -1,0 +1,22 @@
+title: "Tiny Chess Networks Without Explicit Search"
+authors:
+- Akrit Woranithiphong
+year: 2026
+published_date: "2026-12-28"
+added_date: "2026-12-30"
+venue: arXiv
+survey_section:
+- applications/embodied-other
+- capabilities/efficiency
+loop_topology: whole-stack
+sharing: partial-adapter
+depth_control: fixed
+claims:
+- param-efficiency
+comparison:
+- iso-param
+survey_core: false
+desc: "Loops one transformer block 4 to 24 times, with pruning and policy distillation, to play chess without search; at 8,499 weights the network plays even with Stockfish's lowest setting, and looping beats unlooped networks of similar size at all five sizes."
+links:
+  arxiv: https://arxiv.org/abs/2612.45989
+  github: https://github.com/AkritW/tiny-chess-networks

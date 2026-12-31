@@ -6,7 +6,7 @@ authors:
 year: 2026
 published_date: '2026-08-17'
 added_date: '2026-08-20'
-venue: arXiv
+venue: PTA Workshop @ NeurIPS
 survey_section:
 - applications/language-speech-multimodal
 - scaling/test-time
@@ -32,3 +32,5 @@ citation_sources:
   opencitations: 0
 citation_source_best: semantic_scholar
 metrics_updated: '2026-12-17'
+peer_reviewed: true
+venue_source: https://neurips.cc/virtual/2026/162006

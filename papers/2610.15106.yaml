@@ -6,7 +6,7 @@ authors:
 year: 2026
 published_date: '2026-10-10'
 added_date: '2026-10-14'
-venue: arXiv
+venue: MLxOR Workshop @ NeurIPS
 survey_section:
 - applications/graphs-science
 - capabilities/generalization
@@ -33,3 +33,5 @@ citation_sources:
   semantic_scholar: 0
   openalex: 1
 metrics_updated: '2026-12-25'
+peer_reviewed: true
+venue_source: https://neurips.cc/virtual/2026/171777

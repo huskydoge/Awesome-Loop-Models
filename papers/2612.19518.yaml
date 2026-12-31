@@ -6,7 +6,7 @@ authors:
 year: 2026
 published_date: '2026-12-12'
 added_date: '2026-12-15'
-venue: arXiv
+venue: PriGM Workshop @ NeurIPS
 survey_section:
 - architecture/state-memory
 - capabilities/generalization
@@ -33,3 +33,5 @@ citation_sources:
   openalex: 0
   opencitations: 0
 metrics_updated: '2026-12-16'
+peer_reviewed: true
+venue_source: https://neurips.cc/virtual/2026/loc/paris/176887
