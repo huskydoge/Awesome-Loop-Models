@@ -25,9 +25,9 @@ desc: Introduces SwiftLoop, which learns per-position freezing policies from hin
 links:
   arxiv: https://arxiv.org/abs/2611.31481
 citation_source_best: semantic_scholar
-citations: 0
+citations: 1
 citation_sources:
-  semantic_scholar: 0
+  semantic_scholar: 1
   opencitations: 0
-  openalex: 0
-metrics_updated: '2026-11-26'
+  openalex: 1
+metrics_updated: '2026-12-31'

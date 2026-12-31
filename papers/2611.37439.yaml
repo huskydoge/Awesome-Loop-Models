@@ -27,9 +27,9 @@ desc: Introduces PaPaSpec, which runs a prefix- and depth-causal parallel drafte
 links:
   arxiv: https://arxiv.org/abs/2611.37439
 citation_source_best: openalex
-citations: 1
+citations: 2
 citation_sources:
-  semantic_scholar: 0
+  semantic_scholar: 1
   opencitations: 0
-  openalex: 1
-metrics_updated: '2026-12-25'
+  openalex: 2
+metrics_updated: '2026-12-31'

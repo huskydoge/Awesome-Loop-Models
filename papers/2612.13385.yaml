@@ -33,9 +33,9 @@ desc: Adds a second pass over a 22-layer block of a 700B MoE model with only the
 links:
   arxiv: https://arxiv.org/abs/2612.13385
 citation_source_best: openalex
-citations: 16
+citations: 17
 citation_sources:
-  semantic_scholar: 13
+  semantic_scholar: 14
   opencitations: 0
-  openalex: 16
-metrics_updated: '2026-12-30'
+  openalex: 17
+metrics_updated: '2026-12-31'

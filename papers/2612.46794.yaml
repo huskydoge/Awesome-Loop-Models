@@ -26,8 +26,10 @@ desc: Reads the whole context in only a few loops and, in the others, reweights 
   of exact attention.
 links:
   arxiv: https://arxiv.org/abs/2612.46794
-citation_source_best: opencitations
+citation_source_best: semantic_scholar
 citations: 0
 citation_sources:
   opencitations: 0
+  semantic_scholar: 0
+  openalex: 0
 metrics_updated: '2026-12-31'
