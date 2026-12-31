@@ -1,0 +1,29 @@
+title: "From Weight Sharing to Circuit Reuse: Enabling Silent Serial Computation in Looped Transformers"
+authors:
+- Boxuan Jiang
+- Lingyu Li
+- Yan Teng
+- Xia Hu
+year: 2026
+published_date: "2026-12-29"
+added_date: "2026-12-30"
+venue: arXiv
+survey_section:
+- understanding/interpretability
+- architecture/topology
+- capabilities/generalization
+- open-problems/monitorability-safety
+loop_topology: whole-stack
+sharing: full
+depth_control: sampled-train
+claims:
+- expressivity
+- length-generalization
+- failure-mode
+comparison:
+- iso-param
+survey_core: false
+desc: "Shows that sharing weights does not by itself let a looped model reuse an arithmetic circuit across passes, names three conditions for reuse, and meets them with a small shared adapter that lifts four-step arithmetic-lookup accuracy on Nanbeige4.2-3B from 10.0% to 80.8%."
+links:
+  arxiv: https://arxiv.org/abs/2612.46180
+  github: https://github.com/smart-pigsy/circuit-reuse-looped-lm

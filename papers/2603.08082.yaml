@@ -6,7 +6,7 @@ authors:
 year: 2026
 published_date: '2026-03-09'
 added_date: '2026-04-24'
-venue: arXiv
+venue: RSI Workshop @ ICLR
 survey_section:
 - understanding/failure-modes
 - capabilities/efficiency
@@ -39,3 +39,5 @@ github_stars: 5
 star_sources:
   github_api: 5
 star_source_best: github_api
+peer_reviewed: true
+venue_source: https://iclr.cc/virtual/2026/10018677

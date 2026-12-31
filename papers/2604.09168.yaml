@@ -9,7 +9,7 @@ authors:
 year: 2026
 published_date: '2026-04-10'
 added_date: '2026-05-03'
-venue: EDGE
+venue: ECCV
 survey_section:
 - applications/vision
 - architecture/hybrid
@@ -44,3 +44,5 @@ citation_sources:
   opencitations: 0
 citation_source_best: openalex
 metrics_updated: '2026-12-25'
+peer_reviewed: true
+venue_source: https://eccv.ecva.net/virtual/2026/poster/5671
