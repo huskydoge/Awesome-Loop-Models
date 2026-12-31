@@ -1,9 +1,10 @@
-title: "CASS: Critical-Path-Aware Scheduling for Self-Speculative Decoding in Looped Language Models"
+title: 'CASS: Critical-Path-Aware Scheduling for Self-Speculative Decoding in Looped
+  Language Models'
 authors:
 - Xinpei Gao
 year: 2026
-published_date: "2026-12-29"
-added_date: "2026-12-30"
+published_date: '2026-12-29'
+added_date: '2026-12-30'
 venue: arXiv
 survey_section:
 - systems/batching-parallel
@@ -14,6 +15,15 @@ claims:
 - compute-efficiency
 comparison: []
 survey_core: false
-desc: "Schedules self-speculative decoding of looped models by running only the draft tokens whose expected time saving exceeds their measured GPU cost, reaching 2.64x to 6.48x the speed of full-depth decoding on Ouro and Huginn, 4.8-18.1% above the fastest competing method."
+desc: Schedules self-speculative decoding of looped models by running only the draft
+  tokens whose expected time saving exceeds their measured GPU cost, reaching 2.64x
+  to 6.48x the speed of full-depth decoding on Ouro and Huginn, 4.8-18.1% above the
+  fastest competing method.
 links:
   arxiv: https://arxiv.org/abs/2612.46493
+citation_source_best: semantic_scholar
+citations: 0
+citation_sources:
+  semantic_scholar: 0
+  opencitations: 0
+metrics_updated: '2026-12-31'

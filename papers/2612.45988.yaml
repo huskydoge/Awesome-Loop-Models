@@ -1,12 +1,12 @@
-title: "LeapStep: Learning to Reduce Recurrent Computation in Looped Transformers"
+title: 'LeapStep: Learning to Reduce Recurrent Computation in Looped Transformers'
 authors:
 - Xuanqi Zhang
 - Yushu Li
 - Jiaqi Liu
 - Xiaoxiao Li
 year: 2026
-published_date: "2026-12-29"
-added_date: "2026-12-30"
+published_date: '2026-12-29'
+added_date: '2026-12-30'
 venue: arXiv
 survey_section:
 - architecture/depth-control
@@ -17,7 +17,16 @@ claims:
 - compute-efficiency
 comparison: []
 survey_core: false
-desc: "Fits linear maps that predict the remaining change of the hidden state from each early update of a frozen looped model and adds the prediction to the state, cutting Huginn's decoding depth by 33.9% against native early exit at comparable math accuracy."
+desc: Fits linear maps that predict the remaining change of the hidden state from
+  each early update of a frozen looped model and adds the prediction to the state,
+  cutting Huginn's decoding depth by 33.9% against native early exit at comparable
+  math accuracy.
 links:
   arxiv: https://arxiv.org/abs/2612.45988
   project: https://leapstep-loop.github.io/leapstep/
+citation_source_best: semantic_scholar
+citations: 0
+citation_sources:
+  semantic_scholar: 0
+  opencitations: 0
+metrics_updated: '2026-12-31'

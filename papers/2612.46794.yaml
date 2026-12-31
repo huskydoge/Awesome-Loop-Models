@@ -1,4 +1,4 @@
-title: "Read Once, Loop Many: Fast Long-Context Decoding for Looped Language Models"
+title: 'Read Once, Loop Many: Fast Long-Context Decoding for Looped Language Models'
 authors:
 - Zhixu Du
 - Yuhan Cheng
@@ -8,8 +8,8 @@ authors:
 - Hai Helen Li
 - Yiran Chen
 year: 2026
-published_date: "2026-12-29"
-added_date: "2026-12-30"
+published_date: '2026-12-29'
+added_date: '2026-12-30'
 venue: arXiv
 survey_section:
 - systems/kv-memory
@@ -20,6 +20,14 @@ claims:
 - compute-efficiency
 comparison: []
 survey_core: false
-desc: "Reads the whole context in only a few loops and, in the others, reweights the stored attention outputs of context chunks and rereads just the top chunk, making Huginn decode steps 3.3x faster and Dory2.0-4B 1.7x faster within one accuracy point of exact attention."
+desc: Reads the whole context in only a few loops and, in the others, reweights the
+  stored attention outputs of context chunks and rereads just the top chunk, making
+  Huginn decode steps 3.3x faster and Dory2.0-4B 1.7x faster within one accuracy point
+  of exact attention.
 links:
   arxiv: https://arxiv.org/abs/2612.46794
+citation_source_best: opencitations
+citations: 0
+citation_sources:
+  opencitations: 0
+metrics_updated: '2026-12-31'
