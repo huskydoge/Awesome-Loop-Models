@@ -15,7 +15,9 @@ authors:
 year: 2026
 published_date: '2026-02-12'
 added_date: '2026-04-20'
-venue: arXiv
+venue: EMNLP
+peer_reviewed: true
+venue_source: https://aclanthology.org/2026.emnlp-main.1602/
 survey_section:
 - architecture/topology
 loop_topology: hierarchical

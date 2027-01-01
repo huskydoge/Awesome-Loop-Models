@@ -1,0 +1,23 @@
+title: "Loop Connections: Improving In-Context Learning with Layer-Wise Memory"
+authors:
+  - "Xianhe Chen"
+  - "Hao Chen"
+  - "Yucheng Xia"
+  - "Yihong Dong"
+year: 2026
+published_date: "2026-12-30"
+added_date: "2026-12-31"
+venue: "arXiv"
+survey_section:
+  - "architecture/residual-init"
+  - "architecture/state-memory"
+loop_topology: "whole-stack"
+sharing: "full"
+depth_control: "fixed"
+claims:
+  - "stability"
+comparison: []
+survey_core: false
+desc: "Links each layer's update in one loop to its own input in the next, mostly removing the old update before writing a new one; this keeps hidden-state size bounded and raises mean accuracy of an eight-loop language model from 43.11% to as much as 45.31%."
+links:
+  arxiv: "https://arxiv.org/abs/2612.48093"

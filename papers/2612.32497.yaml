@@ -25,6 +25,7 @@ desc: Introduces Recursive Basis Networks, which unroll one shared cell that mix
   its vision variant reaches 54.82% average linear-probe accuracy at eight steps.
 links:
   arxiv: https://arxiv.org/abs/2612.32497
+  github: https://github.com/YutingHe-list/pyRBN
 citation_source_best: semantic_scholar
 citations: 0
 citation_sources:

@@ -1,0 +1,21 @@
+title: "Not Every Loop Needs Every Bit: Adaptive Low-Bit Reuse for Looped Language Models"
+authors:
+  - "Xiangyang Yin"
+  - "Xingyu Liu"
+  - "Yulu An"
+year: 2026
+published_date: "2026-12-30"
+added_date: "2026-12-31"
+venue: "arXiv"
+survey_section:
+  - "systems/quantization-edge"
+loop_topology: "unspecified"
+sharing: "full"
+depth_control: "fixed"
+claims:
+  - "compute-efficiency"
+comparison: []
+survey_core: false
+desc: "Reads all 4 bits of a looped model's shared weights in only some loops and reuses the lowest bit's cached correction in the others (EchoQuant), cutting shared-weight reads by 13.7% on average for a 0.33-point accuracy drop across four models."
+links:
+  arxiv: "https://arxiv.org/abs/2612.48228"
