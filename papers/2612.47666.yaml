@@ -1,0 +1,23 @@
+title: "Block Recurrent Full-Bandwidth Transformer"
+authors:
+  - "Max Yu"
+  - "Zheyang Xiong"
+  - "Xi Wang"
+year: 2026
+published_date: "2026-12-30"
+added_date: "2026-12-31"
+venue: "arXiv"
+survey_section:
+  - "open-problems/depth-into-time"
+  - "systems/batching-parallel"
+loop_topology: "shifted-parallel"
+sharing: "full"
+depth_control: "fixed"
+claims:
+  - "compute-efficiency"
+comparison:
+  - "iso-param"
+survey_core: false
+desc: "Feeds final-layer states back to later tokens across small blocks but not within them, so drafted tokens can be checked in one forward pass; with four drafts the 897M model decodes 1.6 to 2.9 times faster and loses 1.9 points of accuracy."
+links:
+  arxiv: "https://arxiv.org/abs/2612.47666"

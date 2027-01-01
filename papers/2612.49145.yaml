@@ -1,0 +1,26 @@
+title: "Loocas: a skillful small looped neural network for global weather forecasting"
+authors:
+  - "Zhanxiang Hua"
+  - "Chengqian Ma"
+year: 2026
+published_date: "2026-12-30"
+added_date: "2026-12-31"
+venue: "arXiv"
+survey_section:
+  - "applications/graphs-science"
+  - "capabilities/efficiency"
+  - "architecture/depth-control"
+loop_topology: "prelude-core-coda"
+sharing: "partial-adapter"
+depth_control: "fixed"
+claims:
+  - "param-efficiency"
+comparison:
+  - "iso-param"
+  - "iso-depth"
+survey_core: false
+desc: "Forecasts global weather by passing the atmospheric state four times through the same few transformer and convolution blocks; with 9.9M parameters its 50-member ensemble beats the operational IFS ensemble on 96% of variables and lead times from day 1 to 10."
+links:
+  arxiv: "https://arxiv.org/abs/2612.49145"
+  github: "https://github.com/ZhanxiangHua/loocas"
+  project: "https://zhanxianghua.github.io/loocas/"

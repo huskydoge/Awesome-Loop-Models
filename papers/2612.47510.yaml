@@ -1,0 +1,28 @@
+title: "Foresighter: Thinking Beyond the Next Token"
+authors:
+  - "Zihan Shao"
+  - "Siyu Chen"
+  - "Xuyuan Xiong"
+  - "Jianliang He"
+  - "Fengzhuo Zhang"
+  - "Zhuoran Yang"
+year: 2026
+published_date: "2026-12-30"
+added_date: "2026-12-31"
+venue: "arXiv"
+survey_section:
+  - "open-problems/depth-into-time"
+  - "architecture/topology"
+  - "systems/kv-memory"
+loop_topology: "whole-stack"
+sharing: "full"
+depth_control: "fixed"
+claims:
+  - "param-efficiency"
+  - "memory-efficiency"
+comparison:
+  - "iso-param"
+survey_core: false
+desc: "Runs a language model's backbone a second time on a soft draft of the next token and uses the forecast to refine the prediction; Qwen3.5-2B gains 0.97 points over standard fine-tuning and 1.48 over looping with a shared cache on 22 tasks."
+links:
+  arxiv: "https://arxiv.org/abs/2612.47510"

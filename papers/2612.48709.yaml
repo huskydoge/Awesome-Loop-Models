@@ -1,0 +1,36 @@
+title: "Cache Once, Adapt Loops in Looped Diffusion Language Models"
+authors:
+  - "Qi Lu"
+  - "Wenrui Zhu"
+  - "Yiran Zhu"
+  - "Zilin Li"
+  - "Xuran Wang"
+  - "Chuhan Song"
+  - "Yucheng Zhao"
+  - "Wei Yang"
+  - "Wencheng Ye"
+  - "Yinqiao Lu"
+  - "Xiaopeng Tan"
+  - "David Yuanda Gan"
+  - "Zitao Su"
+  - "Yuhua Jiang"
+year: 2026
+published_date: "2026-12-30"
+added_date: "2026-12-31"
+venue: "arXiv"
+survey_section:
+  - "systems/kv-memory"
+  - "open-problems/diffusion"
+  - "architecture/depth-control"
+loop_topology: "unspecified"
+sharing: "full"
+depth_control: "adaptive-halting"
+claims:
+  - "compute-efficiency"
+  - "memory-efficiency"
+comparison: []
+survey_core: false
+desc: "Decodes looped diffusion language models without retraining by carrying loop states across denoising steps, keeping one key-value cache copy per layer and adding loops only when states are unsettled; Basil runs 44% fewer layers per token at similar accuracy."
+links:
+  arxiv: "https://arxiv.org/abs/2612.48709"
+  github: "https://github.com/CodeFernVoyager/COAL"
