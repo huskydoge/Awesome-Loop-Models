@@ -29,11 +29,11 @@ links:
   github: https://github.com/ml-ryanlee/looped-moe-scaling
 citations: 29
 citation_sources:
-  semantic_scholar: 28
+  semantic_scholar: 29
   openalex: 29
   opencitations: 0
-citation_source_best: openalex
-metrics_updated: '2026-12-30'
+citation_source_best: semantic_scholar
+metrics_updated: '2027-01-01'
 star_source_best: github_api
 github_stars: 2
 star_sources:

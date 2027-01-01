@@ -1,32 +1,40 @@
-title: "Dory2.0 4B: A Looped Language Model That Teaches Itself"
+title: 'Dory2.0 4B: A Looped Language Model That Teaches Itself'
 authors:
-  - "Faisal Ladhak"
-  - "Shantanu Acharya"
-  - "Adi Renduchintala"
-  - "Brian Chmiel"
-  - "Santiago Akle Serano"
-  - "Simeng Sun"
-  - "Krishna C Puvvada"
-  - "Boris Ginsburg"
+- Faisal Ladhak
+- Shantanu Acharya
+- Adi Renduchintala
+- Brian Chmiel
+- Santiago Akle Serano
+- Simeng Sun
+- Krishna C Puvvada
+- Boris Ginsburg
 year: 2026
-published_date: "2026-12-29"
-added_date: "2026-12-31"
-venue: "arXiv"
+published_date: '2026-12-29'
+added_date: '2026-12-31'
+venue: arXiv
 survey_section:
-  - "scaling/test-time"
-  - "training/post-training"
-  - "architecture/hybrid"
-  - "systems/kv-memory"
-loop_topology: "prelude-core-coda"
-sharing: "full"
-depth_control: "sampled-train"
+- scaling/test-time
+- training/post-training
+- architecture/hybrid
+- systems/kv-memory
+loop_topology: prelude-core-coda
+sharing: full
+depth_control: sampled-train
 claims:
-  - "test-time-scaling"
-  - "compute-efficiency"
-  - "memory-efficiency"
+- test-time-scaling
+- compute-efficiency
+- memory-efficiency
 comparison: []
 survey_core: false
-desc: "Releases a 4B hybrid language model that runs a shared 24-layer block one to four times and, after training, learns at each loop count from itself at one more; its 13-benchmark average rises from 43.3 at one loop to 58.6 at four."
+desc: Releases a 4B hybrid language model that runs a shared 24-layer block one to
+  four times and, after training, learns at each loop count from itself at one more;
+  its 13-benchmark average rises from 43.3 at one loop to 58.6 at four.
 links:
-  arxiv: "https://arxiv.org/abs/2612.47240"
-  hf: "https://huggingface.co/nvidia/NVIDIA-Nemotron-Labs-Dory2.0-4B-BF16"
+  arxiv: https://arxiv.org/abs/2612.47240
+  hf: https://huggingface.co/nvidia/NVIDIA-Nemotron-Labs-Dory2.0-4B-BF16
+citation_source_best: semantic_scholar
+citations: 1
+citation_sources:
+  semantic_scholar: 1
+  opencitations: 0
+metrics_updated: '2027-01-01'

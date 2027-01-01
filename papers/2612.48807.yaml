@@ -1,24 +1,34 @@
-title: "Listen Deep, Speak Fast: Folding Looped Language Models for Full-Duplex Spoken Dialogue"
+title: 'Listen Deep, Speak Fast: Folding Looped Language Models for Full-Duplex Spoken
+  Dialogue'
 authors:
-  - "Shuxin Zhuang"
-  - "Wenpeng Zhang"
-  - "Changyi Ma"
-  - "Runsheng Yu"
+- Shuxin Zhuang
+- Wenpeng Zhang
+- Changyi Ma
+- Runsheng Yu
 year: 2026
-published_date: "2026-12-30"
-added_date: "2026-12-31"
-venue: "arXiv"
+published_date: '2026-12-30'
+added_date: '2026-12-31'
+venue: arXiv
 survey_section:
-  - "applications/language-speech-multimodal"
-  - "architecture/depth-control"
-loop_topology: "whole-stack"
-sharing: "partial-adapter"
-depth_control: "fixed"
+- applications/language-speech-multimodal
+- architecture/depth-control
+loop_topology: whole-stack
+sharing: partial-adapter
+depth_control: fixed
 claims:
-  - "compute-efficiency"
+- compute-efficiency
 comparison: []
 survey_core: false
-desc: "Lets a spoken-dialogue model built on Ouro listen with four loops and speak with one or two, using a small adapter trained to imitate four-loop output; two speaking loops halve time per token and stay within 0.4 points of four on in-domain reasoning."
+desc: Lets a spoken-dialogue model built on Ouro listen with four loops and speak
+  with one or two, using a small adapter trained to imitate four-loop output; two
+  speaking loops halve time per token and stay within 0.4 points of four on in-domain
+  reasoning.
 links:
-  arxiv: "https://arxiv.org/abs/2612.48807"
-  hf: "https://huggingface.co/JasonShuXin/DuplexLoop"
+  arxiv: https://arxiv.org/abs/2612.48807
+  hf: https://huggingface.co/JasonShuXin/DuplexLoop
+citation_source_best: semantic_scholar
+citations: 0
+citation_sources:
+  semantic_scholar: 0
+  opencitations: 0
+metrics_updated: '2027-01-01'

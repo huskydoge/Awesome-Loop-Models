@@ -41,11 +41,11 @@ links:
 citation_source_best: openalex
 citations: 40
 citation_sources:
-  semantic_scholar: 32
+  semantic_scholar: 33
   openalex: 40
   opencitations: 0
 star_source_best: github_api
 github_stars: 138
 star_sources:
   github_api: 138
-metrics_updated: '2026-12-30'
+metrics_updated: '2027-01-01'

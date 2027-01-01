@@ -37,12 +37,12 @@ links:
   hf: https://huggingface.co/facebook/loopmap
   project: https://facebookresearch.github.io/loopmap/
 citation_source_best: semantic_scholar
-citations: 4
+citations: 5
 citation_sources:
-  semantic_scholar: 4
+  semantic_scholar: 5
   opencitations: 0
   openalex: 4
-metrics_updated: '2026-12-31'
+metrics_updated: '2027-01-01'
 star_source_best: github_api
 github_stars: 918
 star_sources:

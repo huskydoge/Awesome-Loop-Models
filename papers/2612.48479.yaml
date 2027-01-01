@@ -1,32 +1,45 @@
-title: "R-DiT: Recursive Diffusion Transformers"
+title: 'R-DiT: Recursive Diffusion Transformers'
 authors:
-  - "Hojung Jung"
-  - "Youngrok Park"
-  - "Sihyun Yu"
-  - "Jaehyeong Jo"
-  - "Sangwon Jang"
-  - "Juhyeong Kim"
-  - "Sangmin Bae"
-  - "Se-Young Yun"
+- Hojung Jung
+- Youngrok Park
+- Sihyun Yu
+- Jaehyeong Jo
+- Sangwon Jang
+- Juhyeong Kim
+- Sangmin Bae
+- Se-Young Yun
 year: 2026
-published_date: "2026-12-30"
-added_date: "2026-12-31"
-venue: "arXiv"
+published_date: '2026-12-30'
+added_date: '2026-12-31'
+venue: arXiv
 survey_section:
-  - "open-problems/diffusion"
-  - "applications/vision"
-  - "capabilities/efficiency"
-loop_topology: "whole-stack"
-sharing: "full"
-depth_control: "fixed"
+- open-problems/diffusion
+- applications/vision
+- capabilities/efficiency
+loop_topology: whole-stack
+sharing: full
+depth_control: fixed
 claims:
-  - "param-efficiency"
-  - "memory-efficiency"
+- param-efficiency
+- memory-efficiency
 comparison:
-  - "iso-flop"
-  - "iso-param"
+- iso-flop
+- iso-param
 survey_core: false
-desc: "Reuses a small stack of transformer blocks several times inside each denoising step, with more passes at later steps; on ImageNet 256x256, 7 shared blocks reach FID 2.55 with 186M parameters, against 2.47 for 28 separate blocks with 674M at similar compute."
+desc: Reuses a small stack of transformer blocks several times inside each denoising
+  step, with more passes at later steps; on ImageNet 256x256, 7 shared blocks reach
+  FID 2.55 with 186M parameters, against 2.47 for 28 separate blocks with 674M at
+  similar compute.
 links:
-  arxiv: "https://arxiv.org/abs/2612.48479"
-  github: "https://github.com/cosmosjhj/R-DiT"
+  arxiv: https://arxiv.org/abs/2612.48479
+  github: https://github.com/cosmosjhj/R-DiT
+citation_source_best: semantic_scholar
+citations: 0
+citation_sources:
+  semantic_scholar: 0
+  opencitations: 0
+star_source_best: github_api
+github_stars: 4
+star_sources:
+  github_api: 4
+metrics_updated: '2027-01-01'

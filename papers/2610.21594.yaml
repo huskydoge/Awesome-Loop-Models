@@ -28,12 +28,12 @@ links:
   arxiv: https://arxiv.org/abs/2610.21594
   github: https://github.com/zixuan264/LoopAhead
 citation_source_best: semantic_scholar
-citations: 22
+citations: 23
 citation_sources:
-  semantic_scholar: 22
+  semantic_scholar: 23
   openalex: 21
   opencitations: 0
-metrics_updated: '2026-12-31'
+metrics_updated: '2027-01-01'
 star_source_best: github_api
 github_stars: 1
 star_sources:

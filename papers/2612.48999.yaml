@@ -1,25 +1,34 @@
-title: "Reprise: Adapting Post-Trained Reasoning Language Models for Looping"
+title: 'Reprise: Adapting Post-Trained Reasoning Language Models for Looping'
 authors:
-  - "Miles Williams"
-  - "Rui Li"
-  - "Young D. Kwon"
-  - "Stylianos I. Venieris"
+- Miles Williams
+- Rui Li
+- Young D. Kwon
+- Stylianos I. Venieris
 year: 2026
-published_date: "2026-12-30"
-added_date: "2026-12-31"
-venue: "arXiv"
+published_date: '2026-12-30'
+added_date: '2026-12-31'
+venue: arXiv
 survey_section:
-  - "training/retrofitting"
-  - "architecture/residual-init"
-  - "training/post-training"
-loop_topology: "prelude-core-coda"
-sharing: "full"
-depth_control: "fixed"
+- training/retrofitting
+- architecture/residual-init
+- training/post-training
+loop_topology: prelude-core-coda
+sharing: full
+depth_control: fixed
 claims:
-  - "param-efficiency"
+- param-efficiency
 comparison:
-  - "iso-param"
+- iso-param
 survey_core: false
-desc: "Turns post-trained reasoning models into looped ones by running the middle layers twice and feeding back a projection of the first pass's change; Qwen3-1.7B gains 5.0 points on ten reasoning benchmarks, against 1.8 for the same training without looping."
+desc: Turns post-trained reasoning models into looped ones by running the middle layers
+  twice and feeding back a projection of the first pass's change; Qwen3-1.7B gains
+  5.0 points on ten reasoning benchmarks, against 1.8 for the same training without
+  looping.
 links:
-  arxiv: "https://arxiv.org/abs/2612.48999"
+  arxiv: https://arxiv.org/abs/2612.48999
+citation_source_best: semantic_scholar
+citations: 0
+citation_sources:
+  semantic_scholar: 0
+  opencitations: 0
+metrics_updated: '2027-01-01'

@@ -31,11 +31,11 @@ links:
   github: https://github.com/kschwethelm/looped-lm-scaling
 citations: 62
 citation_sources:
-  semantic_scholar: 61
+  semantic_scholar: 62
   openalex: 62
   opencitations: 0
-citation_source_best: openalex
-metrics_updated: '2026-12-31'
+citation_source_best: semantic_scholar
+metrics_updated: '2027-01-01'
 star_source_best: github_api
 github_stars: 14
 star_sources:

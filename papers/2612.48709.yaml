@@ -1,36 +1,49 @@
-title: "Cache Once, Adapt Loops in Looped Diffusion Language Models"
+title: Cache Once, Adapt Loops in Looped Diffusion Language Models
 authors:
-  - "Qi Lu"
-  - "Wenrui Zhu"
-  - "Yiran Zhu"
-  - "Zilin Li"
-  - "Xuran Wang"
-  - "Chuhan Song"
-  - "Yucheng Zhao"
-  - "Wei Yang"
-  - "Wencheng Ye"
-  - "Yinqiao Lu"
-  - "Xiaopeng Tan"
-  - "David Yuanda Gan"
-  - "Zitao Su"
-  - "Yuhua Jiang"
+- Qi Lu
+- Wenrui Zhu
+- Yiran Zhu
+- Zilin Li
+- Xuran Wang
+- Chuhan Song
+- Yucheng Zhao
+- Wei Yang
+- Wencheng Ye
+- Yinqiao Lu
+- Xiaopeng Tan
+- David Yuanda Gan
+- Zitao Su
+- Yuhua Jiang
 year: 2026
-published_date: "2026-12-30"
-added_date: "2026-12-31"
-venue: "arXiv"
+published_date: '2026-12-30'
+added_date: '2026-12-31'
+venue: arXiv
 survey_section:
-  - "systems/kv-memory"
-  - "open-problems/diffusion"
-  - "architecture/depth-control"
-loop_topology: "unspecified"
-sharing: "full"
-depth_control: "adaptive-halting"
+- systems/kv-memory
+- open-problems/diffusion
+- architecture/depth-control
+loop_topology: unspecified
+sharing: full
+depth_control: adaptive-halting
 claims:
-  - "compute-efficiency"
-  - "memory-efficiency"
+- compute-efficiency
+- memory-efficiency
 comparison: []
 survey_core: false
-desc: "Decodes looped diffusion language models without retraining by carrying loop states across denoising steps, keeping one key-value cache copy per layer and adding loops only when states are unsettled; Basil runs 44% fewer layers per token at similar accuracy."
+desc: Decodes looped diffusion language models without retraining by carrying loop
+  states across denoising steps, keeping one key-value cache copy per layer and adding
+  loops only when states are unsettled; Basil runs 44% fewer layers per token at similar
+  accuracy.
 links:
-  arxiv: "https://arxiv.org/abs/2612.48709"
-  github: "https://github.com/CodeFernVoyager/COAL"
+  arxiv: https://arxiv.org/abs/2612.48709
+  github: https://github.com/CodeFernVoyager/COAL
+citation_source_best: semantic_scholar
+citations: 0
+citation_sources:
+  semantic_scholar: 0
+  opencitations: 0
+star_source_best: github_api
+github_stars: 6
+star_sources:
+  github_api: 6
+metrics_updated: '2027-01-01'

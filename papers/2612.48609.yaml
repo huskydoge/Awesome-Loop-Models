@@ -1,26 +1,34 @@
-title: "LoopEdit: Towards Training-free Looped Image Editing"
+title: 'LoopEdit: Towards Training-free Looped Image Editing'
 authors:
-  - "Kairan Zhang"
-  - "Zeyu Wang"
-  - "Xinyu Wang"
-  - "Chao Liu"
-  - "Mark Fong"
-  - "Yinhan Zhang"
+- Kairan Zhang
+- Zeyu Wang
+- Xinyu Wang
+- Chao Liu
+- Mark Fong
+- Yinhan Zhang
 year: 2026
-published_date: "2026-12-30"
-added_date: "2026-12-31"
-venue: "arXiv"
+published_date: '2026-12-30'
+added_date: '2026-12-31'
+venue: arXiv
 survey_section:
-  - "applications/vision"
-  - "open-problems/diffusion"
-loop_topology: "prelude-core-coda"
-sharing: "full"
-depth_control: "fixed"
+- applications/vision
+- open-problems/diffusion
+loop_topology: prelude-core-coda
+sharing: full
+depth_control: fixed
 claims:
-  - "memory-efficiency"
+- memory-efficiency
 comparison: []
 survey_core: false
-desc: "Edits images with a frozen looped diffusion transformer by resetting the regions outside the edit to the source state after every loop; with 258M parameters and no training it ranks first on six of seven PIE-Bench metrics."
+desc: Edits images with a frozen looped diffusion transformer by resetting the regions
+  outside the edit to the source state after every loop; with 258M parameters and
+  no training it ranks first on six of seven PIE-Bench metrics.
 links:
-  arxiv: "https://arxiv.org/abs/2612.48609"
-  project: "https://yinhan-zhang.github.io/loopedit"
+  arxiv: https://arxiv.org/abs/2612.48609
+  project: https://yinhan-zhang.github.io/loopedit
+citation_source_best: semantic_scholar
+citations: 0
+citation_sources:
+  semantic_scholar: 0
+  opencitations: 0
+metrics_updated: '2027-01-01'

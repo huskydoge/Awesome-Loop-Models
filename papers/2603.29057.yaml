@@ -29,10 +29,10 @@ links:
 citation_source_best: openalex
 citations: 3
 citation_sources:
-  semantic_scholar: 1
+  semantic_scholar: 2
   openalex: 3
   opencitations: 0
-metrics_updated: '2026-12-30'
+metrics_updated: '2027-01-01'
 star_source_best: github_api
 github_stars: 2
 star_sources:
