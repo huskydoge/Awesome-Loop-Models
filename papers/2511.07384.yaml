@@ -35,10 +35,10 @@ links:
   arxiv: https://arxiv.org/abs/2511.07384
   github: https://github.com/mcleish7/retrofitting-recurrence
   hf: https://huggingface.co/collections/tomg-group-umd/retrofitting-recurrence
-citations: 128
+citations: 129
 citation_sources:
-  semantic_scholar: 128
-  openalex: 125
+  semantic_scholar: 129
+  openalex: 127
   opencitations: 0
 citation_source_best: semantic_scholar
 github_stars: 74

@@ -25,9 +25,9 @@ links:
   arxiv: https://arxiv.org/abs/2107.05407
   openreview: https://openreview.net/forum?id=1EuxRTe0WN
 citation_source_best: openalex
-citations: 332
+citations: 337
 citation_sources:
-  semantic_scholar: 290
-  openalex: 332
+  semantic_scholar: 291
+  openalex: 337
   opencitations: 0
 metrics_updated: '2027-01-01'

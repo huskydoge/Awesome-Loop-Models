@@ -39,10 +39,10 @@ links:
   alphaxiv: https://www.alphaxiv.org/abs/2609.40305
   github: https://github.com/OpenSenseNova/Looped-DiT
 citation_source_best: openalex
-citations: 40
+citations: 42
 citation_sources:
-  semantic_scholar: 33
-  openalex: 40
+  semantic_scholar: 34
+  openalex: 42
   opencitations: 0
 star_source_best: github_api
 github_stars: 138

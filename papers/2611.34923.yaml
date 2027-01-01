@@ -30,11 +30,11 @@ desc: Introduces MoLT, whose Mixture-of-Loops Attention reads keys and values ac
 links:
   arxiv: https://arxiv.org/abs/2611.34923
   github: https://github.com/hustvl/MoLT
-citation_source_best: semantic_scholar
-citations: 9
+citation_source_best: openalex
+citations: 10
 citation_sources:
   semantic_scholar: 9
-  openalex: 8
+  openalex: 10
   opencitations: 0
 star_source_best: github_api
 github_stars: 218

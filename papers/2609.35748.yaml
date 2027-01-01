@@ -33,12 +33,12 @@ links:
   arxiv: https://arxiv.org/abs/2609.35748
   alphaxiv: https://www.alphaxiv.org/abs/2609.35748
   github: https://github.com/thu-nics/TaH
-citation_source_best: semantic_scholar
-citations: 17
+citation_source_best: openalex
+citations: 18
 citation_sources:
   semantic_scholar: 17
   opencitations: 0
-  openalex: 17
+  openalex: 18
 star_source_best: github_api
 github_stars: 129
 star_sources:

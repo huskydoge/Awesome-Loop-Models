@@ -27,11 +27,11 @@ links:
   github: https://github.com/Superone77/FlashLoop
   project: https://superone77.github.io/FlashLoop/
 citation_source_best: openalex
-citations: 31
+citations: 33
 citation_sources:
   opencitations: 0
   semantic_scholar: 27
-  openalex: 31
+  openalex: 33
 star_source_best: github_api
 github_stars: 34
 star_sources:

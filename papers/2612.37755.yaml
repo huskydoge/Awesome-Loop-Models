@@ -27,10 +27,10 @@ desc: Introduces Looped ConvNeXt, a ConvNeXt V2 backbone that chooses per stage 
 links:
   arxiv: https://arxiv.org/abs/2612.37755
   project: https://looped-convnext.github.io/
-citation_source_best: semantic_scholar
-citations: 1
+citation_source_best: openalex
+citations: 3
 citation_sources:
   semantic_scholar: 1
-  openalex: 1
+  openalex: 3
   opencitations: 0
 metrics_updated: '2027-01-01'

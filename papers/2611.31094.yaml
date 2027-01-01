@@ -36,11 +36,11 @@ links:
   arxiv: https://arxiv.org/abs/2611.31094
   github: https://github.com/NUS-HPC-AI-Lab/LoopRes
 citation_source_best: openalex
-citations: 14
+citations: 15
 citation_sources:
   semantic_scholar: 13
   opencitations: 0
-  openalex: 14
+  openalex: 15
 star_source_best: github_api
 github_stars: 138
 star_sources:

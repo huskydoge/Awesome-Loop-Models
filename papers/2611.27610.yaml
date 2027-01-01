@@ -28,13 +28,13 @@ links:
   github: https://github.com/rel-int/CircularEP
   project: https://rel-int.github.io/CircularEP/
 citation_source_best: openalex
-citations: 1
+citations: 2
 citation_sources:
-  semantic_scholar: 0
+  semantic_scholar: 1
   opencitations: 0
-  openalex: 1
+  openalex: 2
 star_source_best: github_api
 github_stars: 15
 star_sources:
   github_api: 15
-metrics_updated: '2026-12-30'
+metrics_updated: '2027-01-01'

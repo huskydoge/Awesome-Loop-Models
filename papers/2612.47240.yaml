@@ -37,4 +37,5 @@ citations: 1
 citation_sources:
   semantic_scholar: 1
   opencitations: 0
+  openalex: 0
 metrics_updated: '2027-01-01'

@@ -29,11 +29,11 @@ links:
   github: https://github.com/Xalp/LateComer
   hf: https://huggingface.co/collections/Xalphinions/late-entry
   project: https://xalp.net/late-entry/
-citation_source_best: semantic_scholar
-citations: 5
+citation_source_best: openalex
+citations: 6
 citation_sources:
   semantic_scholar: 5
-  openalex: 5
+  openalex: 6
   opencitations: 0
 star_source_best: github_api
 github_stars: 4

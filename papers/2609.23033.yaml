@@ -26,10 +26,10 @@ links:
   alphaxiv: https://www.alphaxiv.org/abs/2609.23033
   github: https://github.com/summerbro-hhj/wavefront-decoding
 citation_source_best: openalex
-citations: 35
+citations: 36
 citation_sources:
   semantic_scholar: 32
-  openalex: 35
+  openalex: 36
   opencitations: 0
 metrics_updated: '2027-01-01'
 star_source_best: github_api
